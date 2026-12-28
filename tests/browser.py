@@ -387,6 +387,34 @@ try:
                     assert direction.get_by_role('status').inner_text()=='Explicit: LTR'
                     direction.get_by_label('Text direction').select_option('rtl')
                     assert direction.locator('.sample').evaluate("(e)=>getComputedStyle(e).direction")=='rtl'
+                if len(catalog)>=48:
+                    frac=page.locator('tessera-fraction-wheel')
+                    assert frac.get_by_role('status').inner_text()=='1/4 = 1/4 · 25.0%'
+                    frac.get_by_label('Total parts').select_option('8')
+                    n=frac.get_by_label('Selected parts')
+                    n.press('Home')
+                    assert frac.get_by_role('status').inner_text()=='0/8 = 0/1 · 0.0%'
+                    for _ in range(4):n.press('ArrowRight')
+                    assert frac.get_by_role('status').inner_text()=='4/8 = 1/2 · 50.0%'
+                    assert frac.locator('.fill').evaluate("(e)=>e.style.getPropertyValue('--sweep')")=='180deg'
+                    n.press('End')
+                    assert frac.get_by_role('status').inner_text()=='8/8 = 1/1 · 100.0%'
+                    frac.get_by_label('Total parts').select_option('3')
+                    assert frac.get_by_role('status').inner_text()=='3/3 = 1/1 · 100.0%'
+                    angle=page.locator('tessera-angle-converter')
+                    assert angle.get_by_role('status').inner_text()=='90° · 1.5708 rad'
+                    angle.get_by_role('button',name='180°',exact=True).click()
+                    assert angle.get_by_role('status').inner_text()=='180° · 3.1416 rad'
+                    angle.get_by_role('slider').press('Home')
+                    assert angle.get_by_role('status').inner_text()=='0° · 0.0000 rad'
+                    code=page.locator('tessera-stock-code')
+                    code.get_by_role('textbox').fill(' ab-12 ')
+                    assert code.get_by_role('status').inner_text()=='AB12 · valid'
+                    assert code.get_by_role('textbox').input_value()=='AB12'
+                    code.get_by_role('textbox').fill('12ab')
+                    assert code.get_by_role('status').inner_text()=='Invalid stock code'
+                    code.get_by_role('textbox').fill('')
+                    assert code.get_by_role('status').inner_text()=='Enter two letters + two digits'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
