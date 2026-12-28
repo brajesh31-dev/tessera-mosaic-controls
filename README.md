@@ -66,6 +66,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Page Sequence](controls/page-sequence.mjs) — Parse bounded page ranges, reject invalid intervals and show sorted unique page numbers.
 - [Print Bleed](controls/print-bleed.mjs) — Calculate outer print dimensions and show actual proportional trim and bleed geometry.
 - [Number Base Converter](controls/number-base.mjs) — Validate nonnegative integer digits and convert exactly between binary, octal, decimal and hexadecimal.
+- [Sample Reveal](controls/sample-reveal.mjs) — A reversible ceramic eye reveals or conceals a fixed practice code without storing any real secrets.
+- [Quarter Calendar](controls/quarter-calendar.mjs) — Navigate exact calendar quarters with leap-day-aware day counts and a moving ceramic month marker.
+- [Day-Night Theme](controls/day-night-theme.mjs) — Rotate a ceramic sun-and-moon medallion to switch the actual scoped sample theme.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
