@@ -1,0 +1,1 @@
+Original independently generated ceramic mosaic illustrations. No third-party franchise, audio, artwork or brand assets are incorporated. Code is MIT. The decorative UI pieces are not physical devices.
