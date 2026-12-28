@@ -51,6 +51,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Directional Joystick](controls/directional-joystick.mjs) — Set local two-axis coordinates by dragging a ceramic knob or using standard keyboard arrows, bounded ranges and centering.
 - [Image Turn](controls/image-turn.mjs) — Rotate actual original illustrated artwork in a ceramic frame by reversible quarter turns.
 - [Text Direction](controls/text-direction.mjs) — Preview text in native automatic, left-to-right or right-to-left direction, with a responsive arrow tile.
+- [Fraction Wheel](controls/fraction-wheel.mjs) — Choose a numerator and denominator, display exact reduced fractions and proportional arc and percentage.
+- [Angle Converter](controls/angle-converter.mjs) — Move a ceramic protractor needle through 0–180 degrees and calculate the corresponding radian value.
+- [Stock Code](controls/stock-code.mjs) — Normalize a local identifier into four ceramic slots, validate the two-letter/two-digit pattern, and edit or reset.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
