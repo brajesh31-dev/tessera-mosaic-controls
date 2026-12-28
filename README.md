@@ -72,6 +72,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Ceramic Stopwatch](controls/ceramic-stopwatch.mjs) — A real elapsed-time stopwatch with a rotating ceramic needle, pause, resume and reset.
 - [Set Overlap](controls/set-overlap.mjs) — Compute unique overlapping comma-separated values using a physical two-bowl ceramic tray.
 - [Master Check](controls/master-check.mjs) — A native mixed-state master checkbox with individually moving ceramic tick marks.
+- [Temperature Unit](controls/temperature-unit.mjs) — Convert real Celsius, Fahrenheit and Kelvin values with a physical ceramic gauge and absolute-zero validation.
+- [Line Height](controls/line-height.mjs) — Adjust actual sample typography leading using a movable ceramic rail grip.
+- [Case Stamp](controls/case-stamp.mjs) — Transform local Unicode text to uppercase, lowercase or simple title case with a moving ceramic stamp.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
