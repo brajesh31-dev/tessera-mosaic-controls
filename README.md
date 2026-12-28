@@ -36,6 +36,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Split Action](controls/split-action.mjs) — Select a local action and apply it explicitly, without changing the applied state on selection.
 - [Address Validation](controls/address-validation.mjs) — Validate native email syntax locally without sending or checking ownership.
 - [Reading Zoom](controls/reading-zoom.mjs) — Adjust actual font size with a moving ceramic reading loupe.
+- [Pair Transfer](controls/pair-transfer.mjs) — Transfer three local ceramic tiles between two exclusive pockets; keyboard selection, genuine ownership and reversal.
+- [Aspect Ratio Tile](controls/aspect-ratio-tile.mjs) — Change actual width and height proportions in an illustrated ceramic proof frame.
+- [Threshold Dial](controls/threshold-dial.mjs) — Move a dial needle and adjustable threshold marker; compare actual local values without controlling hardware.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
