@@ -469,5 +469,26 @@
     "name": "Master Check",
     "group": "Forms",
     "description": "A native mixed-state master checkbox with individually moving ceramic tick marks."
+  },
+  {
+    "slug": "temperature-unit",
+    "tag": "tessera-temperature-unit",
+    "name": "Temperature Unit",
+    "group": "Measurement",
+    "description": "Convert real Celsius, Fahrenheit and Kelvin values with a physical ceramic gauge and absolute-zero validation."
+  },
+  {
+    "slug": "line-height",
+    "tag": "tessera-line-height",
+    "name": "Line Height",
+    "group": "Accessibility",
+    "description": "Adjust actual sample typography leading using a movable ceramic rail grip."
+  },
+  {
+    "slug": "case-stamp",
+    "tag": "tessera-case-stamp",
+    "name": "Case Stamp",
+    "group": "Forms",
+    "description": "Transform local Unicode text to uppercase, lowercase or simple title case with a moving ceramic stamp."
   }
 ]
