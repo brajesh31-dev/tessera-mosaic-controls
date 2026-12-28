@@ -60,6 +60,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Text Replace](controls/text-replace.mjs) — Replace literal case-sensitive matches in a local string, show the exact result and restore the original with Undo.
 - [Grid Density](controls/grid-density.mjs) — Reflow six illustrated ceramic tiles into real two-, three- or four-column grids.
 - [Numeric Scrub](controls/numeric-scrub.mjs) — Drag a glazed carriage with bounded relative motion, use keyboard increments or enter an exact integer.
+- [Bookmark Rack](controls/bookmark-rack.mjs) — Save or remove sample page bookmarks, move through real content and jump to a saved pocket.
+- [Paragraph Indent](controls/paragraph-indent.mjs) — Adjust actual first-line indentation on editable sample text within a handcrafted proof board.
+- [Scale Gauge](controls/scale-gauge.mjs) — Calculate exact scaled print dimensions in millimeters with a moving ceramic gauge marker.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
