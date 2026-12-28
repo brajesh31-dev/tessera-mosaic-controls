@@ -189,5 +189,26 @@
     "name": "Tile History",
     "group": "Records",
     "description": "Adjust a value with true undo, redo and branching revisions."
+  },
+  {
+    "slug": "split-action",
+    "tag": "tessera-split-action",
+    "name": "Split Action",
+    "group": "Forms",
+    "description": "Select a local action and apply it explicitly, without changing the applied state on selection."
+  },
+  {
+    "slug": "address-validation",
+    "tag": "tessera-address-validation",
+    "name": "Address Validation",
+    "group": "Forms",
+    "description": "Validate native email syntax locally without sending or checking ownership."
+  },
+  {
+    "slug": "reading-zoom",
+    "tag": "tessera-reading-zoom",
+    "name": "Reading Zoom",
+    "group": "Accessibility",
+    "description": "Adjust actual font size with a moving ceramic reading loupe."
   }
 ]
