@@ -191,6 +191,26 @@ try:
                     history.get_by_role('button',name='−5',exact=True).click()
                     assert history.get_by_role('status').inner_text()=='45 · revision 2/2'
                     assert history.get_by_role('button',name='Redo').is_disabled()
+                if len(catalog)>=30:
+                    split=page.locator('tessera-split-action')
+                    split.get_by_label('Choose action').select_option('Polish')
+                    assert split.get_by_role('status').inner_text()=='Selected Polish · not applied'
+                    split.get_by_role('button',name='Apply option').click()
+                    assert split.get_by_role('status').inner_text()=='Selected Polish · applied'
+                    split.get_by_label('Choose action').select_option('Seal')
+                    assert split.get_by_role('status').inner_text()=='Selected Seal · not applied'
+                    assert split.locator('.selected').inner_text()=='Applied: Polish'
+                    add=page.locator('tessera-address-validation')
+                    add.get_by_role('textbox').fill('wrong')
+                    assert add.get_by_role('status').inner_text()=='Invalid email syntax'
+                    add.get_by_role('textbox').fill('name@example.com')
+                    assert add.get_by_role('status').inner_text()=='Syntax valid'
+                    zoom=page.locator('tessera-reading-zoom')
+                    zoom.get_by_role('slider').press('End')
+                    assert zoom.get_by_role('status').inner_text()=='28 px'
+                    assert zoom.locator('.sample').evaluate("(e)=>e.style.getPropertyValue('--font')")=='28px'
+                    zoom.get_by_role('slider').press('Home')
+                    assert zoom.get_by_role('status').inner_text()=='12 px'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
