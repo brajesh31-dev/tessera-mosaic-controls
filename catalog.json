@@ -295,5 +295,26 @@
     "name": "Ceramic Tooltip",
     "group": "Accessibility",
     "description": "Display a real care hint with hover, focus or tap; dismiss using Escape."
+  },
+  {
+    "slug": "directional-joystick",
+    "tag": "tessera-directional-joystick",
+    "name": "Directional Joystick",
+    "group": "Mechanisms",
+    "description": "Set local two-axis coordinates by dragging a ceramic knob or using standard keyboard arrows, bounded ranges and centering."
+  },
+  {
+    "slug": "image-turn",
+    "tag": "tessera-image-turn",
+    "name": "Image Turn",
+    "group": "Mechanisms",
+    "description": "Rotate actual original illustrated artwork in a ceramic frame by reversible quarter turns."
+  },
+  {
+    "slug": "text-direction",
+    "tag": "tessera-text-direction",
+    "name": "Text Direction",
+    "group": "Accessibility",
+    "description": "Preview text in native automatic, left-to-right or right-to-left direction, with a responsive arrow tile."
   }
 ]
