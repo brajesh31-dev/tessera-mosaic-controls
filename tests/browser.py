@@ -62,6 +62,28 @@ try:
                     cap=page.locator('tessera-sliding-cap')
                     cap.get_by_role('button',name='Reveal sample').click();assert cap.get_by_role('status').inner_text()=='MOSA-31'
                     cap.get_by_role('button',name='Hide sample').click();assert cap.get_by_role('status').inner_text()=='••••-••'
+                if len(catalog)>=12:
+                    search=page.locator('tessera-mosaic-search')
+                    search.get_by_role('searchbox').fill('cobalt')
+                    assert search.get_by_role('status').inner_text()=='1 match'
+                    search.get_by_role('searchbox').fill('unknown')
+                    assert search.get_by_role('status').inner_text()=='0 matches'
+                    search.get_by_role('button',name='Clear').click()
+                    assert search.get_by_role('status').inner_text()=='4 matches'
+                    prog=page.locator('tessera-tile-progress')
+                    for _ in range(6):prog.get_by_role('button',name='Increase progress').click()
+                    assert prog.get_by_role('status').inner_text()=='100%'
+                    assert prog.get_by_role('button',name='Increase progress').is_disabled()
+                    for _ in range(10):prog.get_by_role('button',name='Decrease progress').click()
+                    assert prog.get_by_role('status').inner_text()=='0%'
+                    photo=page.locator('tessera-photo-intake')
+                    photo.locator('input[type=file]').set_input_files(str(root/'assets'/'switch-tile.webp'))
+                    page.wait_for_function("document.querySelector('tessera-photo-intake').shadowRoot.querySelector('.preview').naturalWidth>0")
+                    assert 'switch-tile.webp' in photo.get_by_role('status').inner_text()
+                    photo.locator('input[type=file]').set_input_files({'name':'bad.txt','mimeType':'text/plain','buffer':b'not an image'})
+                    assert 'previous selection preserved' in photo.get_by_role('status').inner_text()
+                    assert photo.locator('.preview').is_visible()
+                    photo.get_by_role('button',name='Remove').click();assert photo.get_by_role('status').inner_text()=='No image selected'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
