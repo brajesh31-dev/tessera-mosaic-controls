@@ -211,6 +211,39 @@ try:
                     assert zoom.locator('.sample').evaluate("(e)=>e.style.getPropertyValue('--font')")=='28px'
                     zoom.get_by_role('slider').press('Home')
                     assert zoom.get_by_role('status').inner_text()=='12 px'
+                if len(catalog)>=33:
+                    transfer=page.locator('tessera-pair-transfer')
+                    assert transfer.get_by_role('status').inner_text()=='3 available · 0 selected'
+                    transfer.get_by_role('button',name='Move right').click()
+                    assert transfer.get_by_role('status').inner_text()=='2 available · 1 selected'
+                    assert transfer.get_by_role('button',name='Move right').is_disabled()
+                    transfer.get_by_role('combobox').select_option('B')
+                    transfer.get_by_role('button',name='Move right').click()
+                    assert transfer.get_by_role('status').inner_text()=='1 available · 2 selected'
+                    transfer.get_by_role('button',name='Move left').click()
+                    assert transfer.get_by_role('status').inner_text()=='2 available · 1 selected'
+                    transfer.get_by_role('combobox').select_option('A')
+                    transfer.get_by_role('button',name='Move left').click()
+                    assert transfer.get_by_role('status').inner_text()=='3 available · 0 selected'
+                    ratio=page.locator('tessera-aspect-ratio-tile')
+                    ratio.get_by_role('combobox').select_option('16:9')
+                    assert ratio.get_by_role('status').inner_text()=='16:9'
+                    assert ratio.locator('.proof').evaluate("(el)=>el.style.getPropertyValue('--h')")=='37.125%'
+                    ratio.get_by_role('combobox').select_option('3:4')
+                    assert ratio.locator('.proof').evaluate("(el)=>el.style.getPropertyValue('--w')")=='49.5%'
+                    ratio.get_by_role('combobox').select_option('1:1')
+                    assert ratio.get_by_role('status').inner_text()=='1:1'
+                    dial=page.locator('tessera-threshold-dial')
+                    v=dial.get_by_role('slider',name='Value',exact=True)
+                    t=dial.get_by_role('slider',name='Threshold',exact=True)
+                    v.press('End')
+                    assert dial.get_by_role('status').inner_text()=='100 / 60 · Threshold reached'
+                    v.press('Home')
+                    assert dial.get_by_role('status').inner_text()=='0 / 60 · Below threshold'
+                    t.press('Home')
+                    assert dial.get_by_role('status').inner_text()=='0 / 0 · Threshold reached'
+                    t.press('End')
+                    assert dial.get_by_role('status').inner_text()=='0 / 100 · Below threshold'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
