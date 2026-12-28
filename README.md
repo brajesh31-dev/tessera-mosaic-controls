@@ -54,6 +54,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Fraction Wheel](controls/fraction-wheel.mjs) — Choose a numerator and denominator, display exact reduced fractions and proportional arc and percentage.
 - [Angle Converter](controls/angle-converter.mjs) — Move a ceramic protractor needle through 0–180 degrees and calculate the corresponding radian value.
 - [Stock Code](controls/stock-code.mjs) — Normalize a local identifier into four ceramic slots, validate the two-letter/two-digit pattern, and edit or reset.
+- [Time Offset](controls/time-offset.mjs) — Compare a UTC reference time with fixed offsets, calculating previous, same and next calendar days without implying DST rules.
+- [Image Fit](controls/image-fit.mjs) — Change actual image containment, cropping, stretching and vertical anchor of original portrait artwork.
+- [Duration Convert](controls/duration-convert.mjs) — Convert whole seconds, minutes or hours to exact seconds and normalized hours, minutes and seconds.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
