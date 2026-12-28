@@ -209,6 +209,28 @@
     "tag": "tessera-reading-zoom",
     "name": "Reading Zoom",
     "group": "Accessibility",
-    "description": "Adjust actual font size with a moving ceramic reading loupe."
+    "description": "Adjust actual font size with a moving ceramic reading loupe.",
+    "revision": 2
+  },
+  {
+    "slug": "pair-transfer",
+    "tag": "tessera-pair-transfer",
+    "name": "Pair Transfer",
+    "group": "Forms",
+    "description": "Transfer three local ceramic tiles between two exclusive pockets; keyboard selection, genuine ownership and reversal."
+  },
+  {
+    "slug": "aspect-ratio-tile",
+    "tag": "tessera-aspect-ratio-tile",
+    "name": "Aspect Ratio Tile",
+    "group": "Measurement",
+    "description": "Change actual width and height proportions in an illustrated ceramic proof frame."
+  },
+  {
+    "slug": "threshold-dial",
+    "tag": "tessera-threshold-dial",
+    "name": "Threshold Dial",
+    "group": "Measurement",
+    "description": "Move a dial needle and adjustable threshold marker; compare actual local values without controlling hardware."
   }
 ]
