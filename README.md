@@ -57,6 +57,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Time Offset](controls/time-offset.mjs) — Compare a UTC reference time with fixed offsets, calculating previous, same and next calendar days without implying DST rules.
 - [Image Fit](controls/image-fit.mjs) — Change actual image containment, cropping, stretching and vertical anchor of original portrait artwork.
 - [Duration Convert](controls/duration-convert.mjs) — Convert whole seconds, minutes or hours to exact seconds and normalized hours, minutes and seconds.
+- [Text Replace](controls/text-replace.mjs) — Replace literal case-sensitive matches in a local string, show the exact result and restore the original with Undo.
+- [Grid Density](controls/grid-density.mjs) — Reflow six illustrated ceramic tiles into real two-, three- or four-column grids.
+- [Numeric Scrub](controls/numeric-scrub.mjs) — Drag a glazed carriage with bounded relative motion, use keyboard increments or enter an exact integer.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
