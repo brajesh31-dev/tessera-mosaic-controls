@@ -83,5 +83,26 @@
     "name": "Photo Intake",
     "group": "Files",
     "description": "Choose and decode a local PNG, JPEG or WebP with a sliding ceramic release tab."
+  },
+  {
+    "slug": "ceramic-sorter",
+    "tag": "tessera-ceramic-sorter",
+    "name": "Ceramic Sorter",
+    "group": "Records",
+    "description": "Reorder actual sample tile records by name or weight and reverse with moving labels."
+  },
+  {
+    "slug": "dual-stops",
+    "tag": "tessera-dual-stops",
+    "name": "Dual Stops",
+    "group": "Measurement",
+    "description": "Two independent bounds with physical ceramic stops that cannot cross."
+  },
+  {
+    "slug": "tile-note",
+    "tag": "tessera-tile-note",
+    "name": "Tile Note",
+    "group": "Forms",
+    "description": "Save a local note snapshot, clear it and undo with a movable glazed envelope cover."
   }
 ]
