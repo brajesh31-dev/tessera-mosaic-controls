@@ -30,6 +30,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Ceramic Pagination](controls/ceramic-pagination.mjs) — Navigate actual page content through independent ceramic arrow buttons.
 - [Inline Tile Label](controls/inline-tile-label.mjs) — Edit a local label with save, cancel and keyboard Enter/Escape.
 - [Mosaic Tag Editor](controls/mosaic-tag-editor.mjs) — Add and remove up to four unique local tags in glazed ceramic pockets.
+- [Letter Tally](controls/letter-tally.mjs) — Count Unicode code points and whitespace-delimited words in a local caption.
+- [Number Format Tile](controls/number-format-tile.mjs) — Format an actual numeric input for US, Indian or German number conventions.
+- [Tile History](controls/tile-history.mjs) — Adjust a value with true undo, redo and branching revisions.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
