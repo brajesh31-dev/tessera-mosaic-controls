@@ -1,0 +1,10 @@
+const catalog=await fetch('./catalog.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Catalogue unavailable');return r.json();});
+const $=id=>document.getElementById(id);const list=$('list'),cards=[];
+for(const group of [...new Set(catalog.map(x=>x.group))].sort()){const o=document.createElement('option');o.textContent=group;o.value=group;$('group').append(o);}
+function element(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
+for(let i=0;i<catalog.length;i++){
+ const c=catalog[i],card=element('article',null,'control-card');card.id='control-'+c.slug;const heading=element('div',null,'card-head');heading.append(element('p',String(i+1).padStart(3,'0')+' / '+c.group.toUpperCase(),'eyebrow'),element('h3',c.name),element('p',c.description,'desc'));
+ const bench=element('div',null,'bench');try{await import('./controls/'+c.slug+'.mjs?v='+encodeURIComponent(c.revision||'1'));const control=document.createElement(c.tag);bench.append(control);}catch(error){bench.append(element('p','Control unavailable.','error'));console.error(error);}
+ const info=element('div',null,'card-foot');const link=element('a','Source module ↗');link.href='./controls/'+c.slug+'.mjs';const reset=element('button','Reset');reset.addEventListener('click',()=>{const host=bench.querySelector(c.tag);if(host?.formResetCallback)host.formResetCallback();});info.append(link,reset);card.append(heading,bench,info);list.append(card);cards.push([c,card]);}
+function filter(){const q=$('search').value.trim().toLowerCase(),g=$('group').value;let count=0;for(const [c,card] of cards){const show=(g==='all'||c.group===g)&&(!q||[c.name,c.description,c.group].join(' ').toLowerCase().includes(q));card.hidden=!show;if(show)count++;}$('count').textContent=count+' of '+cards.length+' live · 169 target';}
+$('search').addEventListener('input',filter);$('group').addEventListener('change',filter);$('reset').addEventListener('click',()=>{$('search').value='';$('group').value='all';filter();});filter();
