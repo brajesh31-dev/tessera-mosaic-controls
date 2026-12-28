@@ -338,5 +338,26 @@
     "name": "Stock Code",
     "group": "Forms",
     "description": "Normalize a local identifier into four ceramic slots, validate the two-letter/two-digit pattern, and edit or reset."
+  },
+  {
+    "slug": "time-offset",
+    "tag": "tessera-time-offset",
+    "name": "Time Offset",
+    "group": "Timing",
+    "description": "Compare a UTC reference time with fixed offsets, calculating previous, same and next calendar days without implying DST rules."
+  },
+  {
+    "slug": "image-fit",
+    "tag": "tessera-image-fit",
+    "name": "Image Fit",
+    "group": "Mechanisms",
+    "description": "Change actual image containment, cropping, stretching and vertical anchor of original portrait artwork."
+  },
+  {
+    "slug": "duration-convert",
+    "tag": "tessera-duration-convert",
+    "name": "Duration Convert",
+    "group": "Measurement",
+    "description": "Convert whole seconds, minutes or hours to exact seconds and normalized hours, minutes and seconds."
   }
 ]
