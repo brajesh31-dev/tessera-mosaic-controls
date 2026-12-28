@@ -1,0 +1,2 @@
+# Architecture
+The gallery reads the independent control catalogue and registers each custom element from a standalone module. Source WebP artwork is retained in assets/ and embedded into each module, so consumers do not need network asset loads. Native events update real state and the moving ceramic layer. Shadow DOM scopes styles. Each reset affects only its own component. Package preparation produces an individual npm source directory per control and an umbrella with subpath imports; it does not publish.
