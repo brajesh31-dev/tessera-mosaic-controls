@@ -19,5 +19,26 @@
     "name": "Tile Choice",
     "group": "Forms",
     "description": "Select one of three mosaic sockets with an interruptible moving tile and native radio input."
+  },
+  {
+    "slug": "tile-toggle-trio",
+    "tag": "tessera-tile-toggle-trio",
+    "name": "Tile Toggle Trio",
+    "group": "Forms",
+    "description": "Three independently operated ceramic discs with real multiselect and all/none actions."
+  },
+  {
+    "slug": "count-stack",
+    "tag": "tessera-count-stack",
+    "name": "Count Stack",
+    "group": "Measurement",
+    "description": "Add or remove actual illustrated slabs with a bounded 0–5 counter."
+  },
+  {
+    "slug": "hinged-disclosure",
+    "tag": "tessera-hinged-disclosure",
+    "name": "Hinged Disclosure",
+    "group": "Accessibility",
+    "description": "Reveal actual detail content through a moving ceramic lid, and close it again."
   }
 ]
