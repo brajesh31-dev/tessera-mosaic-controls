@@ -27,6 +27,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Tile Comparison](controls/tile-comparison.mjs) — Reveal two actual original tile images with a moving divider and keyboard support.
 - [Contrast Preview](controls/contrast-preview.mjs) — Compute actual relative-luminance ratio and preview native foreground/background colors.
 - [Tile File Queue](controls/tile-file-queue.mjs) — Select up to three local image file names, ignore duplicates and remove individually.
+- [Ceramic Pagination](controls/ceramic-pagination.mjs) — Navigate actual page content through independent ceramic arrow buttons.
+- [Inline Tile Label](controls/inline-tile-label.mjs) — Edit a local label with save, cancel and keyboard Enter/Escape.
+- [Mosaic Tag Editor](controls/mosaic-tag-editor.mjs) — Add and remove up to four unique local tags in glazed ceramic pockets.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
