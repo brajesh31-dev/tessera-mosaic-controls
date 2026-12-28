@@ -168,5 +168,26 @@
     "name": "Mosaic Tag Editor",
     "group": "Forms",
     "description": "Add and remove up to four unique local tags in glazed ceramic pockets."
+  },
+  {
+    "slug": "letter-tally",
+    "tag": "tessera-letter-tally",
+    "name": "Letter Tally",
+    "group": "Forms",
+    "description": "Count Unicode code points and whitespace-delimited words in a local caption."
+  },
+  {
+    "slug": "number-format-tile",
+    "tag": "tessera-number-format-tile",
+    "name": "Number Format Tile",
+    "group": "Measurement",
+    "description": "Format an actual numeric input for US, Indian or German number conventions."
+  },
+  {
+    "slug": "tile-history",
+    "tag": "tessera-tile-history",
+    "name": "Tile History",
+    "group": "Records",
+    "description": "Adjust a value with true undo, redo and branching revisions."
   }
 ]
