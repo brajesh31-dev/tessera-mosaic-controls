@@ -415,6 +415,34 @@ try:
                     assert code.get_by_role('status').inner_text()=='Invalid stock code'
                     code.get_by_role('textbox').fill('')
                     assert code.get_by_role('status').inner_text()=='Enter two letters + two digits'
+                if len(catalog)>=51:
+                    time=page.locator('tessera-time-offset')
+                    time.get_by_label('UTC reference time').fill('23:30')
+                    assert time.get_by_role('status').inner_text()=='23:30 → 05:00 · Next day'
+                    time.get_by_label('UTC reference time').fill('02:15')
+                    time.get_by_label('Fixed UTC offset').select_option('-480')
+                    assert time.get_by_role('status').inner_text()=='02:15 → 18:15 · Previous day'
+                    time.get_by_label('Fixed UTC offset').select_option('0')
+                    assert time.get_by_role('status').inner_text()=='02:15 → 02:15 · Same day'
+                    fit=page.locator('tessera-image-fit')
+                    assert fit.get_by_role('status').inner_text()=='Contain · Center'
+                    fit.get_by_label('Image fit').select_option('cover')
+                    fit.get_by_label('Image anchor').select_option('100%')
+                    assert fit.get_by_role('status').inner_text()=='Cover · Bottom'
+                    assert fit.locator('.portrait').evaluate("(e)=>getComputedStyle(e).objectFit")=='cover'
+                    fit.get_by_label('Image fit').select_option('fill')
+                    assert fit.locator('.portrait').evaluate("(e)=>getComputedStyle(e).objectFit")=='fill'
+                    fit.get_by_label('Image fit').select_option('contain')
+                    assert fit.get_by_role('status').inner_text()=='Contain · Bottom'
+                    duration=page.locator('tessera-duration-convert')
+                    assert duration.get_by_role('status').inner_text()=='5400 s · 1h 30m 0s'
+                    duration.get_by_label('Duration unit').select_option('1')
+                    assert duration.get_by_role('status').inner_text()=='90 s · 0h 1m 30s'
+                    duration.get_by_label('Duration value').fill('2')
+                    duration.get_by_label('Duration unit').select_option('3600')
+                    assert duration.get_by_role('status').inner_text()=='7200 s · 2h 0m 0s'
+                    duration.get_by_label('Duration value').fill('-1')
+                    assert duration.get_by_role('status').inner_text()=='Enter a whole value 0–9999'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
