@@ -373,13 +373,36 @@
     "tag": "tessera-grid-density",
     "name": "Grid Density",
     "group": "Mechanisms",
-    "description": "Reflow six illustrated ceramic tiles into real two-, three- or four-column grids."
+    "description": "Reflow six illustrated ceramic tiles into real two-, three- or four-column grids.",
+    "revision": 2
   },
   {
     "slug": "numeric-scrub",
     "tag": "tessera-numeric-scrub",
     "name": "Numeric Scrub",
     "group": "Measurement",
-    "description": "Drag a glazed carriage with bounded relative motion, use keyboard increments or enter an exact integer."
+    "description": "Drag a glazed carriage with bounded relative motion, use keyboard increments or enter an exact integer.",
+    "revision": 2
+  },
+  {
+    "slug": "bookmark-rack",
+    "tag": "tessera-bookmark-rack",
+    "name": "Bookmark Rack",
+    "group": "Navigation",
+    "description": "Save or remove sample page bookmarks, move through real content and jump to a saved pocket."
+  },
+  {
+    "slug": "paragraph-indent",
+    "tag": "tessera-paragraph-indent",
+    "name": "Paragraph Indent",
+    "group": "Accessibility",
+    "description": "Adjust actual first-line indentation on editable sample text within a handcrafted proof board."
+  },
+  {
+    "slug": "scale-gauge",
+    "tag": "tessera-scale-gauge",
+    "name": "Scale Gauge",
+    "group": "Measurement",
+    "description": "Calculate exact scaled print dimensions in millimeters with a moving ceramic gauge marker."
   }
 ]
