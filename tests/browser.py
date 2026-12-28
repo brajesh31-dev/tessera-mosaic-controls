@@ -672,6 +672,28 @@ try:
                     assert bits.get_by_role('status').inner_text()=='0000000001 · 1'
                     bits.get_by_role('button',name='Clear bits').click()
                     assert bits.get_by_role('status').inner_text()=='0000000000 · 0'
+                if len(catalog)>=78:
+                    palette=page.locator('tessera-palette-swap')
+                    assert palette.get_by_role('status').inner_text()=='#244A96 on #FFF9ED'
+                    palette.get_by_role('button',name='Swap colors').click()
+                    assert palette.get_by_role('status').inner_text()=='#FFF9ED on #244A96'
+                    palette.locator('.proof').evaluate('(e)=>Promise.all(e.getAnimations().map(a=>a.finished))')
+                    assert palette.locator('.proof').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(36, 74, 150)'
+                    palette.get_by_role('button',name='Swap colors').click()
+                    assert palette.get_by_role('status').inner_text()=='#244A96 on #FFF9ED'
+                    font=page.locator('tessera-font-weight')
+                    font.get_by_role('slider').press('End')
+                    assert font.get_by_role('status').inner_text()=='Font weight 900'
+                    assert font.locator('.proof').evaluate('(e)=>getComputedStyle(e).fontWeight')=='900'
+                    font.get_by_role('slider').press('Home')
+                    assert font.get_by_role('status').inner_text()=='Font weight 100'
+                    limit=page.locator('tessera-text-limit')
+                    limit.get_by_role('textbox').fill('A👩‍🎨éB🇮🇳Z')
+                    limit.get_by_role('slider').press('Home')
+                    assert limit.get_by_role('status').inner_text()=='6 graphemes · 5 shown · limit 5'
+                    assert limit.locator('.sample').inner_text()=='A👩‍🎨éB🇮🇳'
+                    limit.get_by_role('slider').press('End')
+                    assert limit.locator('.sample').inner_text()=='A👩‍🎨éB🇮🇳Z'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
