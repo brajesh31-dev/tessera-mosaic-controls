@@ -1,0 +1,37 @@
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from threading import Thread
+from pathlib import Path
+import json
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parents[1];catalog=json.loads((root/'catalog.json').read_text())
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(root),**kwargs)
+    def log_message(self,*args):pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Handler);Thread(target=server.serve_forever,daemon=True).start()
+try:
+    with sync_playwright() as p:
+        b=p.chromium.launch(headless=True)
+        for w in (930,390,320):
+            for motion in ('no-preference','reduce'):
+                ctx=b.new_context(viewport={'width':w,'height':900},reduced_motion=motion)
+                page=ctx.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/')
+                page.wait_for_function('(n)=>document.querySelectorAll(".control-card").length===n',arg=len(catalog))
+                for c in catalog:
+                    h=page.locator(c['tag']);h.scroll_into_view_if_needed();assert h.evaluate('(e)=>!!e.shadowRoot')
+                    page.wait_for_function('(tag)=>[...document.querySelector(tag).shadowRoot.querySelectorAll("img:not([hidden])")].every(i=>i.complete&&i.naturalWidth>0)',arg=c['tag'])
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                sw=page.locator('tessera-mosaic-switch')
+                sw.get_by_role('switch').click();assert sw.get_by_role('status').inner_text()=='ON'
+                sw.get_by_role('switch').press('Space');assert sw.get_by_role('status').inner_text()=='OFF'
+                rail=page.locator('tessera-glaze-stepper')
+                rail.get_by_role('slider').press('End');assert rail.get_by_role('status').inner_text()=='5 / 5'
+                rail.get_by_role('slider').press('Home');assert rail.get_by_role('status').inner_text()=='0 / 5'
+                choice=page.locator('tessera-tile-choice')
+                choice.get_by_role('radio',name='Emerald').click();assert choice.get_by_role('status').inner_text()=='Emerald selected'
+                choice.get_by_role('radio',name='Cobalt').press('Space');assert choice.get_by_role('status').inner_text()=='Cobalt selected'
+                page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
+                page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
+                print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
+                ctx.close()
+        b.close()
+finally:server.shutdown()
