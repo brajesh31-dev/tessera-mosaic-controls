@@ -568,6 +568,29 @@ try:
                     assert theme.locator('.preview').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(25, 50, 88)'
                     theme.get_by_role('switch').press('Space')
                     assert theme.get_by_role('status').inner_text()=='Day palette'
+                if len(catalog)>=66:
+                    watch=page.locator('tessera-ceramic-stopwatch')
+                    assert watch.get_by_role('status').inner_text()=='0.00 s'
+                    watch.get_by_role('button',name='Start').click()
+                    page.wait_for_function("parseFloat(document.querySelector('tessera-ceramic-stopwatch').shadowRoot.querySelector('output').textContent)>=0.10")
+                    watch.get_by_role('button',name='Pause').click()
+                    assert float(watch.get_by_role('status').inner_text().split()[0])>=0.10
+                    watch.get_by_role('button',name='Reset time').click()
+                    assert watch.get_by_role('status').inner_text()=='0.00 s'
+                    overlap=page.locator('tessera-set-overlap')
+                    assert overlap.get_by_role('status').inner_text()=='1 shared · blue'
+                    overlap.get_by_label('Set A').fill('a,a,b,c')
+                    overlap.get_by_label('Set B').fill('b,a,a,d')
+                    assert overlap.get_by_role('status').inner_text()=='2 shared · a, b'
+                    overlap.get_by_label('Set B').fill('d')
+                    assert overlap.get_by_role('status').inner_text()=='0 shared · none'
+                    master=page.locator('tessera-master-check')
+                    master.get_by_role('checkbox',name='Prepare clay').check()
+                    assert master.get_by_role('checkbox',name='Select all').evaluate('(el)=>el.indeterminate')
+                    master.get_by_role('checkbox',name='Select all').click()
+                    assert master.get_by_role('status').inner_text()=='3 of 3 selected'
+                    master.get_by_role('checkbox',name='Select all').press('Space')
+                    assert master.get_by_role('status').inner_text()=='0 of 3 selected'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
