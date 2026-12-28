@@ -168,6 +168,29 @@ try:
                     assert tags.get_by_role('status').inner_text()=='3 / 4 tags · Duplicate ignored'
                     tags.get_by_role('button',name='Remove Coral').click()
                     assert tags.get_by_role('status').inner_text()=='2 / 4 tags'
+                if len(catalog)>=27:
+                    tally=page.locator('tessera-letter-tally')
+                    tally.get_by_role('textbox').fill('A 🌙')
+                    assert tally.get_by_role('status').inner_text()=='3 characters · 2 words'
+                    tally.get_by_role('textbox').fill('')
+                    assert tally.get_by_role('status').inner_text()=='0 characters · 0 words'
+                    fmt=page.locator('tessera-number-format-tile')
+                    assert fmt.get_by_role('status').inner_text()=='123,456.78'
+                    fmt.get_by_label('Number locale').select_option('en-IN')
+                    assert fmt.get_by_role('status').inner_text()=='1,23,456.78'
+                    fmt.get_by_label('Number locale').select_option('de-DE')
+                    assert fmt.get_by_role('status').inner_text()=='123.456,78'
+                    history=page.locator('tessera-tile-history')
+                    history.get_by_role('button',name='+5',exact=True).click()
+                    assert history.get_by_role('status').inner_text()=='55 · revision 2/2'
+                    history.get_by_role('button',name='Undo').click()
+                    assert history.get_by_role('status').inner_text()=='50 · revision 1/2'
+                    history.get_by_role('button',name='Redo').click()
+                    assert history.get_by_role('status').inner_text()=='55 · revision 2/2'
+                    history.get_by_role('button',name='Undo').click()
+                    history.get_by_role('button',name='−5',exact=True).click()
+                    assert history.get_by_role('status').inner_text()=='45 · revision 2/2'
+                    assert history.get_by_role('button',name='Redo').is_disabled()
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
