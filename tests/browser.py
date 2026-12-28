@@ -591,6 +591,32 @@ try:
                     assert master.get_by_role('status').inner_text()=='3 of 3 selected'
                     master.get_by_role('checkbox',name='Select all').press('Space')
                     assert master.get_by_role('status').inner_text()=='0 of 3 selected'
+                if len(catalog)>=69:
+                    temp=page.locator('tessera-temperature-unit')
+                    assert temp.get_by_role('status').inner_text()=='20.00 °C · 68.00 °F · 293.15 K'
+                    temp.get_by_label('Temperature unit').select_option('F')
+                    temp.get_by_label('Temperature value').fill('32')
+                    assert temp.get_by_role('status').inner_text()=='0.00 °C · 32.00 °F · 273.15 K'
+                    temp.get_by_label('Temperature unit').select_option('K')
+                    temp.get_by_label('Temperature value').fill('-1')
+                    assert temp.get_by_role('status').inner_text()=='Enter a temperature at or above absolute zero'
+                    temp.get_by_label('Temperature value').fill('0')
+                    assert temp.get_by_role('status').inner_text()=='-273.15 °C · -459.67 °F · 0.00 K'
+                    leading=page.locator('tessera-line-height')
+                    leading.get_by_role('slider').press('End')
+                    assert leading.get_by_role('status').inner_text()=='2.5 · 40.0 px'
+                    leading.locator('.proof').evaluate('(e)=>Promise.all(e.getAnimations().map(a=>a.finished))')
+                    assert leading.locator('.proof').evaluate('(e)=>getComputedStyle(e).lineHeight')=='40px'
+                    leading.get_by_role('slider').press('Home')
+                    assert leading.get_by_role('status').inner_text()=='1.0 · 16.0 px'
+                    stamp=page.locator('tessera-case-stamp')
+                    stamp.get_by_role('textbox').fill('Café  ÉDITION')
+                    stamp.get_by_role('button',name='UPPER').click()
+                    assert stamp.get_by_role('status').inner_text()=='CAFÉ  ÉDITION'
+                    stamp.get_by_role('button',name='lower').click()
+                    assert stamp.get_by_role('status').inner_text()=='café  édition'
+                    stamp.get_by_role('button',name='Title Case').click()
+                    assert stamp.get_by_role('status').inner_text()=='Café  Édition'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
