@@ -103,6 +103,28 @@
     "tag": "tessera-tile-note",
     "name": "Tile Note",
     "group": "Forms",
-    "description": "Save a local note snapshot, clear it and undo with a movable glazed envelope cover."
+    "description": "Save a local note snapshot, clear it and undo with a movable glazed envelope cover.",
+    "revision": 2
+  },
+  {
+    "slug": "tile-time-dial",
+    "tag": "tessera-tile-time-dial",
+    "name": "Tile Time Dial",
+    "group": "Timing",
+    "description": "Render real hour and minute angles for a chosen local sample time."
+  },
+  {
+    "slug": "ceramic-color-blend",
+    "tag": "tessera-ceramic-color-blend",
+    "name": "Ceramic Color Blend",
+    "group": "Measurement",
+    "description": "Mix three actual RGB values, compute exact hex, and preview a tinted glazed disc."
+  },
+  {
+    "slug": "tile-copy",
+    "tag": "tessera-tile-copy",
+    "name": "Tile Copy",
+    "group": "Forms",
+    "description": "Copy an exact user-entered local text value with a ceramic stamp motion."
   }
 ]
