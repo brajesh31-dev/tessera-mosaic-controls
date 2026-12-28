@@ -40,5 +40,26 @@
     "name": "Hinged Disclosure",
     "group": "Accessibility",
     "description": "Reveal actual detail content through a moving ceramic lid, and close it again."
+  },
+  {
+    "slug": "ceramic-tabs",
+    "tag": "tessera-ceramic-tabs",
+    "name": "Ceramic Tabs",
+    "group": "Navigation",
+    "description": "Change real content panels with a moving tile marker and standard tab keyboard navigation."
+  },
+  {
+    "slug": "calendar-tile",
+    "tag": "tessera-calendar-tile",
+    "name": "Calendar Tile",
+    "group": "Timing",
+    "description": "Pick and step actual calendar dates with leap-day support."
+  },
+  {
+    "slug": "sliding-cap",
+    "tag": "tessera-sliding-cap",
+    "name": "Sliding Cap",
+    "group": "Accessibility",
+    "description": "Reveal and re-mask a fictional sample label with a moving ceramic cap."
   }
 ]
