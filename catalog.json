@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "mosaic-switch",
+    "tag": "tessera-mosaic-switch",
+    "name": "Mosaic Switch",
+    "group": "Mechanisms",
+    "description": "Tap the glazed tile to move between two physical sockets and toggle real boolean state."
+  },
+  {
+    "slug": "glaze-stepper",
+    "tag": "tessera-glaze-stepper",
+    "name": "Glaze Stepper",
+    "group": "Measurement",
+    "description": "Move the tactile rail carriage through six bounded integer positions using pointer or keyboard."
+  },
+  {
+    "slug": "tile-choice",
+    "tag": "tessera-tile-choice",
+    "name": "Tile Choice",
+    "group": "Forms",
+    "description": "Select one of three mosaic sockets with an interruptible moving tile and native radio input."
+  }
+]
