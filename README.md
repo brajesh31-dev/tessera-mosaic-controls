@@ -69,6 +69,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Sample Reveal](controls/sample-reveal.mjs) — A reversible ceramic eye reveals or conceals a fixed practice code without storing any real secrets.
 - [Quarter Calendar](controls/quarter-calendar.mjs) — Navigate exact calendar quarters with leap-day-aware day counts and a moving ceramic month marker.
 - [Day-Night Theme](controls/day-night-theme.mjs) — Rotate a ceramic sun-and-moon medallion to switch the actual scoped sample theme.
+- [Ceramic Stopwatch](controls/ceramic-stopwatch.mjs) — A real elapsed-time stopwatch with a rotating ceramic needle, pause, resume and reset.
+- [Set Overlap](controls/set-overlap.mjs) — Compute unique overlapping comma-separated values using a physical two-bowl ceramic tray.
+- [Master Check](controls/master-check.mjs) — A native mixed-state master checkbox with individually moving ceramic tick marks.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
