@@ -317,6 +317,38 @@ try:
                     assert cmd.locator('.sample').inner_text()=='Mosaic tile'
                     box.press('Escape')
                     assert cmd.get_by_role('status').inner_text()=='4 matching commands'
+                if len(catalog)>=42:
+                    short=page.locator('tessera-shortcut-recorder')
+                    recorder=short.get_by_role('button',name='Record shortcut')
+                    recorder.click()
+                    assert short.get_by_role('status').inner_text()=='Press a modifier + key'
+                    recorder.press('Shift+ArrowUp')
+                    assert short.get_by_role('status').inner_text()=='Saved: Shift+Up'
+                    recorder.click()
+                    recorder.press('Escape')
+                    assert short.get_by_role('status').inner_text()=='Recording cancelled'
+                    assert short.locator('.mod').inner_text()=='Shift'
+                    short.get_by_role('button',name='Clear').click()
+                    assert short.get_by_role('status').inner_text()=='No shortcut saved'
+                    spac=page.locator('tessera-split-workspace')
+                    spac.get_by_role('button',name='25:75').click()
+                    assert spac.get_by_role('status').inner_text()=='25% / 75%'
+                    assert spac.locator('.panes').evaluate("(el)=>el.style.getPropertyValue('--split')")=='25%'
+                    spac.get_by_role('slider').press('End')
+                    assert spac.get_by_role('status').inner_text()=='80% / 20%'
+                    spac.get_by_role('slider').press('Home')
+                    assert spac.get_by_role('status').inner_text()=='20% / 80%'
+                    tip=page.locator('tessera-ceramic-tooltip')
+                    trigger=tip.get_by_role('button',name='Tile care information')
+                    trigger.focus()
+                    assert tip.get_by_role('status').inner_text()=='Hint visible'
+                    assert tip.get_by_role('tooltip').inner_text()=='Hand-glazed tiles: wipe with a soft cloth.'
+                    trigger.press('Escape')
+                    assert tip.get_by_role('status').inner_text()=='Hint hidden'
+                    trigger.click()
+                    assert tip.get_by_role('status').inner_text()=='Hint visible'
+                    trigger.click()
+                    assert tip.get_by_role('status').inner_text()=='Hint hidden'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
