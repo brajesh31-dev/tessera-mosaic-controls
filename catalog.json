@@ -147,5 +147,26 @@
     "name": "Tile File Queue",
     "group": "Files",
     "description": "Select up to three local image file names, ignore duplicates and remove individually."
+  },
+  {
+    "slug": "ceramic-pagination",
+    "tag": "tessera-ceramic-pagination",
+    "name": "Ceramic Pagination",
+    "group": "Navigation",
+    "description": "Navigate actual page content through independent ceramic arrow buttons."
+  },
+  {
+    "slug": "inline-tile-label",
+    "tag": "tessera-inline-tile-label",
+    "name": "Inline Tile Label",
+    "group": "Forms",
+    "description": "Edit a local label with save, cancel and keyboard Enter/Escape."
+  },
+  {
+    "slug": "mosaic-tag-editor",
+    "tag": "tessera-mosaic-tag-editor",
+    "name": "Mosaic Tag Editor",
+    "group": "Forms",
+    "description": "Add and remove up to four unique local tags in glazed ceramic pockets."
   }
 ]
