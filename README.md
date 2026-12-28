@@ -21,6 +21,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Ceramic Sorter](controls/ceramic-sorter.mjs) — Reorder actual sample tile records by name or weight and reverse with moving labels.
 - [Dual Stops](controls/dual-stops.mjs) — Two independent bounds with physical ceramic stops that cannot cross.
 - [Tile Note](controls/tile-note.mjs) — Save a local note snapshot, clear it and undo with a movable glazed envelope cover.
+- [Tile Time Dial](controls/tile-time-dial.mjs) — Render real hour and minute angles for a chosen local sample time.
+- [Ceramic Color Blend](controls/ceramic-color-blend.mjs) — Mix three actual RGB values, compute exact hex, and preview a tinted glazed disc.
+- [Tile Copy](controls/tile-copy.mjs) — Copy an exact user-entered local text value with a ceramic stamp motion.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
