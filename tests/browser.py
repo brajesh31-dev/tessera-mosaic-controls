@@ -29,6 +29,23 @@ try:
                 choice=page.locator('tessera-tile-choice')
                 choice.get_by_role('radio',name='Emerald').click();assert choice.get_by_role('status').inner_text()=='Emerald selected'
                 choice.get_by_role('radio',name='Cobalt').press('Space');assert choice.get_by_role('status').inner_text()=='Cobalt selected'
+                if len(catalog)>=6:
+                    trio=page.locator('tessera-tile-toggle-trio')
+                    trio.get_by_role('checkbox',name='Polish').check();assert trio.get_by_role('status').inner_text()=='2 of 3 enabled'
+                    trio.get_by_role('button',name='All').click();assert trio.get_by_role('status').inner_text()=='3 of 3 enabled'
+                    trio.get_by_role('button',name='None').click();assert trio.get_by_role('status').inner_text()=='0 of 3 enabled'
+                    stack=page.locator('tessera-count-stack')
+                    for _ in range(3):stack.get_by_role('button',name='Add slab').click()
+                    assert stack.get_by_role('status').inner_text()=='5 / 5 slabs'
+                    assert stack.get_by_role('button',name='Add slab').is_disabled()
+                    for _ in range(5):stack.get_by_role('button',name='Remove slab').click()
+                    assert stack.get_by_role('status').inner_text()=='0 / 5 slabs'
+                    disclosure=page.locator('tessera-hinged-disclosure')
+                    disclosure.get_by_role('button',name='Open detail').click()
+                    assert disclosure.get_by_text('Hand glazed').is_visible()
+                    assert disclosure.get_by_role('status').inner_text()=='OPEN'
+                    disclosure.get_by_role('button',name='Close detail').click()
+                    assert not disclosure.get_by_text('Hand glazed').is_visible()
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
