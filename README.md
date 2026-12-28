@@ -33,6 +33,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Letter Tally](controls/letter-tally.mjs) — Count Unicode code points and whitespace-delimited words in a local caption.
 - [Number Format Tile](controls/number-format-tile.mjs) — Format an actual numeric input for US, Indian or German number conventions.
 - [Tile History](controls/tile-history.mjs) — Adjust a value with true undo, redo and branching revisions.
+- [Split Action](controls/split-action.mjs) — Select a local action and apply it explicitly, without changing the applied state on selection.
+- [Address Validation](controls/address-validation.mjs) — Validate native email syntax locally without sending or checking ownership.
+- [Reading Zoom](controls/reading-zoom.mjs) — Adjust actual font size with a moving ceramic reading loupe.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
