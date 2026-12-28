@@ -107,6 +107,23 @@ try:
                     assert note.get_by_role('status').inner_text()=='No saved note'
                     note.get_by_role('button',name='Undo').click()
                     assert note.get_by_role('status').inner_text()=='Saved · 9 characters'
+                if len(catalog)>=18:
+                    time=page.locator('tessera-tile-time-dial')
+                    time.get_by_label('Sample time').fill('03:30')
+                    assert time.get_by_role('status').inner_text()=='03:30'
+                    assert time.locator('.hour').evaluate("(e)=>e.style.getPropertyValue('--angle')")=='15deg'
+                    assert time.locator('.minute').evaluate("(e)=>e.style.getPropertyValue('--angle')")=='90deg'
+                    blend=page.locator('tessera-ceramic-color-blend')
+                    for channel in ('Red','Green','Blue'):blend.get_by_label(channel).press('Home')
+                    assert blend.get_by_role('status').inner_text()=='#000000'
+                    for channel in ('Red','Green','Blue'):blend.get_by_label(channel).press('End')
+                    assert blend.get_by_role('status').inner_text()=='#FFFFFF'
+                    copy=page.locator('tessera-tile-copy')
+                    ctx.grant_permissions(['clipboard-read','clipboard-write'])
+                    copy.get_by_label('Text to copy').fill('MOSAIC 31')
+                    copy.get_by_role('button',name='Copy').click()
+                    page.wait_for_function("document.querySelector('tessera-tile-copy').shadowRoot.querySelector('output').textContent==='Copied · 9 characters'")
+                    assert page.evaluate("navigator.clipboard.readText()")=='MOSAIC 31'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
