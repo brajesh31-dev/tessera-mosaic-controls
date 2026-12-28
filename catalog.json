@@ -315,6 +315,28 @@
     "tag": "tessera-text-direction",
     "name": "Text Direction",
     "group": "Accessibility",
-    "description": "Preview text in native automatic, left-to-right or right-to-left direction, with a responsive arrow tile."
+    "description": "Preview text in native automatic, left-to-right or right-to-left direction, with a responsive arrow tile.",
+    "revision": 2
+  },
+  {
+    "slug": "fraction-wheel",
+    "tag": "tessera-fraction-wheel",
+    "name": "Fraction Wheel",
+    "group": "Measurement",
+    "description": "Choose a numerator and denominator, display exact reduced fractions and proportional arc and percentage."
+  },
+  {
+    "slug": "angle-converter",
+    "tag": "tessera-angle-converter",
+    "name": "Angle Converter",
+    "group": "Measurement",
+    "description": "Move a ceramic protractor needle through 0–180 degrees and calculate the corresponding radian value."
+  },
+  {
+    "slug": "stock-code",
+    "tag": "tessera-stock-code",
+    "name": "Stock Code",
+    "group": "Forms",
+    "description": "Normalize a local identifier into four ceramic slots, validate the two-letter/two-digit pattern, and edit or reset."
   }
 ]
