@@ -60,6 +60,28 @@
     "tag": "tessera-sliding-cap",
     "name": "Sliding Cap",
     "group": "Accessibility",
-    "description": "Reveal and re-mask a fictional sample label with a moving ceramic cap."
+    "description": "Reveal and re-mask a fictional sample label with a moving ceramic cap.",
+    "revision": 2
+  },
+  {
+    "slug": "mosaic-search",
+    "tag": "tessera-mosaic-search",
+    "name": "Mosaic Search",
+    "group": "Forms",
+    "description": "Filter four real sample tile names with animated ceramic magnifier and clear."
+  },
+  {
+    "slug": "tile-progress",
+    "tag": "tessera-tile-progress",
+    "name": "Tile Progress",
+    "group": "Feedback",
+    "description": "Adjust actual bounded completion with a growing glazed tile bar."
+  },
+  {
+    "slug": "photo-intake",
+    "tag": "tessera-photo-intake",
+    "name": "Photo Intake",
+    "group": "Files",
+    "description": "Choose and decode a local PNG, JPEG or WebP with a sliding ceramic release tab."
   }
 ]
