@@ -274,5 +274,26 @@
     "name": "Command Palette",
     "group": "Navigation",
     "description": "Filter local text actions, navigate options with arrows and execute real transformations using Enter or pointer."
+  },
+  {
+    "slug": "shortcut-recorder",
+    "tag": "tessera-shortcut-recorder",
+    "name": "Shortcut Recorder",
+    "group": "Accessibility",
+    "description": "Capture a local modifier-plus-key combination only with explicit recording focus; cancel, save and clear."
+  },
+  {
+    "slug": "split-workspace",
+    "tag": "tessera-split-workspace",
+    "name": "Split Workspace",
+    "group": "Mechanisms",
+    "description": "Adjust two genuine panel widths using a ceramic divider and bounded keyboard range or presets."
+  },
+  {
+    "slug": "ceramic-tooltip",
+    "tag": "tessera-ceramic-tooltip",
+    "name": "Ceramic Tooltip",
+    "group": "Accessibility",
+    "description": "Display a real care hint with hover, focus or tap; dismiss using Escape."
   }
 ]
