@@ -617,6 +617,35 @@ try:
                     assert stamp.get_by_role('status').inner_text()=='café  édition'
                     stamp.get_by_role('button',name='Title Case').click()
                     assert stamp.get_by_role('status').inner_text()=='Café  Édition'
+                if len(catalog)>=72:
+                    rate=page.locator('tessera-ceramic-rating')
+                    rate.get_by_role('radio',name='3 stars').check()
+                    assert rate.get_by_role('status').inner_text()=='3 / 5 stars'
+                    rate.get_by_role('radio',name='3 stars').press('ArrowRight')
+                    assert rate.get_by_role('status').inner_text()=='4 / 5 stars'
+                    rate.get_by_role('button',name='Clear rating').click()
+                    assert rate.get_by_role('status').inner_text()=='Not rated'
+                    accordion=page.locator('tessera-ceramic-accordion')
+                    accordion.get_by_role('button',name='Clay',exact=True).click()
+                    assert accordion.get_by_role('status').inner_text()=='Clay · Shape and dry'
+                    accordion.get_by_role('button',name='Glaze',exact=True).click()
+                    assert accordion.get_by_role('status').inner_text()=='Glaze · Apply the finish'
+                    assert accordion.get_by_role('button',name='Open Clay').get_attribute('aria-expanded')=='false'
+                    accordion.get_by_role('button',name='Glaze',exact=True).click()
+                    assert accordion.get_by_role('status').inner_text()=='All panels closed'
+                    menu=page.locator('tessera-context-stamp')
+                    menu.get_by_role('button',name='Open alignment menu').click(button='right')
+                    assert menu.get_by_role('menu').is_visible()
+                    menu.get_by_role('menuitem',name='Align left').click()
+                    assert menu.get_by_role('status').inner_text()=='Aligned left'
+                    assert menu.locator('.proof').evaluate('(e)=>getComputedStyle(e).textAlign')=='left'
+                    menu.get_by_role('button',name='Open alignment menu').press('Shift+F10')
+                    menu.get_by_role('menuitem',name='Align left').press('ArrowDown')
+                    menu.get_by_role('menuitem',name='Align center').press('Enter')
+                    assert menu.get_by_role('status').inner_text()=='Aligned center'
+                    menu.get_by_role('button',name='Open alignment menu').click()
+                    menu.get_by_role('menuitem',name='Align left').press('Escape')
+                    assert not menu.get_by_role('menu').is_visible()
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
