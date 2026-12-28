@@ -42,6 +42,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Date Span](controls/date-span.mjs) — Measure actual calendar-day intervals, including leap days and reversed/empty input validation.
 - [Currency Label](controls/currency-label.mjs) — Format an entered amount as USD, INR, EUR or JPY without changing its numeric value or claiming conversion.
 - [Setup Path](controls/setup-path.mjs) — Complete a validated three-step local configuration, inspect the review, confirm and go back to edit.
+- [Tile Export](controls/tile-export.mjs) — Edit three bounded quantities and download actual local JSON or CSV records.
+- [CSV Intake](controls/csv-intake.mjs) — Validate a local two-column CSV and display accepted records; invalid files preserve the previous data.
+- [Command Palette](controls/command-palette.mjs) — Filter local text actions, navigate options with arrows and execute real transformations using Enter or pointer.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
