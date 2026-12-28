@@ -488,6 +488,36 @@ try:
                     page.mouse.move(px,py,steps=4)
                     page.mouse.up()
                     assert handle.get_attribute('aria-valuenow')=='500'
+                if len(catalog)>=57:
+                    book=page.locator('tessera-bookmark-rack')
+                    assert book.get_by_role('status').inner_text()=='0 saved · page 1 of 3'
+                    book.get_by_role('button',name='Bookmark current page').click()
+                    book.get_by_role('button',name='Next page').click()
+                    book.get_by_role('button',name='Bookmark current page').click()
+                    assert book.get_by_role('status').inner_text()=='2 saved · page 2 of 3'
+                    book.get_by_role('button',name='Go to Glaze notes bookmark').click()
+                    assert book.get_by_role('status').inner_text()=='2 saved · page 1 of 3'
+                    book.get_by_role('button',name='Bookmark current page').click()
+                    assert book.get_by_role('status').inner_text()=='1 saved · page 1 of 3'
+                    assert book.get_by_role('button',name='Go to Glaze notes bookmark').is_disabled()
+                    indent=page.locator('tessera-paragraph-indent')
+                    indent.get_by_label('First-line indent').press('End')
+                    assert indent.get_by_role('status').inner_text()=='48 px first-line indent'
+                    assert indent.locator('.proof').evaluate("(e)=>e.style.getPropertyValue('--indent')")=='48px'
+                    indent.get_by_label('Paragraph text').fill('Ceramic studio')
+                    assert indent.locator('.proof').inner_text()=='Ceramic studio'
+                    indent.get_by_label('First-line indent').press('Home')
+                    assert indent.get_by_role('status').inner_text()=='0 px first-line indent'
+                    scale=page.locator('tessera-scale-gauge')
+                    assert scale.get_by_role('status').inner_text()=='100% · 120 mm'
+                    scale.get_by_label('Print scale').press('Home')
+                    assert scale.get_by_role('status').inner_text()=='25% · 30 mm'
+                    scale.get_by_label('Print scale').press('End')
+                    assert scale.get_by_role('status').inner_text()=='200% · 240 mm'
+                    scale.get_by_label('Base millimeters').fill('75')
+                    assert scale.get_by_role('status').inner_text()=='200% · 150 mm'
+                    scale.get_by_label('Base millimeters').fill('0')
+                    assert scale.get_by_role('status').inner_text()=='Enter 1–10000 mm'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
