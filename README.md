@@ -63,6 +63,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Bookmark Rack](controls/bookmark-rack.mjs) — Save or remove sample page bookmarks, move through real content and jump to a saved pocket.
 - [Paragraph Indent](controls/paragraph-indent.mjs) — Adjust actual first-line indentation on editable sample text within a handcrafted proof board.
 - [Scale Gauge](controls/scale-gauge.mjs) — Calculate exact scaled print dimensions in millimeters with a moving ceramic gauge marker.
+- [Page Sequence](controls/page-sequence.mjs) — Parse bounded page ranges, reject invalid intervals and show sorted unique page numbers.
+- [Print Bleed](controls/print-bleed.mjs) — Calculate outer print dimensions and show actual proportional trim and bleed geometry.
+- [Number Base Converter](controls/number-base.mjs) — Validate nonnegative integer digits and convert exactly between binary, octal, decimal and hexadecimal.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
