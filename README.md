@@ -48,6 +48,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Shortcut Recorder](controls/shortcut-recorder.mjs) — Capture a local modifier-plus-key combination only with explicit recording focus; cancel, save and clear.
 - [Split Workspace](controls/split-workspace.mjs) — Adjust two genuine panel widths using a ceramic divider and bounded keyboard range or presets.
 - [Ceramic Tooltip](controls/ceramic-tooltip.mjs) — Display a real care hint with hover, focus or tap; dismiss using Escape.
+- [Directional Joystick](controls/directional-joystick.mjs) — Set local two-axis coordinates by dragging a ceramic knob or using standard keyboard arrows, bounded ranges and centering.
+- [Image Turn](controls/image-turn.mjs) — Rotate actual original illustrated artwork in a ceramic frame by reversible quarter turns.
+- [Text Direction](controls/text-direction.mjs) — Preview text in native automatic, left-to-right or right-to-left direction, with a responsive arrow tile.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
