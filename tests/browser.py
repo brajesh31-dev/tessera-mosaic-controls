@@ -443,6 +443,51 @@ try:
                     assert duration.get_by_role('status').inner_text()=='7200 s · 2h 0m 0s'
                     duration.get_by_label('Duration value').fill('-1')
                     assert duration.get_by_role('status').inner_text()=='Enter a whole value 0–9999'
+                if len(catalog)>=54:
+                    rep=page.locator('tessera-text-replace')
+                    rep.get_by_role('button',name='Replace all').click()
+                    assert rep.get_by_role('status').inner_text()=='2 matches replaced'
+                    assert rep.locator('.after').inner_text()=='coral tile, coral glaze'
+                    rep.get_by_role('button',name='Undo').click()
+                    assert rep.locator('.before').inner_text()=='blue tile, blue glaze'
+                    assert rep.locator('.after').inner_text()=='—'
+                    rep.get_by_label('Original text').fill('a.b.c')
+                    rep.get_by_label('Find literal text').fill('.')
+                    rep.get_by_label('Replacement text').fill('-')
+                    rep.get_by_role('button',name='Replace all').click()
+                    assert rep.locator('.after').inner_text()=='a-b-c'
+                    gd=page.locator('tessera-grid-density')
+                    gd.get_by_role('button',name='2 columns').click()
+                    assert gd.get_by_role('status').inner_text()=='2 columns · 3 rows'
+                    assert gd.locator('.grid').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==2
+                    gd.get_by_role('button',name='4 columns').click()
+                    assert gd.get_by_role('status').inner_text()=='4 columns · 2 rows'
+                    assert gd.locator('.grid').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==4
+                    scr=page.locator('tessera-numeric-scrub')
+                    handle=scr.get_by_role('slider',name='Scrub value')
+                    handle.press('ArrowRight')
+                    assert scr.get_by_role('status').inner_text()=='501 / 1000'
+                    handle.press('Shift+ArrowLeft')
+                    assert scr.get_by_role('status').inner_text()=='491 / 1000'
+                    handle.press('End')
+                    assert scr.get_by_role('status').inner_text()=='1000 / 1000'
+                    handle.press('Home')
+                    assert scr.get_by_role('status').inner_text()=='0 / 1000'
+                    num=scr.get_by_label('Exact value')
+                    num.fill('500')
+                    num.press('Tab')
+                    assert scr.get_by_role('status').inner_text()=='500 / 1000'
+                    handle.scroll_into_view_if_needed()
+                    handle.wait_for(state='visible')
+                    r=handle.bounding_box()
+                    px,py=r['x']+r['width']/2,r['y']+r['height']/2
+                    page.mouse.move(px,py)
+                    page.mouse.down()
+                    page.mouse.move(px+20,py,steps=4)
+                    assert int(handle.get_attribute('aria-valuenow'))>500
+                    page.mouse.move(px,py,steps=4)
+                    page.mouse.up()
+                    assert handle.get_attribute('aria-valuenow')=='500'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
