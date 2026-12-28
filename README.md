@@ -15,6 +15,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Ceramic Tabs](controls/ceramic-tabs.mjs) — Change real content panels with a moving tile marker and standard tab keyboard navigation.
 - [Calendar Tile](controls/calendar-tile.mjs) — Pick and step actual calendar dates with leap-day support.
 - [Sliding Cap](controls/sliding-cap.mjs) — Reveal and re-mask a fictional sample label with a moving ceramic cap.
+- [Mosaic Search](controls/mosaic-search.mjs) — Filter four real sample tile names with animated ceramic magnifier and clear.
+- [Tile Progress](controls/tile-progress.mjs) — Adjust actual bounded completion with a growing glazed tile bar.
+- [Photo Intake](controls/photo-intake.mjs) — Choose and decode a local PNG, JPEG or WebP with a sliding ceramic release tab.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
