@@ -81,6 +81,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Border Proof](controls/border-proof.mjs) — Preview actual CSS border styles and widths within an articulated ceramic frame.
 - [File Size Unit](controls/file-size-unit.mjs) — Convert nonnegative integer bytes into binary or decimal storage units, with exact integer rounding.
 - [Bit Tile](controls/bit-tile.mjs) — Toggle ten individual physical tiles to edit a real ten-bit value and see its binary and decimal representations.
+- [Palette Swap](controls/palette-swap.mjs) — Swap actual foreground and background color inputs with reversible ceramic movement and scoped preview.
+- [Font Weight](controls/font-weight.mjs) — Change actual sample CSS font weight with a movable ceramic swatch across five sockets.
+- [Text Limit](controls/text-limit.mjs) — Limit a local text preview by complete Unicode graphemes while preserving the original editor contents.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
