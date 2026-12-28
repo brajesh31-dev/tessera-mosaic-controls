@@ -244,6 +244,40 @@ try:
                     assert dial.get_by_role('status').inner_text()=='0 / 0 · Threshold reached'
                     t.press('End')
                     assert dial.get_by_role('status').inner_text()=='0 / 100 · Below threshold'
+                if len(catalog)>=36:
+                    span=page.locator('tessera-date-span')
+                    assert span.get_by_role('status').inner_text()=='2 elapsed days'
+                    span.get_by_label('End date').fill('2024-02-29')
+                    assert span.get_by_role('status').inner_text()=='1 elapsed day'
+                    span.get_by_label('End date').fill('2024-02-27')
+                    assert span.get_by_role('status').inner_text()=='End precedes start'
+                    span.get_by_label('End date').fill('')
+                    assert span.get_by_role('status').inner_text()=='Choose both dates'
+                    money=page.locator('tessera-currency-label')
+                    assert money.get_by_role('status').inner_text()=='$1,234.50'
+                    money.get_by_role('combobox').select_option('INR')
+                    assert money.get_by_role('status').inner_text()=='₹1,234.50'
+                    money.get_by_role('combobox').select_option('EUR')
+                    assert money.get_by_role('status').inner_text().replace('\u00a0',' ')=='1.234,50 €'
+                    money.get_by_role('combobox').select_option('JPY')
+                    assert money.get_by_role('status').inner_text()=='￥1,235'
+                    wizard=page.locator('tessera-setup-path')
+                    assert wizard.get_by_role('button',name='Next step').is_disabled()
+                    wizard.get_by_role('textbox').fill('Glaze sample')
+                    wizard.get_by_role('button',name='Next step').click()
+                    assert wizard.get_by_role('status').inner_text()=='Step 2 of 3 · Finish'
+                    assert wizard.get_by_role('button',name='Next step').is_disabled()
+                    wizard.get_by_label('Finish choice').select_option('Gloss')
+                    wizard.get_by_role('button',name='Next step').click()
+                    assert wizard.get_by_role('status').inner_text()=='Step 3 of 3 · Review'
+                    wizard.get_by_role('button',name='Confirm setup').click()
+                    assert wizard.get_by_role('status').inner_text()=='Confirmed: Glaze sample · Gloss'
+                    wizard.get_by_role('button',name='Previous step').click()
+                    assert wizard.get_by_role('status').inner_text()=='Step 2 of 3 · Finish'
+                    wizard.get_by_label('Finish choice').select_option('Matte')
+                    wizard.get_by_role('button',name='Next step').click()
+                    wizard.get_by_role('button',name='Confirm setup').click()
+                    assert wizard.get_by_role('status').inner_text()=='Confirmed: Glaze sample · Matte'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
