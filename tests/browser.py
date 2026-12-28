@@ -518,6 +518,30 @@ try:
                     assert scale.get_by_role('status').inner_text()=='200% · 150 mm'
                     scale.get_by_label('Base millimeters').fill('0')
                     assert scale.get_by_role('status').inner_text()=='Enter 1–10000 mm'
+                if len(catalog)>=60:
+                    seq=page.locator('tessera-page-sequence')
+                    assert seq.get_by_role('status').inner_text()=='4 pages · 1, 3, 4, 5'
+                    seq.get_by_role('textbox').fill('7-9,8,1')
+                    assert seq.get_by_role('status').inner_text()=='4 pages · 1, 7, 8, 9'
+                    seq.get_by_role('textbox').fill('9-2')
+                    assert seq.get_by_role('status').inner_text()=='Enter valid page ranges (1–99)'
+                    bleed=page.locator('tessera-print-bleed')
+                    assert bleed.get_by_role('status').inner_text()=='126 × 86 mm including bleed'
+                    bleed.get_by_label('Bleed width').fill('0')
+                    assert bleed.get_by_role('status').inner_text()=='120 × 80 mm including bleed'
+                    bleed.get_by_label('Trim width').fill('0')
+                    assert bleed.get_by_role('status').inner_text()=='Enter valid trim and bleed sizes'
+                    base=page.locator('tessera-number-base')
+                    assert base.get_by_role('status').inner_text()=='Base 2: 11111111'
+                    base.get_by_label('Destination base').select_option('10')
+                    assert base.get_by_role('status').inner_text()=='Base 10: 255'
+                    base.get_by_label('Source base').select_option('2')
+                    assert base.get_by_role('status').inner_text()=='Invalid digits for base 2'
+                    base.get_by_label('Number input').fill('101010')
+                    assert base.get_by_role('status').inner_text()=='Base 10: 42'
+                    base.get_by_label('Source base').select_option('16')
+                    base.get_by_label('Number input').fill('FFFFFFFFFFFFFFFF')
+                    assert base.get_by_role('status').inner_text()=='Base 10: 18446744073709551615'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
