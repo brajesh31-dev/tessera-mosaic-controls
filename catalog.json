@@ -535,5 +535,26 @@
     "name": "Bit Tile",
     "group": "Forms",
     "description": "Toggle ten individual physical tiles to edit a real ten-bit value and see its binary and decimal representations."
+  },
+  {
+    "slug": "palette-swap",
+    "tag": "tessera-palette-swap",
+    "name": "Palette Swap",
+    "group": "Display",
+    "description": "Swap actual foreground and background color inputs with reversible ceramic movement and scoped preview."
+  },
+  {
+    "slug": "font-weight",
+    "tag": "tessera-font-weight",
+    "name": "Font Weight",
+    "group": "Accessibility",
+    "description": "Change actual sample CSS font weight with a movable ceramic swatch across five sockets."
+  },
+  {
+    "slug": "text-limit",
+    "tag": "tessera-text-limit",
+    "name": "Text Limit",
+    "group": "Forms",
+    "description": "Limit a local text preview by complete Unicode graphemes while preserving the original editor contents."
   }
 ]
