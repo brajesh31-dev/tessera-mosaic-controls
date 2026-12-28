@@ -349,6 +349,44 @@ try:
                     assert tip.get_by_role('status').inner_text()=='Hint visible'
                     trigger.click()
                     assert tip.get_by_role('status').inner_text()=='Hint hidden'
+                if len(catalog)>=45:
+                    joy=page.locator('tessera-directional-joystick')
+                    pad=joy.get_by_role('button',name='Position joystick with pointer or arrow keys')
+                    pad.press('ArrowRight')
+                    pad.press('ArrowUp')
+                    assert joy.get_by_role('status').inner_text()=='X 10 · Y 10'
+                    joy.get_by_label('Horizontal position').press('End')
+                    joy.get_by_label('Vertical position').press('Home')
+                    assert joy.get_by_role('status').inner_text()=='X 100 · Y -100'
+                    joy.get_by_role('button',name='Center').click()
+                    assert joy.get_by_role('status').inner_text()=='X 0 · Y 0'
+                    pad.scroll_into_view_if_needed()
+                    rect=pad.bounding_box()
+                    page.mouse.move(rect['x']+rect['width']*.5,rect['y']+rect['height']*.5)
+                    page.mouse.down()
+                    page.mouse.move(rect['x']+rect['width']*.8,rect['y']+rect['height']*.2,steps=4)
+                    page.mouse.up()
+                    assert int(joy.get_by_label('Horizontal position').input_value())>60
+                    assert int(joy.get_by_label('Vertical position').input_value())>60
+                    pad.press('Home')
+                    assert joy.get_by_role('status').inner_text()=='X 0 · Y 0'
+                    turn=page.locator('tessera-image-turn')
+                    turn.get_by_role('button',name='Rotate left').click()
+                    assert turn.get_by_role('status').inner_text()=='270° rotation'
+                    assert turn.locator('.photo').evaluate("(e)=>e.style.getPropertyValue('--angle')")=='-90deg'
+                    turn.get_by_role('button',name='Rotate right').click()
+                    turn.get_by_role('button',name='Rotate right').click()
+                    assert turn.get_by_role('status').inner_text()=='90° rotation'
+                    turn.get_by_role('button',name='Reset rotation').click()
+                    assert turn.get_by_role('status').inner_text()=='0° rotation'
+                    direction=page.locator('tessera-text-direction')
+                    assert direction.get_by_role('status').inner_text()=='Auto: LTR'
+                    direction.get_by_label('Preview text').fill('مرحبا بالعالم')
+                    assert direction.get_by_role('status').inner_text()=='Auto: RTL'
+                    direction.get_by_label('Text direction').select_option('ltr')
+                    assert direction.get_by_role('status').inner_text()=='Explicit: LTR'
+                    direction.get_by_label('Text direction').select_option('rtl')
+                    assert direction.locator('.sample').evaluate("(e)=>getComputedStyle(e).direction")=='rtl'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
