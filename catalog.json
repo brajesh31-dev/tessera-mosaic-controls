@@ -126,5 +126,26 @@
     "name": "Tile Copy",
     "group": "Forms",
     "description": "Copy an exact user-entered local text value with a ceramic stamp motion."
+  },
+  {
+    "slug": "tile-comparison",
+    "tag": "tessera-tile-comparison",
+    "name": "Tile Comparison",
+    "group": "Accessibility",
+    "description": "Reveal two actual original tile images with a moving divider and keyboard support."
+  },
+  {
+    "slug": "contrast-preview",
+    "tag": "tessera-contrast-preview",
+    "name": "Contrast Preview",
+    "group": "Accessibility",
+    "description": "Compute actual relative-luminance ratio and preview native foreground/background colors."
+  },
+  {
+    "slug": "tile-file-queue",
+    "tag": "tessera-tile-file-queue",
+    "name": "Tile File Queue",
+    "group": "Files",
+    "description": "Select up to three local image file names, ignore duplicates and remove individually."
   }
 ]
