@@ -12,6 +12,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Tile Toggle Trio](controls/tile-toggle-trio.mjs) — Three independently operated ceramic discs with real multiselect and all/none actions.
 - [Count Stack](controls/count-stack.mjs) — Add or remove actual illustrated slabs with a bounded 0–5 counter.
 - [Hinged Disclosure](controls/hinged-disclosure.mjs) — Reveal actual detail content through a moving ceramic lid, and close it again.
+- [Ceramic Tabs](controls/ceramic-tabs.mjs) — Change real content panels with a moving tile marker and standard tab keyboard navigation.
+- [Calendar Tile](controls/calendar-tile.mjs) — Pick and step actual calendar dates with leap-day support.
+- [Sliding Cap](controls/sliding-cap.mjs) — Reveal and re-mask a fictional sample label with a moving ceramic cap.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
