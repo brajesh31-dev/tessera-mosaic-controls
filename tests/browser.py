@@ -84,6 +84,29 @@ try:
                     assert 'previous selection preserved' in photo.get_by_role('status').inner_text()
                     assert photo.locator('.preview').is_visible()
                     photo.get_by_role('button',name='Remove').click();assert photo.get_by_role('status').inner_text()=='No image selected'
+                if len(catalog)>=15:
+                    sorter=page.locator('tessera-ceramic-sorter')
+                    sorter.get_by_role('button',name='Weight').click()
+                    assert sorter.get_by_role('status').inner_text()=='Coral → Emerald → Cobalt'
+                    sorter.get_by_role('button',name='Reverse').click()
+                    assert sorter.get_by_role('status').inner_text()=='Cobalt → Emerald → Coral'
+                    sorter.get_by_role('button',name='Name').click()
+                    assert sorter.get_by_role('status').inner_text()=='Cobalt → Coral → Emerald'
+                    dual=page.locator('tessera-dual-stops')
+                    dual.get_by_label('Minimum').press('End')
+                    assert dual.get_by_role('status').inner_text()=='80–80 · span 0'
+                    dual.get_by_label('Maximum').press('End')
+                    assert dual.get_by_role('status').inner_text()=='80–100 · span 20'
+                    dual.get_by_label('Minimum').press('Home')
+                    assert dual.get_by_role('status').inner_text()=='0–100 · span 100'
+                    note=page.locator('tessera-tile-note')
+                    note.get_by_role('textbox').fill('Glaze dry')
+                    note.get_by_role('button',name='Save').click()
+                    assert note.get_by_role('status').inner_text()=='Saved · 9 characters'
+                    note.get_by_role('button',name='Clear').click()
+                    assert note.get_by_role('status').inner_text()=='No saved note'
+                    note.get_by_role('button',name='Undo').click()
+                    assert note.get_by_role('status').inner_text()=='Saved · 9 characters'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
