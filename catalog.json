@@ -425,5 +425,26 @@
     "name": "Number Base Converter",
     "group": "Measurement",
     "description": "Validate nonnegative integer digits and convert exactly between binary, octal, decimal and hexadecimal."
+  },
+  {
+    "slug": "sample-reveal",
+    "tag": "tessera-sample-reveal",
+    "name": "Sample Reveal",
+    "group": "Forms",
+    "description": "A reversible ceramic eye reveals or conceals a fixed practice code without storing any real secrets."
+  },
+  {
+    "slug": "quarter-calendar",
+    "tag": "tessera-quarter-calendar",
+    "name": "Quarter Calendar",
+    "group": "Measurement",
+    "description": "Navigate exact calendar quarters with leap-day-aware day counts and a moving ceramic month marker."
+  },
+  {
+    "slug": "day-night-theme",
+    "tag": "tessera-day-night-theme",
+    "name": "Day-Night Theme",
+    "group": "Display",
+    "description": "Rotate a ceramic sun-and-moon medallion to switch the actual scoped sample theme."
   }
 ]
