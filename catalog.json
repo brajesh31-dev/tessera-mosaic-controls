@@ -476,7 +476,8 @@
     "tag": "tessera-temperature-unit",
     "name": "Temperature Unit",
     "group": "Measurement",
-    "description": "Convert real Celsius, Fahrenheit and Kelvin values with a physical ceramic gauge and absolute-zero validation."
+    "description": "Convert real Celsius, Fahrenheit and Kelvin values with a physical ceramic gauge and absolute-zero validation.",
+    "revision": 2
   },
   {
     "slug": "line-height",
@@ -490,7 +491,8 @@
     "tag": "tessera-case-stamp",
     "name": "Case Stamp",
     "group": "Forms",
-    "description": "Transform local Unicode text to uppercase, lowercase or simple title case with a moving ceramic stamp."
+    "description": "Transform local Unicode text to uppercase, lowercase or simple title case with a moving ceramic stamp.",
+    "revision": 2
   },
   {
     "slug": "ceramic-rating",
@@ -512,5 +514,26 @@
     "name": "Context Stamp",
     "group": "Navigation",
     "description": "Open a keyboard-accessible local menu by click or right click and apply actual sample text alignment."
+  },
+  {
+    "slug": "border-proof",
+    "tag": "tessera-border-proof",
+    "name": "Border Proof",
+    "group": "Display",
+    "description": "Preview actual CSS border styles and widths within an articulated ceramic frame."
+  },
+  {
+    "slug": "file-size-unit",
+    "tag": "tessera-file-size-unit",
+    "name": "File Size Unit",
+    "group": "Measurement",
+    "description": "Convert nonnegative integer bytes into binary or decimal storage units, with exact integer rounding."
+  },
+  {
+    "slug": "bit-tile",
+    "tag": "tessera-bit-tile",
+    "name": "Bit Tile",
+    "group": "Forms",
+    "description": "Toggle ten individual physical tiles to edit a real ten-bit value and see its binary and decimal representations."
   }
 ]
