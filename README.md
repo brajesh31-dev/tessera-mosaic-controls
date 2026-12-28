@@ -75,6 +75,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Temperature Unit](controls/temperature-unit.mjs) — Convert real Celsius, Fahrenheit and Kelvin values with a physical ceramic gauge and absolute-zero validation.
 - [Line Height](controls/line-height.mjs) — Adjust actual sample typography leading using a movable ceramic rail grip.
 - [Case Stamp](controls/case-stamp.mjs) — Transform local Unicode text to uppercase, lowercase or simple title case with a moving ceramic stamp.
+- [Ceramic Rating](controls/ceramic-rating.mjs) — A native five-star radio rating that fills physical ceramic sockets; clear or adjust with keyboard.
+- [Ceramic Accordion](controls/ceramic-accordion.mjs) — Three physical hinged ceramic doors expose actual mutually exclusive disclosure content.
+- [Context Stamp](controls/context-stamp.mjs) — Open a keyboard-accessible local menu by click or right click and apply actual sample text alignment.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
