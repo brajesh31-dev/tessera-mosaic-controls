@@ -39,6 +39,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Pair Transfer](controls/pair-transfer.mjs) — Transfer three local ceramic tiles between two exclusive pockets; keyboard selection, genuine ownership and reversal.
 - [Aspect Ratio Tile](controls/aspect-ratio-tile.mjs) — Change actual width and height proportions in an illustrated ceramic proof frame.
 - [Threshold Dial](controls/threshold-dial.mjs) — Move a dial needle and adjustable threshold marker; compare actual local values without controlling hardware.
+- [Date Span](controls/date-span.mjs) — Measure actual calendar-day intervals, including leap days and reversed/empty input validation.
+- [Currency Label](controls/currency-label.mjs) — Format an entered amount as USD, INR, EUR or JPY without changing its numeric value or claiming conversion.
+- [Setup Path](controls/setup-path.mjs) — Complete a validated three-step local configuration, inspect the review, confirm and go back to edit.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
