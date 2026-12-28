@@ -1,0 +1,1 @@
+Tessera Mosaic Controls: original standalone zero-dependency custom elements with embedded independent ceramic artwork. Every control has a distinct useful interaction, accessible native input, visible status, reversible behavior and reduced motion. The gallery is discovery only. See SKILL.md and docs/architecture.md.
