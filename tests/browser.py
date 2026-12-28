@@ -143,6 +143,31 @@ try:
                     assert queue.get_by_role('status').inner_text()=='2 / 3 queued'
                     queue.get_by_role('button',name='Clear queue').click()
                     assert queue.get_by_role('status').inner_text()=='0 / 3 queued'
+                if len(catalog)>=24:
+                    pages=page.locator('tessera-ceramic-pagination')
+                    assert pages.get_by_role('button',name='Previous page').is_disabled()
+                    pages.get_by_role('button',name='Next page').click();assert pages.get_by_role('status').inner_text()=='Page 2 of 3'
+                    pages.get_by_role('button',name='Next page').click();assert pages.get_by_role('status').inner_text()=='Page 3 of 3'
+                    assert pages.get_by_role('button',name='Next page').is_disabled()
+                    pages.get_by_role('button',name='Previous page').click();assert pages.get_by_role('status').inner_text()=='Page 2 of 3'
+                    edit=page.locator('tessera-inline-tile-label')
+                    edit.get_by_role('button',name='Edit label').click()
+                    edit.get_by_role('textbox').fill('Coral tile')
+                    edit.get_by_role('textbox').press('Enter')
+                    assert edit.get_by_role('status').inner_text()=='Saved: Coral tile'
+                    edit.get_by_role('button',name='Edit label').click()
+                    edit.get_by_role('textbox').fill('Discard')
+                    edit.get_by_role('textbox').press('Escape')
+                    assert edit.get_by_role('status').inner_text()=='Coral tile'
+                    tags=page.locator('tessera-mosaic-tag-editor')
+                    tags.get_by_role('textbox').fill('Coral')
+                    tags.get_by_role('button',name='Add').click()
+                    assert tags.get_by_role('status').inner_text()=='3 / 4 tags'
+                    tags.get_by_role('textbox').fill('coral')
+                    tags.get_by_role('button',name='Add').click()
+                    assert tags.get_by_role('status').inner_text()=='3 / 4 tags · Duplicate ignored'
+                    tags.get_by_role('button',name='Remove Coral').click()
+                    assert tags.get_by_role('status').inner_text()=='2 / 4 tags'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
