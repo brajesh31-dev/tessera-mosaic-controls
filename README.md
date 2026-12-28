@@ -78,6 +78,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Ceramic Rating](controls/ceramic-rating.mjs) — A native five-star radio rating that fills physical ceramic sockets; clear or adjust with keyboard.
 - [Ceramic Accordion](controls/ceramic-accordion.mjs) — Three physical hinged ceramic doors expose actual mutually exclusive disclosure content.
 - [Context Stamp](controls/context-stamp.mjs) — Open a keyboard-accessible local menu by click or right click and apply actual sample text alignment.
+- [Border Proof](controls/border-proof.mjs) — Preview actual CSS border styles and widths within an articulated ceramic frame.
+- [File Size Unit](controls/file-size-unit.mjs) — Convert nonnegative integer bytes into binary or decimal storage units, with exact integer rounding.
+- [Bit Tile](controls/bit-tile.mjs) — Toggle ten individual physical tiles to edit a real ten-bit value and see its binary and decimal representations.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
