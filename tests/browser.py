@@ -46,6 +46,22 @@ try:
                     assert disclosure.get_by_role('status').inner_text()=='OPEN'
                     disclosure.get_by_role('button',name='Close detail').click()
                     assert not disclosure.get_by_text('Hand glazed').is_visible()
+                if len(catalog)>=9:
+                    tabs=page.locator('tessera-ceramic-tabs')
+                    tabs.get_by_role('tab',name='Shape').press('ArrowRight')
+                    assert tabs.get_by_role('status').inner_text()=='Glaze selected'
+                    assert tabs.get_by_role('tabpanel',name='Glaze').is_visible()
+                    tabs.get_by_role('tab',name='Glaze').press('End')
+                    assert tabs.get_by_role('status').inner_text()=='Finish selected'
+                    tabs.get_by_role('tab',name='Finish').press('Home')
+                    assert tabs.get_by_role('status').inner_text()=='Shape selected'
+                    date=page.locator('tessera-calendar-tile')
+                    date.get_by_role('button',name='Next day').click();assert date.get_by_role('status').inner_text()=='2028-02-29'
+                    date.get_by_role('button',name='Next day').click();assert date.get_by_role('status').inner_text()=='2028-03-01'
+                    date.get_by_role('button',name='Previous day').click();assert date.get_by_role('status').inner_text()=='2028-02-29'
+                    cap=page.locator('tessera-sliding-cap')
+                    cap.get_by_role('button',name='Reveal sample').click();assert cap.get_by_role('status').inner_text()=='MOSA-31'
+                    cap.get_by_role('button',name='Hide sample').click();assert cap.get_by_role('status').inner_text()=='••••-••'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
