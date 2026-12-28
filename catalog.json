@@ -431,14 +431,16 @@
     "tag": "tessera-sample-reveal",
     "name": "Sample Reveal",
     "group": "Forms",
-    "description": "A reversible ceramic eye reveals or conceals a fixed practice code without storing any real secrets."
+    "description": "A reversible ceramic eye reveals or conceals a fixed practice code without storing any real secrets.",
+    "revision": 2
   },
   {
     "slug": "quarter-calendar",
     "tag": "tessera-quarter-calendar",
     "name": "Quarter Calendar",
     "group": "Measurement",
-    "description": "Navigate exact calendar quarters with leap-day-aware day counts and a moving ceramic month marker."
+    "description": "Navigate exact calendar quarters with leap-day-aware day counts and a moving ceramic month marker.",
+    "revision": 2
   },
   {
     "slug": "day-night-theme",
@@ -446,5 +448,26 @@
     "name": "Day-Night Theme",
     "group": "Display",
     "description": "Rotate a ceramic sun-and-moon medallion to switch the actual scoped sample theme."
+  },
+  {
+    "slug": "ceramic-stopwatch",
+    "tag": "tessera-ceramic-stopwatch",
+    "name": "Ceramic Stopwatch",
+    "group": "Timing",
+    "description": "A real elapsed-time stopwatch with a rotating ceramic needle, pause, resume and reset."
+  },
+  {
+    "slug": "set-overlap",
+    "tag": "tessera-set-overlap",
+    "name": "Set Overlap",
+    "group": "Records",
+    "description": "Compute unique overlapping comma-separated values using a physical two-bowl ceramic tray."
+  },
+  {
+    "slug": "master-check",
+    "tag": "tessera-master-check",
+    "name": "Master Check",
+    "group": "Forms",
+    "description": "A native mixed-state master checkbox with individually moving ceramic tick marks."
   }
 ]
