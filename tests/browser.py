@@ -646,6 +646,32 @@ try:
                     menu.get_by_role('button',name='Open alignment menu').click()
                     menu.get_by_role('menuitem',name='Align left').press('Escape')
                     assert not menu.get_by_role('menu').is_visible()
+                if len(catalog)>=75:
+                    border=page.locator('tessera-border-proof')
+                    border.get_by_label('Border style').select_option('dashed')
+                    border.get_by_role('slider').press('End')
+                    assert border.get_by_role('status').inner_text()=='12px dashed'
+                    border.locator('.proof').evaluate('(e)=>Promise.all(e.getAnimations().map(a=>a.finished))')
+                    assert border.locator('.proof').evaluate('(e)=>getComputedStyle(e).borderTopWidth')=='12px'
+                    assert border.locator('.proof').evaluate('(e)=>getComputedStyle(e).borderTopStyle')=='dashed'
+                    border.get_by_role('slider').press('Home')
+                    assert border.get_by_role('status').inner_text()=='1px dashed'
+                    size=page.locator('tessera-file-size-unit')
+                    assert size.get_by_role('status').inner_text()=='1.00 MiB'
+                    size.get_by_label('File size units').select_option('1000')
+                    assert size.get_by_role('status').inner_text()=='1.05 MB'
+                    size.get_by_label('Byte count').fill('0')
+                    assert size.get_by_role('status').inner_text()=='0 B'
+                    size.get_by_label('Byte count').fill('-1')
+                    assert size.get_by_role('status').inner_text()=='Enter 1–24 digits of nonnegative bytes'
+                    bits=page.locator('tessera-bit-tile')
+                    bits.get_by_role('checkbox',name='Bit 9').check()
+                    bits.get_by_role('checkbox',name='Bit 0').check()
+                    assert bits.get_by_role('status').inner_text()=='1000000001 · 513'
+                    bits.get_by_role('checkbox',name='Bit 9').press('Space')
+                    assert bits.get_by_role('status').inner_text()=='0000000001 · 1'
+                    bits.get_by_role('button',name='Clear bits').click()
+                    assert bits.get_by_role('status').inner_text()=='0000000000 · 0'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
