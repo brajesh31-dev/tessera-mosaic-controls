@@ -45,6 +45,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Tile Export](controls/tile-export.mjs) — Edit three bounded quantities and download actual local JSON or CSV records.
 - [CSV Intake](controls/csv-intake.mjs) — Validate a local two-column CSV and display accepted records; invalid files preserve the previous data.
 - [Command Palette](controls/command-palette.mjs) — Filter local text actions, navigate options with arrows and execute real transformations using Enter or pointer.
+- [Shortcut Recorder](controls/shortcut-recorder.mjs) — Capture a local modifier-plus-key combination only with explicit recording focus; cancel, save and clear.
+- [Split Workspace](controls/split-workspace.mjs) — Adjust two genuine panel widths using a ceramic divider and bounded keyboard range or presets.
+- [Ceramic Tooltip](controls/ceramic-tooltip.mjs) — Display a real care hint with hover, focus or tap; dismiss using Escape.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
