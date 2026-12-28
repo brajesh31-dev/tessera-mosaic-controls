@@ -358,6 +358,28 @@
     "tag": "tessera-duration-convert",
     "name": "Duration Convert",
     "group": "Measurement",
-    "description": "Convert whole seconds, minutes or hours to exact seconds and normalized hours, minutes and seconds."
+    "description": "Convert whole seconds, minutes or hours to exact seconds and normalized hours, minutes and seconds.",
+    "revision": 2
+  },
+  {
+    "slug": "text-replace",
+    "tag": "tessera-text-replace",
+    "name": "Text Replace",
+    "group": "Forms",
+    "description": "Replace literal case-sensitive matches in a local string, show the exact result and restore the original with Undo."
+  },
+  {
+    "slug": "grid-density",
+    "tag": "tessera-grid-density",
+    "name": "Grid Density",
+    "group": "Mechanisms",
+    "description": "Reflow six illustrated ceramic tiles into real two-, three- or four-column grids."
+  },
+  {
+    "slug": "numeric-scrub",
+    "tag": "tessera-numeric-scrub",
+    "name": "Numeric Scrub",
+    "group": "Measurement",
+    "description": "Drag a glazed carriage with bounded relative motion, use keyboard increments or enter an exact integer."
   }
 ]
