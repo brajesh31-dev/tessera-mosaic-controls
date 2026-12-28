@@ -18,6 +18,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Mosaic Search](controls/mosaic-search.mjs) — Filter four real sample tile names with animated ceramic magnifier and clear.
 - [Tile Progress](controls/tile-progress.mjs) — Adjust actual bounded completion with a growing glazed tile bar.
 - [Photo Intake](controls/photo-intake.mjs) — Choose and decode a local PNG, JPEG or WebP with a sliding ceramic release tab.
+- [Ceramic Sorter](controls/ceramic-sorter.mjs) — Reorder actual sample tile records by name or weight and reverse with moving labels.
+- [Dual Stops](controls/dual-stops.mjs) — Two independent bounds with physical ceramic stops that cannot cross.
+- [Tile Note](controls/tile-note.mjs) — Save a local note snapshot, clear it and undo with a movable glazed envelope cover.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
