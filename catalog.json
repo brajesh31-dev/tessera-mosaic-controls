@@ -232,5 +232,26 @@
     "name": "Threshold Dial",
     "group": "Measurement",
     "description": "Move a dial needle and adjustable threshold marker; compare actual local values without controlling hardware."
+  },
+  {
+    "slug": "date-span",
+    "tag": "tessera-date-span",
+    "name": "Date Span",
+    "group": "Timing",
+    "description": "Measure actual calendar-day intervals, including leap days and reversed/empty input validation."
+  },
+  {
+    "slug": "currency-label",
+    "tag": "tessera-currency-label",
+    "name": "Currency Label",
+    "group": "Measurement",
+    "description": "Format an entered amount as USD, INR, EUR or JPY without changing its numeric value or claiming conversion."
+  },
+  {
+    "slug": "setup-path",
+    "tag": "tessera-setup-path",
+    "name": "Setup Path",
+    "group": "Forms",
+    "description": "Complete a validated three-step local configuration, inspect the review, confirm and go back to edit."
   }
 ]
