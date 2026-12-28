@@ -278,6 +278,45 @@ try:
                     wizard.get_by_role('button',name='Next step').click()
                     wizard.get_by_role('button',name='Confirm setup').click()
                     assert wizard.get_by_role('status').inner_text()=='Confirmed: Glaze sample · Matte'
+                if len(catalog)>=39:
+                    export=page.locator('tessera-tile-export')
+                    assert export.get_by_role('status').inner_text()=='6 tiles · ready'
+                    export.get_by_label('Cobalt quantity').fill('5')
+                    assert export.get_by_role('status').inner_text()=='9 tiles · ready'
+                    with page.expect_download() as dl:
+                        export.get_by_role('button',name='Download JSON').click()
+                    assert json.loads(Path(dl.value.path()).read_text())==[{'name':'Cobalt','count':5},{'name':'Coral','count':1},{'name':'Emerald','count':3}]
+                    with page.expect_download() as dl:
+                        export.get_by_role('button',name='Download CSV').click()
+                    assert Path(dl.value.path()).read_bytes()==b'name,count\nCobalt,5\nCoral,1\nEmerald,3\n'
+                    export.get_by_label('Coral quantity').fill('-1')
+                    assert export.get_by_role('button',name='Download JSON').is_disabled()
+                    intake=page.locator('tessera-csv-intake')
+                    intake.locator('input').set_input_files({'name':'tiles.csv','mimeType':'text/csv','buffer':b'name,count\nCobalt,5\nCoral,1\n'})
+                    page.wait_for_function("()=>document.querySelector('tessera-csv-intake').shadowRoot.querySelector('output').textContent==='2 valid records imported'")
+                    assert intake.locator('.summary').inner_text()=='2 records · 6 tiles'
+                    intake.locator('input').set_input_files({'name':'bad.csv','mimeType':'text/csv','buffer':b'name,count\nCoral,4\nCoral,9\n'})
+                    page.wait_for_function("()=>document.querySelector('tessera-csv-intake').shadowRoot.querySelector('output').textContent==='Invalid CSV data · previous records kept'")
+                    assert intake.locator('.summary').inner_text()=='2 records · 6 tiles'
+                    intake.get_by_role('button',name='Clear imported records').click()
+                    assert intake.get_by_role('status').inner_text()=='No imported records'
+                    cmd=page.locator('tessera-command-palette')
+                    box=cmd.get_by_role('combobox',name='Search local commands')
+                    box.fill('case')
+                    assert cmd.get_by_role('status').inner_text()=='2 matching commands'
+                    box.press('Enter')
+                    assert cmd.locator('.sample').inner_text()=='MOSAIC TILE'
+                    box.press('ArrowDown')
+                    box.press('Enter')
+                    assert cmd.locator('.sample').inner_text()=='mosaic tile'
+                    box.fill('reverse')
+                    box.press('Enter')
+                    assert cmd.locator('.sample').inner_text()=='elit ciasom'
+                    box.fill('restore')
+                    box.press('Enter')
+                    assert cmd.locator('.sample').inner_text()=='Mosaic tile'
+                    box.press('Escape')
+                    assert cmd.get_by_role('status').inner_text()=='4 matching commands'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
