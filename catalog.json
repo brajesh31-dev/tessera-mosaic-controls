@@ -454,7 +454,8 @@
     "tag": "tessera-ceramic-stopwatch",
     "name": "Ceramic Stopwatch",
     "group": "Timing",
-    "description": "A real elapsed-time stopwatch with a rotating ceramic needle, pause, resume and reset."
+    "description": "A real elapsed-time stopwatch with a rotating ceramic needle, pause, resume and reset.",
+    "revision": 2
   },
   {
     "slug": "set-overlap",
@@ -490,5 +491,26 @@
     "name": "Case Stamp",
     "group": "Forms",
     "description": "Transform local Unicode text to uppercase, lowercase or simple title case with a moving ceramic stamp."
+  },
+  {
+    "slug": "ceramic-rating",
+    "tag": "tessera-ceramic-rating",
+    "name": "Ceramic Rating",
+    "group": "Forms",
+    "description": "A native five-star radio rating that fills physical ceramic sockets; clear or adjust with keyboard."
+  },
+  {
+    "slug": "ceramic-accordion",
+    "tag": "tessera-ceramic-accordion",
+    "name": "Ceramic Accordion",
+    "group": "Navigation",
+    "description": "Three physical hinged ceramic doors expose actual mutually exclusive disclosure content."
+  },
+  {
+    "slug": "context-stamp",
+    "tag": "tessera-context-stamp",
+    "name": "Context Stamp",
+    "group": "Navigation",
+    "description": "Open a keyboard-accessible local menu by click or right click and apply actual sample text alignment."
   }
 ]
