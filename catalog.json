@@ -253,5 +253,26 @@
     "name": "Setup Path",
     "group": "Forms",
     "description": "Complete a validated three-step local configuration, inspect the review, confirm and go back to edit."
+  },
+  {
+    "slug": "tile-export",
+    "tag": "tessera-tile-export",
+    "name": "Tile Export",
+    "group": "Files",
+    "description": "Edit three bounded quantities and download actual local JSON or CSV records."
+  },
+  {
+    "slug": "csv-intake",
+    "tag": "tessera-csv-intake",
+    "name": "CSV Intake",
+    "group": "Files",
+    "description": "Validate a local two-column CSV and display accepted records; invalid files preserve the previous data."
+  },
+  {
+    "slug": "command-palette",
+    "tag": "tessera-command-palette",
+    "name": "Command Palette",
+    "group": "Navigation",
+    "description": "Filter local text actions, navigate options with arrows and execute real transformations using Enter or pointer."
   }
 ]
