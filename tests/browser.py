@@ -542,6 +542,32 @@ try:
                     base.get_by_label('Source base').select_option('16')
                     base.get_by_label('Number input').fill('FFFFFFFFFFFFFFFF')
                     assert base.get_by_role('status').inner_text()=='Base 10: 18446744073709551615'
+                if len(catalog)>=63:
+                    reveal=page.locator('tessera-sample-reveal')
+                    assert reveal.get_by_label('Practice code').get_attribute('type')=='password'
+                    reveal.get_by_role('button',name='Reveal sample').click()
+                    assert reveal.get_by_label('Practice code').get_attribute('type')=='text'
+                    assert reveal.get_by_role('status').inner_text()=='Sample visible'
+                    reveal.get_by_role('button',name='Hide sample').click()
+                    assert reveal.get_by_label('Practice code').get_attribute('type')=='password'
+                    quarter=page.locator('tessera-quarter-calendar')
+                    assert quarter.get_by_role('status').inner_text()=='Q1 2024 · 91 days'
+                    quarter.get_by_role('button',name='Previous quarter').click()
+                    assert quarter.get_by_role('status').inner_text()=='Q4 2023 · 92 days'
+                    quarter.get_by_role('button',name='Next quarter').click()
+                    quarter.get_by_label('Calendar year').fill('2023')
+                    assert quarter.get_by_role('status').inner_text()=='Q1 2023 · 90 days'
+                    quarter.get_by_label('Calendar year').fill('1900')
+                    quarter.get_by_role('button',name='Previous quarter').click()
+                    assert quarter.get_by_role('status').inner_text()=='Q1 1900 · 90 days'
+                    theme=page.locator('tessera-day-night-theme')
+                    assert theme.locator('.preview').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(255, 249, 237)'
+                    theme.get_by_role('switch').click()
+                    assert theme.get_by_role('status').inner_text()=='Night palette'
+                    theme.locator('.preview').evaluate('(e)=>Promise.all(e.getAnimations().map(a=>a.finished))')
+                    assert theme.locator('.preview').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(25, 50, 88)'
+                    theme.get_by_role('switch').press('Space')
+                    assert theme.get_by_role('status').inner_text()=='Day palette'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
