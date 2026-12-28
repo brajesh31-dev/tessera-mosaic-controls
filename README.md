@@ -9,6 +9,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Mosaic Switch](controls/mosaic-switch.mjs) — Tap the glazed tile to move between two physical sockets and toggle real boolean state.
 - [Glaze Stepper](controls/glaze-stepper.mjs) — Move the tactile rail carriage through six bounded integer positions using pointer or keyboard.
 - [Tile Choice](controls/tile-choice.mjs) — Select one of three mosaic sockets with an interruptible moving tile and native radio input.
+- [Tile Toggle Trio](controls/tile-toggle-trio.mjs) — Three independently operated ceramic discs with real multiselect and all/none actions.
+- [Count Stack](controls/count-stack.mjs) — Add or remove actual illustrated slabs with a bounded 0–5 counter.
+- [Hinged Disclosure](controls/hinged-disclosure.mjs) — Reveal actual detail content through a moving ceramic lid, and close it again.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
