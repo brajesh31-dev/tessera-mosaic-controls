@@ -124,6 +124,25 @@ try:
                     copy.get_by_role('button',name='Copy').click()
                     page.wait_for_function("document.querySelector('tessera-tile-copy').shadowRoot.querySelector('output').textContent==='Copied · 9 characters'")
                     assert page.evaluate("navigator.clipboard.readText()")=='MOSAIC 31'
+                if len(catalog)>=21:
+                    comp=page.locator('tessera-tile-comparison')
+                    comp.get_by_role('slider').press('End');assert comp.get_by_role('status').inner_text()=='100% floral'
+                    comp.get_by_role('slider').press('Home');assert comp.get_by_role('status').inner_text()=='0% floral'
+                    contrast=page.locator('tessera-contrast-preview')
+                    assert contrast.get_by_role('status').inner_text()=='21.00:1'
+                    contrast.get_by_label('Background').fill('#000000')
+                    assert contrast.get_by_role('status').inner_text()=='1.00:1'
+                    contrast.get_by_label('Background').fill('#ffffff')
+                    assert contrast.get_by_role('status').inner_text()=='21.00:1'
+                    queue=page.locator('tessera-tile-file-queue')
+                    queue.locator('input[type=file]').set_input_files([str(root/'assets'/'switch-tile.webp'),str(root/'assets'/'choice-tile.webp')])
+                    assert queue.get_by_role('status').inner_text()=='2 / 3 queued'
+                    queue.locator('input[type=file]').set_input_files([str(root/'assets'/'switch-tile.webp'),str(root/'assets'/'step-carriage.webp')])
+                    assert queue.get_by_role('status').inner_text()=='3 / 3 queued · 1 skipped'
+                    queue.get_by_role('button',name='Remove switch-tile.webp').click()
+                    assert queue.get_by_role('status').inner_text()=='2 / 3 queued'
+                    queue.get_by_role('button',name='Clear queue').click()
+                    assert queue.get_by_role('status').inner_text()=='0 / 3 queued'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
