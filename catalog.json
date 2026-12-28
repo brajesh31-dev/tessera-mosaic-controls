@@ -404,5 +404,26 @@
     "name": "Scale Gauge",
     "group": "Measurement",
     "description": "Calculate exact scaled print dimensions in millimeters with a moving ceramic gauge marker."
+  },
+  {
+    "slug": "page-sequence",
+    "tag": "tessera-page-sequence",
+    "name": "Page Sequence",
+    "group": "Forms",
+    "description": "Parse bounded page ranges, reject invalid intervals and show sorted unique page numbers."
+  },
+  {
+    "slug": "print-bleed",
+    "tag": "tessera-print-bleed",
+    "name": "Print Bleed",
+    "group": "Measurement",
+    "description": "Calculate outer print dimensions and show actual proportional trim and bleed geometry."
+  },
+  {
+    "slug": "number-base",
+    "tag": "tessera-number-base",
+    "name": "Number Base Converter",
+    "group": "Measurement",
+    "description": "Validate nonnegative integer digits and convert exactly between binary, octal, decimal and hexadecimal."
   }
 ]
