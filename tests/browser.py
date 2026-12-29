@@ -902,6 +902,31 @@ try:
                     assert carousel.get_by_role('status').inner_text()=='1 / 2 · Koi'
                     carousel.get_by_role('button',name='Previous mural').click()
                     assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
+                if len(catalog)>=105:
+                    styles=page.locator('tessera-format-switches')
+                    styles.get_by_role('button',name='Bold').click()
+                    styles.get_by_role('button',name='Italic').click()
+                    assert styles.get_by_role('status').inner_text()=='bold, italic'
+                    assert styles.locator('.proof').evaluate('(e)=>getComputedStyle(e).fontWeight')=='700'
+                    assert styles.locator('.proof').evaluate('(e)=>getComputedStyle(e).fontStyle')=='italic'
+                    styles.get_by_role('button',name='Bold').click()
+                    assert styles.locator('.proof').evaluate('(e)=>getComputedStyle(e).fontWeight')=='400'
+                    keypad=page.locator('tessera-number-keypad')
+                    keypad.get_by_role('button',name='Digit 0').click()
+                    keypad.get_by_role('button',name='Digit 7').click()
+                    assert keypad.get_by_role('textbox').input_value()=='07'
+                    keypad.get_by_role('button',name='Delete digit').click()
+                    assert keypad.get_by_role('textbox').input_value()=='0'
+                    keypad.get_by_role('button',name='Clear value').click()
+                    assert keypad.get_by_role('status').inner_text()=='0 of 8 digits'
+                    spinner=page.locator('tessera-task-spinner')
+                    spinner.get_by_role('button',name='Start demo task').click()
+                    spinner.get_by_role('button',name='Cancel task').click()
+                    assert spinner.get_by_role('status').inner_text()=='Task cancelled'
+                    assert spinner.get_by_role('progressbar').get_attribute('aria-valuenow')=='0'
+                    spinner.get_by_role('button',name='Start demo task').click()
+                    page.wait_for_function("document.querySelector('tessera-task-spinner').shadowRoot.querySelector('output').textContent==='Task complete'",timeout=5000)
+                    assert spinner.get_by_role('progressbar').get_attribute('aria-valuenow')=='100'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
