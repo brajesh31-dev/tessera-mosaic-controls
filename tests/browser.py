@@ -880,6 +880,28 @@ try:
                     assert repeat.get_by_role('status').inner_text()=='4 / 9'
                     repeat.get_by_role('button',name='Increase value').press('Space',delay=1000)
                     assert repeat.get_by_role('status').inner_text()=='9 / 9'
+                if len(catalog)>=102:
+                    crumbs=page.locator('tessera-breadcrumb-path')
+                    crumbs.get_by_role('group',name='Current location children').get_by_role('button',name='Glazes').click()
+                    crumbs.get_by_role('group',name='Current location children').get_by_role('button',name='Cobalt').click()
+                    assert crumbs.get_by_role('status').inner_text()=='Studio / Glazes / Cobalt'
+                    crumbs.get_by_role('navigation').get_by_role('button',name='Studio').click()
+                    assert crumbs.get_by_role('status').inner_text()=='Studio'
+                    tree=page.locator('tessera-branch-explorer')
+                    tree.get_by_role('treeitem',name='Glazes').press('ArrowRight')
+                    tree.get_by_role('treeitem',name='Cobalt').press('Enter')
+                    assert tree.get_by_role('status').inner_text()=='Glazes / Cobalt'
+                    tree.get_by_role('treeitem',name='Tools').press('ArrowRight')
+                    assert tree.get_by_role('treeitem',name='Tools').get_attribute('aria-expanded')=='true'
+                    tree.get_by_role('treeitem',name='Kiln').click()
+                    assert tree.get_by_role('status').inner_text()=='Tools / Kiln'
+                    carousel=page.locator('tessera-mural-carousel')
+                    carousel.get_by_role('button',name='Next mural').click()
+                    assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
+                    carousel.get_by_role('region').press('ArrowLeft')
+                    assert carousel.get_by_role('status').inner_text()=='1 / 2 · Koi'
+                    carousel.get_by_role('button',name='Previous mural').click()
+                    assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
