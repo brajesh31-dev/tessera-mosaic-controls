@@ -789,6 +789,7 @@
     "tag": "tessera-text-clamp",
     "name": "Text Clamp",
     "group": "Accessibility",
-    "description": "Expand or clamp actual reading text to two lines with a reversible ceramic cover."
+    "description": "Expand or clamp actual reading text to two lines with a reversible ceramic cover.",
+    "revision": 2
   }
 ]
