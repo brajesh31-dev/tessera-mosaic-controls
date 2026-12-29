@@ -126,6 +126,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Page Size](controls/page-size.mjs) — Browse seven sample tile records with selectable page sizes and bounded navigation.
 - [Facet Filter](controls/facet-filter.mjs) — Combine two independent glaze and finish filters across a real sample collection.
 - [Undo Clear](controls/undo-clear.mjs) — Clear an editable studio note and restore its exact last text with undo.
+- [Field Error Summary](controls/field-error-summary.mjs) — Validate three local fields, display real actionable errors, and focus each incorrect input.
+- [Opacity Proof](controls/opacity-proof.mjs) — Adjust actual image opacity over a checkerboard, including transparent and opaque endpoints.
+- [Selection Limit](controls/selection-limit.mjs) — Select up to three of five materials using native checkboxes and a real animated ceramic capacity tray.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
