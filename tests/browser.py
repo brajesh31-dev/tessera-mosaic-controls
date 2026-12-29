@@ -1345,6 +1345,34 @@ try:
                     page.wait_for_function("()=>{const e=document.querySelector('tessera-transform-origin').shadowRoot.querySelector('.paddle'),o=getComputedStyle(e).transformOrigin.split(' ').map(parseFloat);return Math.abs(o[0])<.1&&Math.abs(o[1]-e.offsetHeight)<1}")
                     pivot.get_by_role('button',name='Reset origin').click()
                     assert pivot.get_by_role('status').inner_text()=='50% 50% · 0°'
+                if len(catalog)>=153:
+                    pivot=page.locator('tessera-transform-origin')
+                    pivot.get_by_role('combobox',name='Horizontal origin').select_option('0')
+                    pivot.get_by_role('combobox',name='Vertical origin').select_option('100')
+                    pivot.get_by_role('slider',name='Rotation degrees').press('End')
+                    page.wait_for_function("()=>{const r=document.querySelector('tessera-transform-origin').shadowRoot,e=r.querySelector('.paddle'),s=r.querySelector('.stage').getBoundingClientRect(),p=e.getBoundingClientRect();return getComputedStyle(e).transform.startsWith('matrix(0, 1')&&p.left>=s.left-1&&p.right<=s.right+1&&p.top>=s.top-1&&p.bottom<=s.bottom+1}")
+                    pivot.get_by_role('button',name='Reset origin').click()
+                    gradient=page.locator('tessera-gradient-angle')
+                    gradient.get_by_role('slider',name='Gradient angle').press('End')
+                    assert gradient.get_by_role('status').inner_text()=='360° · #205CA4 → #F2B454'
+                    assert '360deg' in gradient.locator('.swatch').evaluate("(e)=>e.style.backgroundImage")
+                    gradient.get_by_role('button',name='Swap colors').click()
+                    assert gradient.get_by_role('status').inner_text()=='360° · #F2B454 → #205CA4'
+                    shadow=page.locator('tessera-shadow-proof')
+                    shadow.get_by_role('slider',name='Horizontal shadow').press('Home')
+                    shadow.get_by_role('slider',name='Vertical shadow').press('End')
+                    shadow.get_by_role('slider',name='Blur radius').press('End')
+                    assert shadow.get_by_role('status').inner_text()=='-18 px x · 18 px y · 18 px blur'
+                    assert '-18px 18px 18px' in shadow.locator('.medal').evaluate("(e)=>getComputedStyle(e).filter")
+                    shadow.get_by_role('button',name='Remove shadow').click()
+                    assert shadow.get_by_role('status').inner_text()=='0 px x · 0 px y · 0 px blur'
+                    mask=page.locator('tessera-image-mask')
+                    mask.get_by_role('button',name='Circle').click()
+                    mask.get_by_role('slider',name='Mask size').press('Home')
+                    assert mask.get_by_role('status').inner_text()=='Circle · 35%'
+                    assert 'circle(17.5%' in mask.locator('.mural').evaluate("(e)=>e.style.clipPath")
+                    mask.get_by_role('button',name='Diamond').click()
+                    assert 'polygon(' in mask.locator('.mural').evaluate("(e)=>e.style.clipPath")
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
