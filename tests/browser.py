@@ -694,6 +694,33 @@ try:
                     assert limit.locator('.sample').inner_text()=='A👩‍🎨éB🇮🇳'
                     limit.get_by_role('slider').press('End')
                     assert limit.locator('.sample').inner_text()=='A👩‍🎨éB🇮🇳Z'
+                if len(catalog)>=81:
+                    digits=page.locator('tessera-digit-entry')
+                    digits.get_by_label('Demo digit 1').fill('0123')
+                    assert digits.get_by_role('status').inner_text()=='4 digits entered · demo ready'
+                    assert digits.get_by_label('Demo digit 1').input_value()=='0'
+                    assert digits.get_by_label('Demo digit 4').input_value()=='3'
+                    digits.get_by_label('Demo digit 4').press('Backspace')
+                    assert digits.get_by_role('status').inner_text()=='3 of 4 digits entered'
+                    digits.get_by_role('button',name='Clear digits').click()
+                    assert digits.get_by_role('status').inner_text()=='0 of 4 digits entered'
+                    sl=page.locator('tessera-text-slice')
+                    assert sl.locator('.sample').inner_text()=='Ceramic'
+                    sl.get_by_label('Slice text').fill('A👩‍🎨éB')
+                    sl.get_by_label('Slice start').press('Home')
+                    sl.get_by_label('Slice end').press('End')
+                    assert sl.locator('.sample').inner_text()=='A👩‍🎨éB'
+                    sl.get_by_label('Slice end').press('Home')
+                    assert sl.locator('.sample').inner_text()=='Empty selection'
+                    countdown=page.locator('tessera-ceramic-countdown')
+                    countdown.get_by_label('Countdown seconds').fill('1')
+                    countdown.get_by_role('button',name='Start').click()
+                    countdown.locator('[role=status]').wait_for()
+                    page.wait_for_function("document.querySelector('tessera-ceramic-countdown').shadowRoot.querySelector('[role=status]').textContent==='Finished'",timeout=4000)
+                    assert countdown.locator('output').inner_text()=='0.0 s'
+                    countdown.get_by_role('button',name='Reset timer').click()
+                    assert countdown.locator('output').inner_text()=='1.0 s'
+                    assert countdown.locator('[role=status]').inner_text()=='Ready'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
