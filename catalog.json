@@ -1130,6 +1130,7 @@
     "tag": "tessera-pull-drawer",
     "name": "Pull Drawer",
     "group": "Mechanisms",
-    "description": "Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle."
+    "description": "Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle.",
+    "revision": 2
   }
 ]
