@@ -720,7 +720,7 @@ try:
                     assert countdown.locator('output').inner_text()=='0.0 s'
                     countdown.get_by_role('button',name='Reset timer').click()
                     assert countdown.locator('output').inner_text()=='1.0 s'
-                    assert countdown.locator('[role=status]').inner_text()=='Ready'
+                    assert countdown.locator('[role=status]').text_content()=='Ready'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
