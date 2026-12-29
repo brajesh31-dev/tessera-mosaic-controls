@@ -705,5 +705,26 @@
     "name": "Repeat Knob",
     "group": "Mechanisms",
     "description": "Increase or decrease a real bounded value through click, keyboard or press-and-hold repeat."
+  },
+  {
+    "slug": "breadcrumb-path",
+    "tag": "tessera-breadcrumb-path",
+    "name": "Breadcrumb Path",
+    "group": "Navigation",
+    "description": "Navigate an actual local nested collection and return using functional breadcrumb buttons with a moving ceramic marker."
+  },
+  {
+    "slug": "branch-explorer",
+    "tag": "tessera-branch-explorer",
+    "name": "Branch Explorer",
+    "group": "Navigation",
+    "description": "Expand and collapse a real two-level tree with roving keyboard focus, select leaf paths and animate a ceramic branch token."
+  },
+  {
+    "slug": "mural-carousel",
+    "tag": "tessera-mural-carousel",
+    "name": "Mural Carousel",
+    "group": "Display",
+    "description": "Explore two original ceramic murals with reversible slide transitions, swipe, pointer dragging, buttons and keyboard."
   }
 ]
