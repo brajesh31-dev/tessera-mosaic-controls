@@ -1,1 +1,4 @@
-Tessera Mosaic Controls: original standalone zero-dependency custom elements with embedded independent ceramic artwork. Every control has a distinct useful interaction, accessible native input, visible status, reversible behavior and reduced motion. The gallery is discovery only. See SKILL.md and docs/architecture.md.
+# Tessera Mosaic Controls
+Source: https://github.com/brajesh31-dev/tessera-mosaic-controls
+Gallery: https://brajesh31-dev.github.io/tessera-mosaic-controls/
+169 native dependency-free components. Each independent module is under controls/ and registers its catalogue tag. Source artwork is in assets/ and embedded in each module. Use catalog.json for descriptions, docs/PACKAGES.md for package names, and tests/browser.py for documented behavior. Do not assume release publication until verified.
