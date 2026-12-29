@@ -19,6 +19,8 @@ function manifest(name, exports, files, description) {
 }
 
 export async function preparePackages(output, { release = false, sourceRoot = root } = {}) {
+  const catalogue = JSON.parse(await readFile(join(sourceRoot, 'catalog.json'), 'utf8'));
+  const bySlug = new Map(catalogue.map(entry => [entry.slug, entry]));
   const modules = (await readdir(join(sourceRoot, 'controls'))).filter(n => n.endsWith('.mjs')).sort();
   if (!modules.length || modules.some(n => !/^[a-z0-9]+(?:-[a-z0-9]+)*\.mjs$/.test(n))) throw Error('Invalid module catalog');
   if (release && modules.length !== target) throw Error('Release source requires all ' + target + ' controls; found ' + modules.length);
@@ -40,9 +42,11 @@ export async function preparePackages(output, { release = false, sourceRoot = ro
     const tag = 'tessera-' + slug;
     const name = scope + '/' + tag;
     const source = await readFile(join(sourceRoot, 'controls', filename));
+    const entry = bySlug.get(slug);
+    if (!entry || entry.tag !== tag) throw Error('Missing catalogue entry: ' + slug);
     const folder = 'individual/' + tag;
     if (!source.toString('utf8').includes("customElements.define('" + tag + "'")) throw Error('Missing registration: ' + tag);
-    await putManifest(folder, manifest(name, { '.': './index.mjs' }, ['index.mjs', 'README.md', 'LICENSE', 'NOTICE.md'], 'Independent Tessera control: ' + slug));
+    await putManifest(folder, manifest(name, { '.': './index.mjs' }, ['index.mjs', 'README.md', 'LICENSE', 'NOTICE.md'], entry.description));
     await shared(folder);
     await write(folder + '/index.mjs', source);
     await write(folder + '/README.md', '# ' + tag + '\n\nStandalone browser ES module. No runtime dependencies.\n\n' +
