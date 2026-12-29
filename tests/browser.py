@@ -1041,6 +1041,32 @@ try:
                     assert decimal.get_by_role('status').inner_text()=='-1.2350 · 4 decimals'
                     decimal.get_by_role('textbox').fill('not a decimal')
                     assert decimal.get_by_role('status').inner_text()=='Enter a valid decimal'
+                if len(catalog)>=120:
+                    pagesize=page.locator('tessera-page-size')
+                    assert pagesize.get_by_role('status').inner_text()=='Page 1 of 3 · 3 per page'
+                    pagesize.get_by_role('button',name='Next page').click()
+                    assert pagesize.get_by_role('listitem').all_text_contents()==['Ivory Wave','Blue Iris','Honey Leaf']
+                    pagesize.get_by_role('combobox',name='Page size').select_option('5')
+                    assert pagesize.get_by_role('listitem').count()==5
+                    pagesize.get_by_role('button',name='Next page').click()
+                    assert pagesize.get_by_role('listitem').count()==2
+                    assert not pagesize.get_by_role('button',name='Next page').is_enabled()
+                    pagesize.get_by_role('button',name='Previous page').click()
+                    assert pagesize.get_by_role('listitem').count()==5
+                    facet=page.locator('tessera-facet-filter')
+                    facet.get_by_role('combobox',name='Glaze').select_option('cobalt')
+                    facet.get_by_role('combobox',name='Finish').select_option('matte')
+                    assert facet.get_by_role('listitem').all_text_contents()==['Cobalt Wave']
+                    assert facet.get_by_role('status').inner_text()=='1 of 4 tiles'
+                    facet.get_by_role('button',name='Reset').click()
+                    assert facet.get_by_role('listitem').count()==4
+                    undo=page.locator('tessera-undo-clear')
+                    undo.get_by_role('textbox').fill('Cobalt proof 🪷')
+                    undo.get_by_role('button',name='Clear note').click()
+                    assert undo.get_by_role('textbox').input_value()==''
+                    undo.get_by_role('button',name='Undo clear').click()
+                    assert undo.get_by_role('textbox').input_value()=='Cobalt proof 🪷'
+                    assert not undo.get_by_role('button',name='Undo clear').is_enabled()
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
