@@ -178,6 +178,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Ellipsis Toggle](controls/ellipsis-toggle.mjs) — Switch real CSS single-line ellipsis to full wrapping while preserving the complete string.
 - [Tile Alignment](controls/tile-alignment.mjs) — Move a glazed tile with real flex start, center and end alignment and interruptible FLIP animation.
 
+- [Dual Sort](controls/dual-sort.mjs) — Sort real sample records by primary and secondary keys, with reversible direction and stable ties.
+- [Matching Fields](controls/matching-fields.mjs) — Compare two sample text fields exactly and signal a match with moving ceramic links.
+- [Live Status](controls/live-status.mjs) — Switch a local demo between ready, working, complete and error using a visible and accessible live status.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
