@@ -800,6 +800,33 @@ try:
                     assert spacing.locator('.proof').evaluate('(e)=>getComputedStyle(e).letterSpacing')=='8px'
                     spacing.get_by_role('slider').press('Home')
                     assert spacing.get_by_role('status').inner_text()=='-2 px letter spacing'
+                if len(catalog)>=93:
+                    lens=page.locator('tessera-image-zoom-lens')
+                    lens.get_by_label('Lens x').press('End')
+                    lens.get_by_label('Lens y').press('Home')
+                    lens.get_by_label('Lens zoom').press('End')
+                    assert lens.get_by_role('status').inner_text()=='80%, 20% · 3.00×'
+                    assert lens.locator('.glass').evaluate('(e)=>getComputedStyle(e).backgroundSize')=='300% 300%'
+                    lens.get_by_label('Lens zoom').press('Home')
+                    assert lens.get_by_role('status').inner_text()=='80%, 20% · 1.50×'
+                    tags=page.locator('tessera-tag-combobox')
+                    tags.get_by_role('combobox').fill('co')
+                    tags.get_by_role('option',name='Cobalt').click()
+                    assert tags.get_by_role('status').inner_text()=='1 of 3 tags selected'
+                    tags.get_by_role('combobox').fill('cor')
+                    tags.get_by_role('combobox').press('Enter')
+                    assert tags.get_by_role('status').inner_text()=='2 of 3 tags selected'
+                    tags.get_by_role('button',name='Remove Cobalt').click()
+                    assert tags.get_by_role('status').inner_text()=='1 of 3 tags selected'
+                    week=page.locator('tessera-week-pattern')
+                    week.get_by_role('button',name='Weekdays').click()
+                    assert week.get_by_role('status').inner_text()=='5 days · Mon, Tue, Wed, Thu, Fri'
+                    week.get_by_role('button',name='Weekend').click()
+                    assert week.get_by_role('status').inner_text()=='2 days · Sat, Sun'
+                    week.get_by_role('checkbox',name='Sat').press('Space')
+                    assert week.get_by_role('status').inner_text()=='1 day · Sun'
+                    week.get_by_role('button',name='Clear').click()
+                    assert week.get_by_role('status').inner_text()=='0 days · none'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
