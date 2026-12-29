@@ -99,6 +99,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Image Zoom Lens](controls/image-zoom-lens.mjs) — Drag a real magnifying lens across an original painted ceramic mural, adjust actual zoom and keyboard sliders.
 - [Tag Combobox](controls/tag-combobox.mjs) — Search and select up to three distinct suggested tags with keyboard navigation and removable chips.
 - [Week Pattern](controls/week-pattern.mjs) — Select actual weekly day flags with individual moving ceramic tokens and weekday/weekend presets.
+- [Toast Shelf](controls/toast-shelf.mjs) — Manage a real local two-notice queue, dismiss in order and undo dismissal using a ceramic letter shelf.
+- [Scroll Meter](controls/scroll-meter.mjs) — Control actual scrollable note content with synchronized range and moving ceramic scroll thumb.
+- [Viewport Stepper](controls/viewport-stepper.mjs) — Resize the actual sample container and see CSS container-query column changes within a movable ceramic frame.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
