@@ -142,6 +142,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Row Range Select](controls/row-range-select.mjs) — Select individual rows with native checkboxes or Shift-click a contiguous range of actual records.
 - [Field Difference](controls/field-difference.mjs) — Compare two editable fields with a saved baseline, highlight exact changed fields, and revert or save.
 
+- [Sticky Column](controls/sticky-column.mjs) — Pin the first column of a real scrollable ledger, and move the glaze clasp to reflect its state.
+- [Range Brush](controls/range-brush.mjs) — Brush an inclusive range of five visible sample records and calculate the exact total.
+- [Stroke Pattern](controls/stroke-pattern.mjs) — Adjust a real SVG stroke pattern and width with a moving ceramic pointer.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
