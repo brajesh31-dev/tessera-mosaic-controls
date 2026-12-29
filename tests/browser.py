@@ -10,10 +10,10 @@ class Handler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(('127.0.0.1',0),Handler);Thread(target=server.serve_forever,daemon=True).start()
 try:
     with sync_playwright() as p:
-        b=p.chromium.launch(headless=True)
+        browser=p.chromium.launch(headless=True)
         for w in (930,390,320):
             for motion in ('no-preference','reduce'):
-                ctx=b.new_context(viewport={'width':w,'height':900},reduced_motion=motion)
+                ctx=browser.new_context(viewport={'width':w,'height':900},reduced_motion=motion)
                 page=ctx.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/')
                 page.wait_for_function('(n)=>document.querySelectorAll(".control-card").length===n',arg=len(catalog))
                 for c in catalog:
@@ -1450,5 +1450,5 @@ try:
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
                 ctx.close()
-        b.close()
+        browser.close()
 finally:server.shutdown()
