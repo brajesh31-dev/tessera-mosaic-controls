@@ -598,5 +598,26 @@
     "name": "Phrase Finder",
     "group": "Navigation",
     "description": "Find literal text matches, highlight them in the actual proof and navigate cyclically with a moving loupe."
+  },
+  {
+    "slug": "motion-duration",
+    "tag": "tessera-motion-duration",
+    "name": "Motion Duration",
+    "group": "Mechanisms",
+    "description": "Choose actual 150, 400 or 1000 ms transitions for reversible ceramic carriage motion; respects reduced motion."
+  },
+  {
+    "slug": "bearing-snap",
+    "tag": "tessera-bearing-snap",
+    "name": "Bearing Snap",
+    "group": "Measurement",
+    "description": "Enter a real clockwise bearing, view nearest eight-point direction, or snap to 45° intervals."
+  },
+  {
+    "slug": "local-draft",
+    "tag": "tessera-local-draft",
+    "name": "Local Draft",
+    "group": "Records",
+    "description": "Explicitly save, restore or delete a non-sensitive local sample note in browser storage only."
   }
 ]
