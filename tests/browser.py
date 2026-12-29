@@ -1182,6 +1182,37 @@ try:
                     page.wait_for_function("()=>{const r=document.querySelector('tessera-image-focal-point').shadowRoot,c=r.querySelector('.crop').getBoundingClientRect(),i=r.querySelector('.garden').getBoundingClientRect();return Math.abs(i.right-c.right)<3&&Math.abs(i.top-c.top)<3}")
                     focal.get_by_role('button',name='Center image').click()
                     assert focal.get_by_role('status').inner_text()=='50% horizontal · 50% vertical'
+                if len(catalog)>=135:
+                    dep=page.locator('tessera-dependent-select')
+                    dep.get_by_role('combobox',name='Item').select_option('Coral')
+                    assert dep.get_by_role('status').inner_text()=='Glazes / Coral'
+                    dep.get_by_role('combobox',name='Collection').select_option('tools')
+                    assert dep.get_by_role('status').inner_text()=='Tools / Brush'
+                    dep.get_by_role('combobox',name='Item').select_option('Kiln')
+                    assert dep.get_by_role('status').inner_text()=='Tools / Kiln'
+                    dep.get_by_role('button',name='Reset choice').click()
+                    assert dep.get_by_role('status').inner_text()=='Glazes / Cobalt'
+                    row=page.locator('tessera-row-range-select')
+                    row.get_by_role('checkbox',name='Fern').click()
+                    row.get_by_role('checkbox',name='Shell').click(modifiers=['Shift'])
+                    assert row.get_by_role('status').inner_text()=='4 / 5 selected'
+                    row.get_by_role('checkbox',name='Iris').press('Space')
+                    assert row.get_by_role('status').inner_text()=='3 / 5 selected'
+                    row.get_by_role('button',name='Clear selection').click()
+                    assert row.get_by_role('status').inner_text()=='0 / 5 selected'
+                    diff=page.locator('tessera-field-difference')
+                    diff.get_by_role('textbox',name='Tile title').fill('Coral shell')
+                    assert diff.get_by_role('status').inner_text()=='1 changed · Tile title'
+                    diff.get_by_role('textbox',name='Finish').fill('Gloss')
+                    assert diff.get_by_role('status').inner_text()=='2 changed · Tile title, Finish'
+                    diff.get_by_role('button',name='Revert changes').click()
+                    assert diff.get_by_role('textbox',name='Tile title').input_value()=='Cobalt iris'
+                    diff.get_by_role('textbox',name='Finish').fill('Satin')
+                    diff.get_by_role('button',name='Save baseline').click()
+                    assert diff.get_by_role('status').inner_text()=='No changes'
+                    diff.get_by_role('textbox',name='Finish').fill('Gloss')
+                    diff.get_by_role('button',name='Revert changes').click()
+                    assert diff.get_by_role('textbox',name='Finish').input_value()=='Satin'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
