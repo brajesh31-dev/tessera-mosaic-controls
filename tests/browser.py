@@ -1428,6 +1428,7 @@ try:
                     assert flip.get_by_role('status').inner_text()=='Front side'
                     drawer=page.locator('tessera-pull-drawer')
                     grip=drawer.locator('.drawer')
+                    assert grip.get_attribute('draggable')=='false'
                     grip.scroll_into_view_if_needed()
                     b=grip.bounding_box();s=drawer.locator('.stage').bounding_box()
                     page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2)
@@ -1435,6 +1436,7 @@ try:
                     page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2+s['height']*.29,steps=8)
                     page.mouse.up()
                     assert drawer.get_by_role('status').inner_text()=='Drawer open'
+                    page.wait_for_function("()=>{const r=document.querySelector('tessera-pull-drawer').shadowRoot,e=r.querySelector('.drawer'),s=r.querySelector('.stage');return Math.abs(new DOMMatrix(getComputedStyle(e).transform).m42-s.clientHeight*.29)<1}")
                     grip.scroll_into_view_if_needed()
                     b=grip.bounding_box()
                     page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2)
