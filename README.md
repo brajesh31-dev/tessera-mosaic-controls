@@ -182,6 +182,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Matching Fields](controls/matching-fields.mjs) — Compare two sample text fields exactly and signal a match with moving ceramic links.
 - [Live Status](controls/live-status.mjs) — Switch a local demo between ready, working, complete and error using a visible and accessible live status.
 
+- [Draft Guard](controls/draft-guard.mjs) — Guard a real local draft with a native dialog offering save, discard or cancel before switching records.
+- [Persistent Preference](controls/persistent-preference.mjs) — Explicitly save, restore or clear demo preferences in local browser storage only.
+- [Reset Scope](controls/reset-scope.mjs) — Reset independently editable numerical groups without disturbing the other group, or reset both.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
