@@ -747,5 +747,26 @@
     "name": "Task Spinner",
     "group": "Feedback",
     "description": "Start or cancel an actual two-second local demonstration with spinning ceramic rotor and accessible progress."
+  },
+  {
+    "slug": "hue-dial",
+    "tag": "tessera-hue-dial",
+    "name": "Hue Dial",
+    "group": "Display",
+    "description": "Rotate a ceramic color wheel and apply an actual HSL hue swatch at fixed saturation and lightness."
+  },
+  {
+    "slug": "focus-ring",
+    "tag": "tessera-focus-ring",
+    "name": "Focus Ring",
+    "group": "Accessibility",
+    "description": "Customize an actual input focus outline color and width, then test real keyboard focus."
+  },
+  {
+    "slug": "character-map",
+    "tag": "tessera-character-map",
+    "name": "Character Map",
+    "group": "Forms",
+    "description": "Insert Unicode characters into an actual editor at its caret, supporting selected-text replacement."
   }
 ]
