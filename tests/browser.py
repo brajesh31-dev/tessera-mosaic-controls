@@ -1467,6 +1467,29 @@ try:
                     assert alignment.locator('.track').evaluate("(e)=>getComputedStyle(e).justifyContent")=='center'
                     alignment.get_by_role('button',name='Start').click()
                     assert alignment.get_by_role('status').inner_text()=='Start aligned'
+                if len(catalog)>=165:
+                    sort=page.locator('tessera-dual-sort')
+                    assert sort.get_by_role('status').inner_text()=='Fern → Iris → Shell'
+                    sort.get_by_role('combobox',name='Primary sort').select_option('price')
+                    sort.get_by_role('combobox',name='Secondary sort').select_option('name')
+                    assert sort.get_by_role('status').inner_text()=='Fern → Shell → Iris'
+                    sort.get_by_role('combobox',name='Direction').select_option('desc')
+                    assert sort.get_by_role('status').inner_text()=='Iris → Shell → Fern'
+                    match=page.locator('tessera-matching-fields')
+                    match.get_by_role('textbox',name='Repeat code').fill('glaze-31')
+                    assert match.get_by_role('status').inner_text()=='Codes differ'
+                    match.get_by_role('textbox',name='Repeat code').fill('GLAZE-31')
+                    assert match.get_by_role('status').inner_text()=='Exact match'
+                    match.get_by_role('button',name='Clear both').click()
+                    assert match.get_by_role('status').inner_text()=='Enter both codes'
+                    status=page.locator('tessera-live-status')
+                    status.get_by_role('button',name='Working').click()
+                    assert status.get_by_role('status').inner_text()=='Work in progress'
+                    status.get_by_role('button',name='Complete').click()
+                    assert status.get_by_role('status').inner_text()=='Work complete'
+                    status.get_by_role('button',name='Error').click()
+                    assert status.get_by_role('status').inner_text()=='Local error state'
+                    assert status.get_by_role('status').get_attribute('aria-live')=='polite'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
