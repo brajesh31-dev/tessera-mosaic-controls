@@ -661,5 +661,26 @@
     "name": "Week Pattern",
     "group": "Forms",
     "description": "Select actual weekly day flags with individual moving ceramic tokens and weekday/weekend presets."
+  },
+  {
+    "slug": "toast-shelf",
+    "tag": "tessera-toast-shelf",
+    "name": "Toast Shelf",
+    "group": "Feedback",
+    "description": "Manage a real local two-notice queue, dismiss in order and undo dismissal using a ceramic letter shelf."
+  },
+  {
+    "slug": "scroll-meter",
+    "tag": "tessera-scroll-meter",
+    "name": "Scroll Meter",
+    "group": "Navigation",
+    "description": "Control actual scrollable note content with synchronized range and moving ceramic scroll thumb."
+  },
+  {
+    "slug": "viewport-stepper",
+    "tag": "tessera-viewport-stepper",
+    "name": "Viewport Stepper",
+    "group": "Display",
+    "description": "Resize the actual sample container and see CSS container-query column changes within a movable ceramic frame."
   }
 ]
