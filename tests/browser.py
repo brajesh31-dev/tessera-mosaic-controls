@@ -914,8 +914,13 @@ try:
                     page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.5);page.mouse.down()
                     page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.5,steps=8);page.mouse.up()
                     assert carousel.get_by_role('status').inner_text()=='1 / 2 · Koi'
+                    box=surface.bounding_box()
                     page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.5);page.mouse.down()
                     page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.5,steps=8);page.mouse.up()
+                    assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
+                    box=surface.bounding_box()
+                    page.mouse.move(box['x']+box['width']*.5,box['y']+box['height']*.5);page.mouse.down()
+                    page.mouse.move(box['x']+box['width']*.53,box['y']+box['height']*.5,steps=2);page.mouse.up()
                     assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
                 if len(catalog)>=105:
                     styles=page.locator('tessera-format-switches')
