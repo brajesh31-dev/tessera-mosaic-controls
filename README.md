@@ -117,6 +117,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Tri-State Filter](controls/tri-state-filter.mjs) — Choose ignore, include or exclude to filter real sample tile records with a moving ceramic token.
 - [Fixed Allocation](controls/fixed-allocation.mjs) — Allocate five fixed units between two groups with synchronized physical tiles and exact total.
 - [Text Clamp](controls/text-clamp.mjs) — Expand or clamp actual reading text to two lines with a reversible ceramic cover.
+- [Slug Preview](controls/slug-preview.mjs) — Convert a local title to an ASCII URL slug using Unicode normalization and show a safe path preview.
+- [Matrix Select](controls/matrix-select.mjs) — Choose actual nine-cell coordinates, select diagonal or all, and clear the native checkbox matrix.
+- [Paste Ledger](controls/paste-ledger.mjs) — Load local tab-separated text as a real small table, validate row widths and preserve previous data on invalid input.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
