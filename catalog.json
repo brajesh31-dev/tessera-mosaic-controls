@@ -875,5 +875,26 @@
     "name": "Selection Limit",
     "group": "Forms",
     "description": "Select up to three of five materials using native checkboxes and a real animated ceramic capacity tray."
+  },
+  {
+    "slug": "range-validator",
+    "tag": "tessera-range-validator",
+    "name": "Range Validator",
+    "group": "Forms",
+    "description": "Validate two numeric limits, apply only ordered valid values, and restore the last saved range."
+  },
+  {
+    "slug": "record-editor",
+    "tag": "tessera-record-editor",
+    "name": "Record Editor",
+    "group": "Records",
+    "description": "Edit actual local record fields with explicit save, cancel and independent record selection."
+  },
+  {
+    "slug": "scope-search",
+    "tag": "tessera-scope-search",
+    "name": "Scope Search",
+    "group": "Navigation",
+    "description": "Search real sample records by title, finish, material or all fields with a moving ceramic loupe."
   }
 ]
