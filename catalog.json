@@ -1153,5 +1153,26 @@
     "name": "Tile Alignment",
     "group": "Mechanisms",
     "description": "Move a glazed tile with real flex start, center and end alignment and interruptible FLIP animation."
+  },
+  {
+    "slug": "dual-sort",
+    "tag": "tessera-dual-sort",
+    "name": "Dual Sort",
+    "group": "Records",
+    "description": "Sort real sample records by primary and secondary keys, with reversible direction and stable ties."
+  },
+  {
+    "slug": "matching-fields",
+    "tag": "tessera-matching-fields",
+    "name": "Matching Fields",
+    "group": "Forms",
+    "description": "Compare two sample text fields exactly and signal a match with moving ceramic links."
+  },
+  {
+    "slug": "live-status",
+    "tag": "tessera-live-status",
+    "name": "Live Status",
+    "group": "Feedback",
+    "description": "Switch a local demo between ready, working, complete and error using a visible and accessible live status."
   }
 ]
