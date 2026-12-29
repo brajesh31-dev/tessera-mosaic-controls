@@ -1089,5 +1089,26 @@
     "group": "Display",
     "description": "Choose and resize a real CSS clipped shape over an original ceramic scene.",
     "revision": 2
+  },
+  {
+    "slug": "grid-navigator",
+    "tag": "tessera-grid-navigator",
+    "name": "Grid Navigator",
+    "group": "Accessibility",
+    "description": "Navigate a true roving-focus ceramic grid, keeping keyboard focus and committed selection independent."
+  },
+  {
+    "slug": "recent-search",
+    "tag": "tessera-recent-search",
+    "name": "Recent Search",
+    "group": "Navigation",
+    "description": "Search sample tiles and repeat or clear the last three distinct searches in this local control session."
+  },
+  {
+    "slug": "delta-gauge",
+    "tag": "tessera-delta-gauge",
+    "name": "Delta Gauge",
+    "group": "Measurement",
+    "description": "Calculate the exact signed integer difference between baseline and current values and swap them."
   }
 ]
