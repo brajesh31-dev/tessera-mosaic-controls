@@ -1446,6 +1446,27 @@ try:
                     assert drawer.get_by_role('status').inner_text()=='Drawer closed'
                     drawer.get_by_role('button',name='Open drawer').click()
                     assert drawer.get_by_role('status').inner_text()=='Drawer open'
+                if len(catalog)>=162:
+                    textproof=page.locator('tessera-text-alignment')
+                    textproof.get_by_role('textbox',name='Sample text').fill('Independent ceramic alignment')
+                    textproof.get_by_role('button',name='Right').click()
+                    assert textproof.locator('.proof').evaluate("(e)=>getComputedStyle(e).textAlign")=='right'
+                    textproof.get_by_role('button',name='Justify').click()
+                    assert textproof.locator('.proof').evaluate("(e)=>getComputedStyle(e).textAlign")=='justify'
+                    ell=page.locator('tessera-ellipsis-toggle')
+                    assert ell.locator('.proof').evaluate("(e)=>getComputedStyle(e).textOverflow")=='ellipsis'
+                    assert ell.locator('.proof').evaluate("(e)=>e.scrollWidth>e.clientWidth")
+                    ell.get_by_role('button',name='Show full text').click()
+                    assert ell.locator('.proof').evaluate("(e)=>getComputedStyle(e).whiteSpace")=='normal'
+                    ell.get_by_role('button',name='Truncate text').click()
+                    assert ell.locator('.proof').evaluate("(e)=>getComputedStyle(e).whiteSpace")=='nowrap'
+                    alignment=page.locator('tessera-tile-alignment')
+                    alignment.get_by_role('button',name='End').click()
+                    assert alignment.locator('.track').evaluate("(e)=>getComputedStyle(e).justifyContent")=='flex-end'
+                    alignment.get_by_role('button',name='Center').click()
+                    assert alignment.locator('.track').evaluate("(e)=>getComputedStyle(e).justifyContent")=='center'
+                    alignment.get_by_role('button',name='Start').click()
+                    assert alignment.get_by_role('status').inner_text()=='Start aligned'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
