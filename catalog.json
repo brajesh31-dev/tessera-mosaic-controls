@@ -812,5 +812,26 @@
     "name": "Paste Ledger",
     "group": "Records",
     "description": "Load local tab-separated text as a real small table, validate row widths and preserve previous data on invalid input."
+  },
+  {
+    "slug": "popover-settings",
+    "tag": "tessera-popover-settings",
+    "name": "Popover Settings",
+    "group": "Forms",
+    "description": "Edit a local settings draft in a native popover, apply or discard pending choices."
+  },
+  {
+    "slug": "slot-picker",
+    "tag": "tessera-slot-picker",
+    "name": "Slot Picker",
+    "group": "Forms",
+    "description": "Pick a real radio slot from sample availability; unavailable slots are disabled and selection can be cleared."
+  },
+  {
+    "slug": "precision-step",
+    "tag": "tessera-precision-step",
+    "name": "Precision Step",
+    "group": "Measurement",
+    "description": "Round exact decimal text half-away from zero with zero to four decimal places and a moving dial."
   }
 ]
