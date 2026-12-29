@@ -120,6 +120,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Slug Preview](controls/slug-preview.mjs) — Convert a local title to an ASCII URL slug using Unicode normalization and show a safe path preview.
 - [Matrix Select](controls/matrix-select.mjs) — Choose actual nine-cell coordinates, select diagonal or all, and clear the native checkbox matrix.
 - [Paste Ledger](controls/paste-ledger.mjs) — Load local tab-separated text as a real small table, validate row widths and preserve previous data on invalid input.
+- [Popover Settings](controls/popover-settings.mjs) — Edit a local settings draft in a native popover, apply or discard pending choices.
+- [Slot Picker](controls/slot-picker.mjs) — Pick a real radio slot from sample availability; unavailable slots are disabled and selection can be cleared.
+- [Precision Step](controls/precision-step.mjs) — Round exact decimal text half-away from zero with zero to four decimal places and a moving dial.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
