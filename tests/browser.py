@@ -1213,6 +1213,31 @@ try:
                     diff.get_by_role('textbox',name='Finish').fill('Gloss')
                     diff.get_by_role('button',name='Revert changes').click()
                     assert diff.get_by_role('textbox',name='Finish').input_value()=='Satin'
+                if len(catalog)>=138:
+                    sticky=page.locator('tessera-sticky-column')
+                    sticky.get_by_role('checkbox').check()
+                    sticky.get_by_role('slider').press('End')
+                    assert sticky.get_by_role('status').inner_text()=='Pinned · 100% scrolled'
+                    assert sticky.get_by_role('columnheader',name='Tile').evaluate('(e)=>getComputedStyle(e).position')=='sticky'
+                    sticky.get_by_role('checkbox').uncheck()
+                    assert sticky.get_by_role('columnheader',name='Tile').evaluate('(e)=>getComputedStyle(e).position')=='static'
+                    sticky.get_by_role('slider').press('Home')
+                    assert sticky.get_by_role('status').inner_text()=='Unpinned · 0% scrolled'
+                    brush=page.locator('tessera-range-brush')
+                    assert brush.get_by_role('status').inner_text()=='Records 1–5 · total 104'
+                    brush.get_by_role('slider',name='First record').press('End')
+                    assert brush.get_by_role('status').inner_text()=='Records 5–5 · total 14'
+                    brush.get_by_role('slider',name='Last record').press('Home')
+                    assert brush.get_by_role('status').inner_text()=='Records 1–1 · total 12'
+                    pattern=page.locator('tessera-stroke-pattern')
+                    pattern.get_by_role('button',name='Dashed').click()
+                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='14 10'
+                    pattern.get_by_role('slider',name='Stroke width').press('End')
+                    assert pattern.locator('path').get_attribute('stroke-width')=='14'
+                    pattern.get_by_role('button',name='Dotted').click()
+                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='1 12'
+                    pattern.get_by_role('button',name='Solid').click()
+                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='none'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
