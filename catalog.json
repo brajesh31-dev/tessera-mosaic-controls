@@ -938,5 +938,26 @@
     "name": "Image Focal Point",
     "group": "Display",
     "description": "Move an actual cropped mosaic artwork horizontally and vertically, with exact center reset."
+  },
+  {
+    "slug": "dependent-select",
+    "tag": "tessera-dependent-select",
+    "name": "Dependent Select",
+    "group": "Forms",
+    "description": "Choose a real collection and dependent item list; changing the parent resets an invalid choice."
+  },
+  {
+    "slug": "row-range-select",
+    "tag": "tessera-row-range-select",
+    "name": "Row Range Select",
+    "group": "Records",
+    "description": "Select individual rows with native checkboxes or Shift-click a contiguous range of actual records."
+  },
+  {
+    "slug": "field-difference",
+    "tag": "tessera-field-difference",
+    "name": "Field Difference",
+    "group": "Forms",
+    "description": "Compare two editable fields with a saved baseline, highlight exact changed fields, and revert or save."
   }
 ]
