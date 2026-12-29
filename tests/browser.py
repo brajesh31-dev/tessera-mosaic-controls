@@ -854,6 +854,31 @@ try:
                     expected=2 if width>=158 else 1
                     assert viewport.locator('.items').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected
                     assert expected==2 or w==320
+                if len(catalog)>=99:
+                    seal=page.locator('tessera-hold-seal')
+                    seal.get_by_role('button',name='Hold ceramic seal').press('Space')
+                    assert seal.get_by_role('status').inner_text()=='Hold cancelled'
+                    seal.get_by_role('button',name='Hold ceramic seal').press('Space',delay=800)
+                    assert seal.get_by_role('status').inner_text()=='Seal applied'
+                    seal.get_by_role('button',name='Undo seal').click()
+                    assert seal.get_by_role('status').inner_text()=='Ready to seal'
+                    confirm=page.locator('tessera-confirm-box')
+                    confirm.get_by_role('button',name='Review local action').click()
+                    assert confirm.get_by_role('dialog').is_visible()
+                    confirm.get_by_role('button',name='Cancel').press('Escape')
+                    assert not confirm.get_by_role('dialog').is_visible()
+                    confirm.get_by_role('button',name='Review local action').click()
+                    confirm.get_by_role('button',name='Confirm',exact=True).click()
+                    assert confirm.get_by_role('status').inner_text()=='Local action confirmed'
+                    confirm.get_by_role('button',name='Undo confirmation').click()
+                    assert confirm.get_by_role('status').inner_text()=='Not confirmed'
+                    repeat=page.locator('tessera-repeat-knob')
+                    repeat.get_by_role('button',name='Increase value').click()
+                    assert repeat.get_by_role('status').inner_text()=='5 / 9'
+                    repeat.get_by_role('button',name='Decrease value').press('Space')
+                    assert repeat.get_by_role('status').inner_text()=='4 / 9'
+                    repeat.get_by_role('button',name='Increase value').press('Space',delay=1000)
+                    assert repeat.get_by_role('status').inner_text()=='9 / 9'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
