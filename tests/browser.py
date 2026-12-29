@@ -1530,6 +1530,22 @@ try:
                     assert scope.get_by_role('status').inner_text()=='A 0 · B 75'
                     scope.get_by_role('button',name='Reset all',exact=True).click()
                     assert scope.get_by_role('status').inner_text()=='A 25 · B 75'
+                if len(catalog)>=169:
+                    review=page.locator('tessera-review-seal')
+                    review.get_by_role('textbox',name='Tile title').fill('Amber Fern')
+                    review.get_by_role('combobox',name='Finish').select_option('Satin')
+                    review.get_by_role('button',name='Confirm review').click()
+                    assert review.get_by_role('status').inner_text()=='Confirmed: Amber Fern · Satin'
+                    assert not review.get_by_role('button',name='Confirm review').is_enabled()
+                    review.get_by_role('textbox',name='Tile title').fill('Coral Shell')
+                    assert review.get_by_role('status').inner_text()=='Ready for review'
+                    assert not review.get_by_role('button',name='Undo confirmation').is_enabled()
+                    review.get_by_role('button',name='Confirm review').click()
+                    assert review.get_by_role('status').inner_text()=='Confirmed: Coral Shell · Satin'
+                    review.get_by_role('button',name='Undo confirmation').click()
+                    assert review.get_by_role('status').inner_text()=='Ready for review'
+                    review.get_by_role('textbox',name='Tile title').fill(' ')
+                    assert not review.get_by_role('button',name='Confirm review').is_enabled()
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
