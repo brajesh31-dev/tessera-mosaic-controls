@@ -162,6 +162,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Grid Gap](controls/grid-gap.mjs) — Change the actual CSS row and column spacing between illustrated ceramic tiles.
 - [Transform Origin](controls/transform-origin.mjs) — Rotate a real ceramic paddle around independently selectable horizontal and vertical CSS origins.
 
+- [Gradient Angle](controls/gradient-angle.mjs) — Rotate an actual two-color CSS gradient inside a glazed ceramic ring, with editable colors and swap.
+- [Shadow Proof](controls/shadow-proof.mjs) — Adjust real horizontal, vertical and blurred drop-shadows applied to a raised ceramic medallion.
+- [Image Mask](controls/image-mask.mjs) — Choose and resize a real CSS clipped shape over an original ceramic scene.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
