@@ -1195,5 +1195,12 @@
     "name": "Reset Scope",
     "group": "Forms",
     "description": "Reset independently editable numerical groups without disturbing the other group, or reset both."
+  },
+  {
+    "slug": "review-seal",
+    "tag": "tessera-review-seal",
+    "name": "Review Seal",
+    "group": "Feedback",
+    "description": "Confirm a real immutable local review snapshot, undo confirmation, and invalidate it on any edit."
   }
 ]
