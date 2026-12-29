@@ -776,6 +776,30 @@ try:
                     assert draft.get_by_role('textbox').input_value()=='sample clay note'
                     draft.get_by_role('button',name='Delete saved').click()
                     assert page.evaluate("localStorage.getItem('tessera:local-draft:demo')") is None
+                if len(catalog)>=90:
+                    date_format=page.locator('tessera-date-format')
+                    assert date_format.get_by_role('status').inner_text()=='2024-02-29'
+                    date_format.get_by_role('button',name='Long').click()
+                    assert date_format.get_by_role('status').inner_text()=='29 February 2024'
+                    date_format.get_by_role('button',name='Numeric').click()
+                    assert date_format.get_by_role('status').inner_text()=='29/02/2024'
+                    date_format.get_by_label('Date to format').fill('2023-12-31')
+                    assert date_format.get_by_role('status').inner_text()=='31/12/2023'
+                    area=page.locator('tessera-tile-area')
+                    assert area.get_by_role('status').inner_text()=='6 tiles · 600 cm² · 0.0600 m²'
+                    area.get_by_label('Tile columns').fill('4')
+                    area.get_by_label('Tile rows').fill('4')
+                    area.get_by_label('Tile side').fill('25')
+                    assert area.get_by_role('status').inner_text()=='16 tiles · 10000 cm² · 1.0000 m²'
+                    area.get_by_label('Tile rows').fill('0')
+                    assert area.get_by_role('status').inner_text()=='Enter columns/rows 1–4 and side 1–100 cm'
+                    spacing=page.locator('tessera-letter-spacing')
+                    spacing.get_by_role('slider').press('End')
+                    assert spacing.get_by_role('status').inner_text()=='8 px letter spacing'
+                    spacing.locator('.proof').evaluate('(e)=>Promise.all(e.getAnimations().map(a=>a.finished))')
+                    assert spacing.locator('.proof').evaluate('(e)=>getComputedStyle(e).letterSpacing')=='8px'
+                    spacing.get_by_role('slider').press('Home')
+                    assert spacing.get_by_role('status').inner_text()=='-2 px letter spacing'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
