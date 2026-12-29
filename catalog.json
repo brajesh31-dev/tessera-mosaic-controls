@@ -896,5 +896,26 @@
     "name": "Scope Search",
     "group": "Navigation",
     "description": "Search real sample records by title, finish, material or all fields with a moving ceramic loupe."
+  },
+  {
+    "slug": "schedule-overlap",
+    "tag": "tessera-schedule-overlap",
+    "name": "Schedule Overlap",
+    "group": "Timing",
+    "description": "Compare two real same-day time intervals and calculate overlapping minutes using animated ceramic bars."
+  },
+  {
+    "slug": "rule-checklist",
+    "tag": "tessera-rule-checklist",
+    "name": "Rule Checklist",
+    "group": "Forms",
+    "description": "Validate a sample reference code against three live rules with moving checkmark tiles."
+  },
+  {
+    "slug": "template-fields",
+    "tag": "tessera-template-fields",
+    "name": "Template Fields",
+    "group": "Forms",
+    "description": "Insert named values into a text template, show the exact rendered string and count unresolved placeholders."
   }
 ]
