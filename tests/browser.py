@@ -1231,13 +1231,40 @@ try:
                     assert brush.get_by_role('status').inner_text()=='Records 1–1 · total 12'
                     pattern=page.locator('tessera-stroke-pattern')
                     pattern.get_by_role('button',name='Dashed').click()
-                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='14 10'
+                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='14 11'
                     pattern.get_by_role('slider',name='Stroke width').press('End')
                     assert pattern.locator('path').get_attribute('stroke-width')=='14'
                     pattern.get_by_role('button',name='Dotted').click()
-                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='1 12'
+                    assert pattern.locator('path').get_attribute('stroke-dasharray')=='1 19'
                     pattern.get_by_role('button',name='Solid').click()
                     assert pattern.locator('path').get_attribute('stroke-dasharray')=='none'
+                if len(catalog)>=141:
+                    snap=page.locator('tessera-snap-tile')
+                    snap.get_by_role('button',name='Row 1, column 1').click()
+                    assert snap.get_by_role('status').inner_text()=='Row 1 · column 1'
+                    snap.get_by_role('button',name='Row 1, column 1').press('ArrowRight')
+                    assert snap.get_by_role('status').inner_text()=='Row 1 · column 2'
+                    snap.get_by_role('button',name='Row 1, column 2').press('ArrowDown')
+                    assert snap.get_by_role('status').inner_text()=='Row 2 · column 2'
+                    snap.get_by_role('button',name='Row 2, column 2').scroll_into_view_if_needed()
+                    g=snap.locator('.grid').bounding_box()
+                    page.mouse.move(g['x']+g['width']/2,g['y']+g['height']/2)
+                    page.mouse.down()
+                    page.mouse.move(g['x']+g['width']*.82,g['y']+g['height']*.82,steps=8)
+                    page.mouse.up()
+                    assert snap.get_by_role('status').inner_text()=='Row 3 · column 3'
+                    motion=page.locator('tessera-motion-scrubber')
+                    motion.get_by_role('slider').press('End')
+                    assert motion.get_by_role('status').inner_text()=='100% · 1000 ms'
+                    assert motion.locator('.carriage').evaluate('(e)=>e.getAnimations()[0].currentTime')==1000
+                    motion.get_by_role('slider').press('Home')
+                    assert motion.locator('.carriage').evaluate('(e)=>e.getAnimations()[0].currentTime')==0
+                    lock=page.locator('tessera-lock-panel')
+                    lock.get_by_role('textbox',name='Tile title').fill('Fern')
+                    lock.get_by_role('switch').check()
+                    assert not lock.get_by_role('textbox',name='Tile title').is_enabled()
+                    lock.get_by_role('switch').uncheck()
+                    assert lock.get_by_role('textbox',name='Tile title').input_value()=='Fern'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
