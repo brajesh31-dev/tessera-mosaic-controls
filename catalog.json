@@ -769,5 +769,26 @@
     "name": "Character Map",
     "group": "Forms",
     "description": "Insert Unicode characters into an actual editor at its caret, supporting selected-text replacement."
+  },
+  {
+    "slug": "tri-state-filter",
+    "tag": "tessera-tri-state-filter",
+    "name": "Tri-State Filter",
+    "group": "Records",
+    "description": "Choose ignore, include or exclude to filter real sample tile records with a moving ceramic token."
+  },
+  {
+    "slug": "fixed-allocation",
+    "tag": "tessera-fixed-allocation",
+    "name": "Fixed Allocation",
+    "group": "Measurement",
+    "description": "Allocate five fixed units between two groups with synchronized physical tiles and exact total."
+  },
+  {
+    "slug": "text-clamp",
+    "tag": "tessera-text-clamp",
+    "name": "Text Clamp",
+    "group": "Accessibility",
+    "description": "Expand or clamp actual reading text to two lines with a reversible ceramic cover."
   }
 ]
