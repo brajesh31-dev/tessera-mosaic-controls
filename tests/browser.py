@@ -721,6 +721,33 @@ try:
                     countdown.get_by_role('button',name='Reset timer').click()
                     assert countdown.locator('output').inner_text()=='1.0 s'
                     assert countdown.locator('[role=status]').text_content()=='Ready'
+                if len(catalog)>=84:
+                    cols=page.locator('tessera-column-visibility')
+                    cols.get_by_role('checkbox',name='Show Qty').uncheck()
+                    assert cols.get_by_role('status').inner_text()=='2 of 3 columns shown'
+                    assert cols.get_by_role('columnheader',name='Qty').count()==0
+                    cols.get_by_role('checkbox',name='Show Finish').uncheck()
+                    assert cols.get_by_role('status').inner_text()=='1 of 3 columns shown'
+                    cols.get_by_role('checkbox',name='Show Tile').click()
+                    assert cols.get_by_role('checkbox',name='Show Tile').is_checked()
+                    cols.get_by_role('checkbox',name='Show Qty').check()
+                    assert cols.get_by_role('status').inner_text()=='2 of 3 columns shown'
+                    priorities=page.locator('tessera-priority-lift')
+                    priorities.get_by_role('button',name='Move up').click()
+                    assert priorities.get_by_role('status').inner_text()=='Glaze → Shape → Fire'
+                    priorities.get_by_role('button',name='Move down').click()
+                    assert priorities.get_by_role('status').inner_text()=='Shape → Glaze → Fire'
+                    priorities.get_by_role('button',name='Fire').click()
+                    priorities.get_by_role('button',name='Move up').click()
+                    assert priorities.get_by_role('status').inner_text()=='Shape → Fire → Glaze'
+                    finder=page.locator('tessera-phrase-finder')
+                    assert finder.get_by_role('status').inner_text()=='Match 1 of 3'
+                    finder.get_by_role('button',name='Previous').click()
+                    assert finder.get_by_role('status').inner_text()=='Match 3 of 3'
+                    finder.get_by_role('button',name='Next').click()
+                    assert finder.get_by_role('status').inner_text()=='Match 1 of 3'
+                    finder.get_by_role('searchbox').fill('not here')
+                    assert finder.get_by_role('status').inner_text()=='No match'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
