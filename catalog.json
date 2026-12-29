@@ -1079,13 +1079,15 @@
     "tag": "tessera-shadow-proof",
     "name": "Shadow Proof",
     "group": "Display",
-    "description": "Adjust real horizontal, vertical and blurred drop-shadows applied to a raised ceramic medallion."
+    "description": "Adjust real horizontal, vertical and blurred drop-shadows applied to a raised ceramic medallion.",
+    "revision": 2
   },
   {
     "slug": "image-mask",
     "tag": "tessera-image-mask",
     "name": "Image Mask",
     "group": "Display",
-    "description": "Choose and resize a real CSS clipped shape over an original ceramic scene."
+    "description": "Choose and resize a real CSS clipped shape over an original ceramic scene.",
+    "revision": 2
   }
 ]
