@@ -990,6 +990,32 @@ try:
                     assert clamp.locator('.proof p').evaluate('(e)=>e.getBoundingClientRect().height')>before
                     clamp.get_by_role('button',name='Clamp note').click()
                     assert clamp.get_by_role('status').inner_text()=='Two-line preview'
+                if len(catalog)>=114:
+                    slug=page.locator('tessera-slug-preview')
+                    assert slug.get_by_role('status').inner_text()=='cafe-edition-2026'
+                    slug.get_by_role('textbox').fill('  New   Tile!  ')
+                    assert slug.get_by_role('status').inner_text()=='new-tile'
+                    slug.get_by_role('textbox').fill('!!!')
+                    assert slug.get_by_role('status').inner_text()=='Enter letters or digits'
+                    matrix=page.locator('tessera-matrix-select')
+                    matrix.get_by_role('button',name='Diagonal').click()
+                    assert matrix.get_by_role('status').inner_text()=='3 / 9 · A1, B2, C3'
+                    matrix.get_by_role('checkbox',name='Cell B2').press('Space')
+                    assert matrix.get_by_role('status').inner_text()=='2 / 9 · A1, C3'
+                    matrix.get_by_role('button',name='Select all').click()
+                    assert matrix.get_by_role('checkbox').count()==9
+                    matrix.get_by_role('button',name='Clear').click()
+                    assert matrix.get_by_role('status').inner_text()=='0 / 9 · none'
+                    ledger=page.locator('tessera-paste-ledger')
+                    assert ledger.get_by_role('status').inner_text()=='2 rows × 2 columns loaded'
+                    ledger.get_by_role('textbox').fill('A\tB\tC\n1\t2\t3')
+                    ledger.get_by_role('button',name='Load tabular text').click()
+                    assert ledger.get_by_role('status').inner_text()=='2 rows × 3 columns loaded'
+                    assert ledger.get_by_role('cell').count()==6
+                    ledger.get_by_role('textbox').fill('A\tB\n1')
+                    ledger.get_by_role('button',name='Load tabular text').click()
+                    assert ledger.get_by_role('status').inner_text()=='Invalid table · previous data retained'
+                    assert ledger.get_by_role('cell').count()==6
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
