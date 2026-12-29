@@ -84,6 +84,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Palette Swap](controls/palette-swap.mjs) — Swap actual foreground and background color inputs with reversible ceramic movement and scoped preview.
 - [Font Weight](controls/font-weight.mjs) — Change actual sample CSS font weight with a movable ceramic swatch across five sockets.
 - [Text Limit](controls/text-limit.mjs) — Limit a local text preview by complete Unicode graphemes while preserving the original editor contents.
+- [Digit Entry](controls/digit-entry.mjs) — A four-digit local demo field supports paste, keyboard movement, deletion and clearing; no credential submission.
+- [Text Slice](controls/text-slice.mjs) — Select a Unicode-safe substring using two physical ceramic ruler cursors and real grapheme indices.
+- [Ceramic Countdown](controls/ceramic-countdown.mjs) — An actual one-to-sixty-second countdown with flowing sand, pause, resume, reset and finish state.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
