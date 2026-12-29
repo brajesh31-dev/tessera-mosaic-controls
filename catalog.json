@@ -833,5 +833,26 @@
     "name": "Precision Step",
     "group": "Measurement",
     "description": "Round exact decimal text half-away from zero with zero to four decimal places and a moving dial."
+  },
+  {
+    "slug": "page-size",
+    "tag": "tessera-page-size",
+    "name": "Page Size",
+    "group": "Navigation",
+    "description": "Browse seven sample tile records with selectable page sizes and bounded navigation."
+  },
+  {
+    "slug": "facet-filter",
+    "tag": "tessera-facet-filter",
+    "name": "Facet Filter",
+    "group": "Records",
+    "description": "Combine two independent glaze and finish filters across a real sample collection."
+  },
+  {
+    "slug": "undo-clear",
+    "tag": "tessera-undo-clear",
+    "name": "Undo Clear",
+    "group": "Forms",
+    "description": "Clear an editable studio note and restore its exact last text with undo."
   }
 ]
