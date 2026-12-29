@@ -748,6 +748,34 @@ try:
                     assert finder.get_by_role('status').inner_text()=='Match 1 of 3'
                     finder.get_by_role('searchbox').fill('not here')
                     assert finder.get_by_role('status').inner_text()=='No match'
+                if len(catalog)>=87:
+                    motion_control=page.locator('tessera-motion-duration')
+                    motion_control.get_by_role('button',name='Slow').click()
+                    assert motion_control.get_by_role('status').inner_text()=='1000 ms · Left'
+                    actual=motion_control.locator('.token').evaluate('(e)=>getComputedStyle(e).transitionDuration')
+                    assert actual==('0s' if motion=='reduce' else '1s')
+                    motion_control.get_by_role('button',name='Move right').click()
+                    assert motion_control.get_by_role('status').inner_text()=='1000 ms · Right'
+                    motion_control.get_by_role('button',name='Move left').click()
+                    assert motion_control.get_by_role('status').inner_text()=='1000 ms · Left'
+                    bearing=page.locator('tessera-bearing-snap')
+                    bearing.get_by_label('Bearing degrees').fill('136')
+                    assert bearing.get_by_role('status').inner_text()=='136° · SE'
+                    bearing.get_by_role('button',name='Snap 45°').click()
+                    assert bearing.get_by_role('status').inner_text()=='135° · SE'
+                    bearing.get_by_label('Bearing degrees').fill('359')
+                    bearing.get_by_role('button',name='Snap 45°').click()
+                    assert bearing.get_by_role('status').inner_text()=='0° · N'
+                    draft=page.locator('tessera-local-draft')
+                    draft.get_by_role('textbox').fill('sample clay note')
+                    draft.get_by_role('button',name='Save locally').click()
+                    assert draft.get_by_role('status').inner_text()=='Draft saved on this browser'
+                    assert page.evaluate("localStorage.getItem('tessera:local-draft:demo')")=='sample clay note'
+                    draft.get_by_role('textbox').fill('another note')
+                    draft.get_by_role('button',name='Restore').click()
+                    assert draft.get_by_role('textbox').input_value()=='sample clay note'
+                    draft.get_by_role('button',name='Delete saved').click()
+                    assert page.evaluate("localStorage.getItem('tessera:local-draft:demo')") is None
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
