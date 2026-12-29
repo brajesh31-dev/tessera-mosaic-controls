@@ -1130,6 +1130,29 @@ try:
                     assert scope.get_by_role('listitem').count()==2
                     scope.get_by_role('button',name='Reset search').click()
                     assert scope.get_by_role('listitem').count()==4
+                if len(catalog)>=129:
+                    overlap=page.locator('tessera-schedule-overlap')
+                    assert overlap.get_by_role('status').inner_text()=='30 min overlap'
+                    overlap.get_by_label('B start').fill('11:00')
+                    assert overlap.get_by_role('status').inner_text()=='No overlap'
+                    overlap.get_by_label('B start').fill('09:15')
+                    assert overlap.get_by_role('status').inner_text()=='105 min overlap'
+                    overlap.get_by_label('B end').fill('08:00')
+                    assert overlap.get_by_role('status').inner_text()=='Enter valid same-day intervals'
+                    rules=page.locator('tessera-rule-checklist')
+                    rules.get_by_role('textbox').fill('abcdefgh')
+                    assert rules.get_by_role('status').inner_text()=='1 / 3 rules passed'
+                    rules.get_by_role('textbox').fill('Tile1234')
+                    assert rules.get_by_role('status').inner_text()=='3 / 3 rules passed'
+                    rules.get_by_role('textbox').fill('')
+                    assert rules.get_by_role('status').inner_text()=='0 / 3 rules passed'
+                    tpl=page.locator('tessera-template-fields')
+                    assert tpl.locator('.result').inner_text()=='Hello Ari, your tile is ready.'
+                    tpl.get_by_role('textbox',name='Name').fill('Mira')
+                    assert tpl.locator('.result').inner_text()=='Hello Mira, your tile is ready.'
+                    tpl.get_by_role('textbox',name='Template').fill('{{name}} / {{name}} / {{missing}}')
+                    assert tpl.locator('.result').inner_text()=='Mira / Mira / {{missing}}'
+                    assert tpl.get_by_role('status').inner_text()=='2 replaced · 1 unresolved'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
