@@ -1067,6 +1067,35 @@ try:
                     undo.get_by_role('button',name='Undo clear').click()
                     assert undo.get_by_role('textbox').input_value()=='Cobalt proof 🪷'
                     assert not undo.get_by_role('button',name='Undo clear').is_enabled()
+                if len(catalog)>=123:
+                    err=page.locator('tessera-field-error-summary')
+                    err.get_by_role('button',name='Check fields').click()
+                    assert err.get_by_role('listitem').count()==3
+                    err.get_by_role('button',name='Edition must be 1–99999').click()
+                    assert err.get_by_role('textbox',name='Edition').evaluate('(e)=>e.getRootNode().activeElement===e')
+                    err.get_by_role('textbox',name='Project name').fill('Tile workshop')
+                    err.get_by_role('textbox',name='Edition').fill('12')
+                    err.get_by_role('textbox',name='Contact email').fill('studio@example.com')
+                    err.get_by_role('button',name='Check fields').click()
+                    assert err.get_by_role('status').inner_text()=='All 3 fields valid · local only'
+                    assert err.get_by_role('listitem').count()==0
+                    opacity=page.locator('tessera-opacity-proof')
+                    opacity.get_by_role('button',name='50%').click()
+                    assert opacity.get_by_role('status').inner_text()=='50% · alpha 0.50'
+                    page.wait_for_function("()=>Number(getComputedStyle(document.querySelector('tessera-opacity-proof').shadowRoot.querySelector('.flower')).opacity)===0.5")
+                    opacity.get_by_role('slider').press('Home')
+                    assert opacity.get_by_role('status').inner_text()=='0% · alpha 0.00'
+                    opacity.get_by_role('slider').press('End')
+                    assert opacity.get_by_role('status').inner_text()=='100% · alpha 1.00'
+                    limit=page.locator('tessera-selection-limit')
+                    for opt in ['Cobalt','Coral','Jade']:limit.get_by_role('checkbox',name=opt).check()
+                    assert limit.get_by_role('status').inner_text()=='3 / 3 selected · limit reached'
+                    assert not limit.get_by_role('checkbox',name='Amber').is_enabled()
+                    limit.get_by_role('checkbox',name='Coral').uncheck()
+                    limit.get_by_role('checkbox',name='Amber').check()
+                    assert limit.get_by_role('status').inner_text()=='3 / 3 selected · limit reached'
+                    limit.get_by_role('button',name='Clear selection').click()
+                    assert limit.get_by_role('status').inner_text()=='0 / 3 selected'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
