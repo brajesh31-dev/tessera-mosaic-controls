@@ -827,6 +827,32 @@ try:
                     assert week.get_by_role('status').inner_text()=='1 day · Sun'
                     week.get_by_role('button',name='Clear').click()
                     assert week.get_by_role('status').inner_text()=='0 days · none'
+                if len(catalog)>=96:
+                    toast=page.locator('tessera-toast-shelf')
+                    toast.get_by_role('button',name='Add notice').click()
+                    toast.get_by_role('textbox').fill('Tile fired')
+                    toast.get_by_role('button',name='Add notice').click()
+                    assert toast.get_by_role('status').inner_text()=='2 of 2 notices · added'
+                    assert not toast.get_by_role('button',name='Add notice').is_enabled()
+                    toast.get_by_role('button',name='Dismiss first').click()
+                    assert toast.get_by_role('status').inner_text()=='1 of 2 notices · dismissed'
+                    toast.get_by_role('button',name='Undo dismissal').click()
+                    assert toast.get_by_role('status').inner_text()=='2 of 2 notices · restored'
+                    scroll=page.locator('tessera-scroll-meter')
+                    scroll.get_by_role('slider').press('End')
+                    assert scroll.get_by_role('status').inner_text()=='100% scrolled'
+                    assert scroll.locator('.reading').evaluate('(e)=>Math.abs(e.scrollHeight-e.clientHeight-e.scrollTop)<2')
+                    scroll.get_by_role('slider').press('Home')
+                    assert scroll.get_by_role('status').inner_text()=='0% scrolled'
+                    viewport=page.locator('tessera-viewport-stepper')
+                    viewport.get_by_role('slider').press('Home')
+                    page.wait_for_function("document.querySelector('tessera-viewport-stepper').shadowRoot.querySelector('output').textContent.endsWith('1 column')")
+                    viewport.get_by_role('slider').press('End')
+                    viewport.locator('.sample').evaluate('(e)=>Promise.all(e.getAnimations().map(a=>a.finished))')
+                    width=viewport.locator('.sample').evaluate("(e)=>e.clientWidth-parseFloat(getComputedStyle(e).paddingLeft)-parseFloat(getComputedStyle(e).paddingRight)")
+                    expected=2 if width>=158 else 1
+                    assert viewport.locator('.items').evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==expected
+                    assert expected==2 or w==320
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
