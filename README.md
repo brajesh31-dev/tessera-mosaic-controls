@@ -150,6 +150,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Motion Scrubber](controls/motion-scrubber.mjs) — Scrub a paused ceramic carriage animation through exact keyframes, in either direction.
 - [Lock Panel](controls/lock-panel.mjs) — Lock a real fieldset without changing its values and unlock to edit again.
 
+- [Interval Timer](controls/interval-timer.mjs) — Run real alternating work and rest intervals with a ceramic dial, pause, resume and reset.
+- [Tab Order](controls/tab-order.mjs) — Move real keyboard-focusable tabs in the DOM, with a ceramic selected tab and exact order.
+- [Line Compare](controls/line-compare.mjs) — Compare two editable line lists exactly using longest common subsequence, with real inserted and deleted lines.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
