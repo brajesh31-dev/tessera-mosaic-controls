@@ -1523,12 +1523,12 @@ try:
                     scope=page.locator('tessera-reset-scope')
                     scope.get_by_role('slider',name='Group A').press('End')
                     scope.get_by_role('slider',name='Group B').press('Home')
-                    scope.get_by_role('button',name='Reset A').click()
+                    scope.get_by_role('button',name='Reset A',exact=True).click()
                     assert scope.get_by_role('status').inner_text()=='A 25 · B 0'
                     scope.get_by_role('slider',name='Group A').press('Home')
-                    scope.get_by_role('button',name='Reset B').click()
+                    scope.get_by_role('button',name='Reset B',exact=True).click()
                     assert scope.get_by_role('status').inner_text()=='A 0 · B 75'
-                    scope.get_by_role('button',name='Reset all').click()
+                    scope.get_by_role('button',name='Reset all',exact=True).click()
                     assert scope.get_by_role('status').inner_text()=='A 25 · B 75'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
