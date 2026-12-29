@@ -854,5 +854,26 @@
     "name": "Undo Clear",
     "group": "Forms",
     "description": "Clear an editable studio note and restore its exact last text with undo."
+  },
+  {
+    "slug": "field-error-summary",
+    "tag": "tessera-field-error-summary",
+    "name": "Field Error Summary",
+    "group": "Accessibility",
+    "description": "Validate three local fields, display real actionable errors, and focus each incorrect input."
+  },
+  {
+    "slug": "opacity-proof",
+    "tag": "tessera-opacity-proof",
+    "name": "Opacity Proof",
+    "group": "Display",
+    "description": "Adjust actual image opacity over a checkerboard, including transparent and opaque endpoints."
+  },
+  {
+    "slug": "selection-limit",
+    "tag": "tessera-selection-limit",
+    "name": "Selection Limit",
+    "group": "Forms",
+    "description": "Select up to three of five materials using native checkboxes and a real animated ceramic capacity tray."
   }
 ]
