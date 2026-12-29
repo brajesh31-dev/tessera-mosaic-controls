@@ -684,5 +684,26 @@
     "group": "Display",
     "description": "Resize the actual sample container and see CSS container-query column changes within a movable ceramic frame.",
     "revision": 2
+  },
+  {
+    "slug": "hold-seal",
+    "tag": "tessera-hold-seal",
+    "name": "Hold Seal",
+    "group": "Mechanisms",
+    "description": "Hold a physical ceramic seal for 700 ms; early release cancels and confirmed local state can be undone."
+  },
+  {
+    "slug": "confirm-box",
+    "tag": "tessera-confirm-box",
+    "name": "Confirm Box",
+    "group": "Feedback",
+    "description": "Open an accessible native modal, cancel or confirm a reversible local action, and return focus."
+  },
+  {
+    "slug": "repeat-knob",
+    "tag": "tessera-repeat-knob",
+    "name": "Repeat Knob",
+    "group": "Mechanisms",
+    "description": "Increase or decrease a real bounded value through click, keyboard or press-and-hold repeat."
   }
 ]
