@@ -174,6 +174,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Two-Sided Tile](controls/two-sided-tile.mjs) — Flip two original ceramic faces using a real interruptible 3D rotation and native button.
 - [Pull Drawer](controls/pull-drawer.mjs) — Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle.
 
+- [Text Alignment](controls/text-alignment.mjs) — Apply actual CSS left, center, right or justified alignment to editable sample text.
+- [Ellipsis Toggle](controls/ellipsis-toggle.mjs) — Switch real CSS single-line ellipsis to full wrapping while preserving the complete string.
+- [Tile Alignment](controls/tile-alignment.mjs) — Move a glazed tile with real flex start, center and end alignment and interruptible FLIP animation.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
