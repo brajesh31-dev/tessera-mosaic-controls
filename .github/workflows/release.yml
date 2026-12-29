@@ -1,0 +1,119 @@
+name: Release Tessera Mosaic Controls
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+permissions:
+  contents: read
+concurrency:
+  group: tessera-v0.1.0
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'brajesh31-dev/tessera-mosaic-controls' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact complete source and browser matrix
+        run: |
+          set -euo pipefail
+          node --test tests/*.test.mjs
+          node --check gallery.mjs
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps --only-shell chromium
+          python tests/browser.py
+      - name: Build and clean-install all 170 archives
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/tessera-release"
+          node scripts/prepare-packages.mjs "$base-source" --release
+          mkdir "$base-archives" "$base-install"
+          for p in "$base-source"/individual/* "$base-source"/umbrella; do
+            (cd "$p" && npm pack --offline --ignore-scripts --pack-destination "$base-archives" --silent)
+          done
+          cd "$base-archives"
+          test "$(find . -maxdepth 1 -name '*.tgz' | wc -l)" -eq 170
+          sha256sum *.tgz > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cd "$base-install"
+          npm init -y >/dev/null
+          npm install --offline --ignore-scripts --no-audit --no-fund "$base-archives"/*.tgz
+          for f in "$GITHUB_WORKSPACE"/controls/*.mjs; do
+            slug="$(basename "$f" .mjs)"
+            cmp "$f" "node_modules/@brajesh31-dev/tessera-$slug/index.mjs"
+            cmp "$f" "node_modules/@brajesh31-dev/tessera-mosaic-controls/controls/$slug.mjs"
+          done
+          node -e 'const fs=require("fs");const d="node_modules/@brajesh31-dev";const p=fs.readdirSync(d);if(p.length!==170)process.exit(1);for(const name of p){const m=JSON.parse(fs.readFileSync(d+"/"+name+"/package.json"));if(Object.keys(m.dependencies||{}).length||Object.keys(m.optionalDependencies||{}).length||Object.keys(m.peerDependencies||{}).length)throw Error("Unexpected runtime dependency: "+name)}console.log("All 170 installs contain no runtime dependencies.")'
+      - name: Publish and verify GitHub Packages only
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/tessera-release"
+          cd "$base-archives"
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace assets." >&2; exit 1
+          fi
+          export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/tessera-registry.npmrc"
+          trap 'rm -f "$NPM_CONFIG_USERCONFIG"' EXIT
+          umask 077
+          printf '%s\n' 'registry=https://npm.pkg.github.com' '@brajesh31-dev:registry=https://npm.pkg.github.com' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$NPM_CONFIG_USERCONFIG"
+          for archive in *.tgz; do
+            manifest="$(tar -xOzf "$archive" package/package.json)"
+            name="$(node -e 'const p=JSON.parse(process.argv[1]);process.stdout.write(p.name)' "$manifest")"
+            version="$(node -e 'const p=JSON.parse(process.argv[1]);process.stdout.write(p.version)' "$manifest")"
+            case "$name" in @brajesh31-dev/tessera-*) ;; *) echo "Unexpected package scope" >&2; exit 1;; esac
+            test "$version" = '0.1.0'
+            test "$(node -e 'const p=JSON.parse(process.argv[1]);process.stdout.write(p.publishConfig?.registry||"")' "$manifest")" = 'https://npm.pkg.github.com'
+            integrity="$(node -e 'const f=require("fs"),c=require("crypto");process.stdout.write("sha512-"+c.createHash("sha512").update(f.readFileSync(process.argv[1])).digest("base64"))' "$archive")"
+            err="$RUNNER_TEMP/tessera-registry-error"
+            if existing="$(npm view "$name@$version" dist.integrity --registry=https://npm.pkg.github.com 2>"$err")"; then
+              test "$existing" = "$integrity" || { echo "Existing version differs; refusing overwrite: $name" >&2; exit 1; }
+              echo "Verified existing $name@$version"
+            elif grep -q 'E404' "$err"; then
+              npm publish "./$archive" --registry=https://npm.pkg.github.com --ignore-scripts
+              verified=false
+              for delay in 0 1 2 4 8; do
+                if [ "$delay" -gt 0 ]; then sleep "$delay"; fi
+                if existing="$(npm view "$name@$version" dist.integrity --registry=https://npm.pkg.github.com 2>"$err")"; then
+                  test "$existing" = "$integrity" || { echo "Published version integrity differs: $name" >&2; exit 1; }
+                  verified=true; break
+                elif ! grep -q 'E404' "$err"; then
+                  echo "Registry read failed after accepted publish; stopping: $name" >&2; exit 1
+                fi
+              done
+              test "$verified" = true || { echo "Accepted publish not yet readable; do not republish: $name" >&2; exit 1; }
+              echo "Verified published $name@$version"
+            else
+              echo "Registry lookup failed for $name; not attempting publish." >&2; exit 1
+            fi
+          done
+          echo 'All 170 GitHub registry package versions verified against exact SHA512 archives.'
+      - name: Create tagged GitHub release with checked archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/tessera-release-archives"
+          sha256sum -c SHA256SUMS
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace." >&2; exit 1
+          fi
+          gh release create v0.1.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Tessera Mosaic Controls v0.1.0 · Small pieces, big motion" --notes "169 independent controls, 338 original WebPs, verified six Chromium configurations and 170 GitHub package archives. No npmjs publication." --latest ./*.tgz SHA256SUMS
+          gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,url,assets,targetCommitish > "$RUNNER_TEMP/tessera-release-result.json"
+          node -e 'const r=require(process.argv[1]);if(r.tagName!=="v0.1.0"||r.isDraft||r.isPrerelease||r.assets.length!==171)throw Error("Unexpected release metadata"); console.log(JSON.stringify({tag:r.tagName,url:r.url,assets:r.assets.length,isDraft:r.isDraft,isPrerelease:r.isPrerelease,target:r.targetCommitish}))' "$RUNNER_TEMP/tessera-release-result.json"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v0.1.0" --jq '.object.sha')" = "$GITHUB_SHA"
