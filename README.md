@@ -87,6 +87,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Digit Entry](controls/digit-entry.mjs) — A four-digit local demo field supports paste, keyboard movement, deletion and clearing; no credential submission.
 - [Text Slice](controls/text-slice.mjs) — Select a Unicode-safe substring using two physical ceramic ruler cursors and real grapheme indices.
 - [Ceramic Countdown](controls/ceramic-countdown.mjs) — An actual one-to-sixty-second countdown with flowing sand, pause, resume, reset and finish state.
+- [Column Visibility](controls/column-visibility.mjs) — Show and hide real semantic table columns with independent moving ceramic shutters; preserve at least one.
+- [Priority Lift](controls/priority-lift.mjs) — Choose a ceramic nameplate and move it up or down to reorder the actual list with FLIP motion.
+- [Phrase Finder](controls/phrase-finder.mjs) — Find literal text matches, highlight them in the actual proof and navigate cyclically with a moving loupe.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
