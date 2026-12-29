@@ -577,5 +577,26 @@
     "name": "Ceramic Countdown",
     "group": "Timing",
     "description": "An actual one-to-sixty-second countdown with flowing sand, pause, resume, reset and finish state."
+  },
+  {
+    "slug": "column-visibility",
+    "tag": "tessera-column-visibility",
+    "name": "Column Visibility",
+    "group": "Records",
+    "description": "Show and hide real semantic table columns with independent moving ceramic shutters; preserve at least one."
+  },
+  {
+    "slug": "priority-lift",
+    "tag": "tessera-priority-lift",
+    "name": "Priority Lift",
+    "group": "Records",
+    "description": "Choose a ceramic nameplate and move it up or down to reorder the actual list with FLIP motion."
+  },
+  {
+    "slug": "phrase-finder",
+    "tag": "tessera-phrase-finder",
+    "name": "Phrase Finder",
+    "group": "Navigation",
+    "description": "Find literal text matches, highlight them in the actual proof and navigate cyclically with a moving loupe."
   }
 ]
