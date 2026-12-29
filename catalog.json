@@ -674,13 +674,15 @@
     "tag": "tessera-scroll-meter",
     "name": "Scroll Meter",
     "group": "Navigation",
-    "description": "Control actual scrollable note content with synchronized range and moving ceramic scroll thumb."
+    "description": "Control actual scrollable note content with synchronized range and moving ceramic scroll thumb.",
+    "revision": 2
   },
   {
     "slug": "viewport-stepper",
     "tag": "tessera-viewport-stepper",
     "name": "Viewport Stepper",
     "group": "Display",
-    "description": "Resize the actual sample container and see CSS container-query column changes within a movable ceramic frame."
+    "description": "Resize the actual sample container and see CSS container-query column changes within a movable ceramic frame.",
+    "revision": 2
   }
 ]
