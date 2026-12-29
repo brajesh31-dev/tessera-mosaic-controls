@@ -1,11 +1,91 @@
 # Tessera Mosaic Controls
-Original reusable glazed ceramic UI controls with real reversible mechanical interactions.
 
-[Live gallery](https://brajesh31-dev.github.io/tessera-mosaic-controls/)
+**Small pieces. Big motion.** A dependency-free collection of independent native Web Components with original glazed ceramic artwork and genuine reversible interactions.
 
-![Original tile tray](assets/switch-tray.webp)
+[Live interactive gallery](https://brajesh31-dev.github.io/tessera-mosaic-controls/) · [Source repository](https://github.com/brajesh31-dev/tessera-mosaic-controls) · [MIT license](LICENSE)
 
-## Current catalogue
+![Tessera glazed ceramic tray](assets/switch-tray.webp)
+
+| Collection | Value |
+|---|---:|
+| Independent controls | 169 |
+| Original WebP layers | 338 |
+| Runtime dependencies | 0 |
+| Packages prepared for verification | 170 (169 individual + umbrella) |
+| Release status | Candidate — registry verified only after successful release workflow |
+
+## Contents
+
+- [Installation and standalone use](#installation-and-standalone-use)
+- [Catalogue by category](#catalogue-by-category)
+- [Design and engineering](#design-and-engineering)
+- [Testing](#testing)
+- [Full catalogue](#full-catalogue)
+- [Documentation](#documentation)
+- [License](#license)
+
+## Installation and standalone use
+
+Every control is a self-contained ES module. It registers a custom element with Shadow DOM, embeds its own WebP assets and needs no framework.
+
+```js
+import "./controls/mosaic-switch.mjs";
+```
+
+```html
+<tessera-mosaic-switch></tessera-mosaic-switch>
+```
+
+GitHub Packages install commands are listed in [Packages](docs/PACKAGES.md); use them after the release and registry are verified. For local package preparation:
+
+```bash
+node scripts/prepare-packages.mjs /tmp/tessera-candidate --release
+```
+
+The umbrella offers subpath imports so an application can load only the desired module. Read [Installation](docs/INSTALLATION.md) for examples.
+
+## Catalogue by category
+
+| Category | Controls |
+|---|---:|
+| Accessibility | 18 |
+| Display | 19 |
+| Feedback | 6 |
+| Files | 4 |
+| Forms | 44 |
+| Measurement | 25 |
+| Mechanisms | 14 |
+| Navigation | 14 |
+| Records | 16 |
+| Timing | 9 |
+
+## Design and engineering
+
+Handcrafted Mediterranean faience inspires the ivory, cobalt, coral and emerald visual grammar. Physical motion represents real control state, not a video approximation. Each piece is independent, reversible where appropriate, and uses native buttons, forms, sliders, focus or pointer input.
+
+```mermaid
+flowchart LR
+    A[Native input] --> B[Control state]
+    B --> C[Semantic output]
+    B --> D[Layered ceramic motion]
+    E[Reset] --> B
+```
+
+The gallery loads the catalogue and registers individual source modules; the components never need to fetch artwork at runtime. The original WebPs are also retained under assets/ for review.
+
+## Testing
+
+```bash
+node --test tests/*.test.mjs
+python -m pip install playwright==1.58.0
+python -m playwright install --with-deps --only-shell chromium
+python tests/browser.py
+```
+
+Source checks verify registrations, all original WebP signatures and exact embedded artwork coverage. Browser tests exercise the actual gallery at 930, 390 and 320 px in normal and reduced-motion mode, including reversible inputs and no page overflow. Package preparation and offline installs verify exact source bytes. CI, Pages and the release workflow provide independent remote verification. Accessibility checks are not a claim of exhaustive assistive-technology certification.
+
+## Full catalogue
+
 - [Mosaic Switch](controls/mosaic-switch.mjs) — Tap the glazed tile to move between two physical sockets and toggle real boolean state.
 - [Glaze Stepper](controls/glaze-stepper.mjs) — Move the tactile rail carriage through six bounded integer positions using pointer or keyboard.
 - [Tile Choice](controls/tile-choice.mjs) — Select one of three mosaic sockets with an interruptible moving tile and native radio input.
@@ -141,56 +221,48 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Dependent Select](controls/dependent-select.mjs) — Choose a real collection and dependent item list; changing the parent resets an invalid choice.
 - [Row Range Select](controls/row-range-select.mjs) — Select individual rows with native checkboxes or Shift-click a contiguous range of actual records.
 - [Field Difference](controls/field-difference.mjs) — Compare two editable fields with a saved baseline, highlight exact changed fields, and revert or save.
-
 - [Sticky Column](controls/sticky-column.mjs) — Pin the first column of a real scrollable ledger, and move the glaze clasp to reflect its state.
 - [Range Brush](controls/range-brush.mjs) — Brush an inclusive range of five visible sample records and calculate the exact total.
 - [Stroke Pattern](controls/stroke-pattern.mjs) — Adjust a real SVG stroke pattern and width with a moving ceramic pointer.
-
 - [Snap Tile](controls/snap-tile.mjs) — Move a glazed tile into nine real grid positions by drag, click or keyboard.
 - [Motion Scrubber](controls/motion-scrubber.mjs) — Scrub a paused ceramic carriage animation through exact keyframes, in either direction.
 - [Lock Panel](controls/lock-panel.mjs) — Lock a real fieldset without changing its values and unlock to edit again.
-
 - [Interval Timer](controls/interval-timer.mjs) — Run real alternating work and rest intervals with a ceramic dial, pause, resume and reset.
 - [Tab Order](controls/tab-order.mjs) — Move real keyboard-focusable tabs in the DOM, with a ceramic selected tab and exact order.
 - [Line Compare](controls/line-compare.mjs) — Compare two editable line lists exactly using longest common subsequence, with real inserted and deleted lines.
-
 - [Drag Reorder](controls/drag-reorder.mjs) — Reorder actual records by dragging a ceramic grip or using the keyboard; DOM order changes.
 - [Expandable Search](controls/expandable-search.mjs) — Reveal a working search field with focus, actual filtered records, and Escape to close.
 - [Autosize Note](controls/autosize-note.mjs) — Type a real multiline note and watch the textarea grow or shrink, with an illustrated preview.
-
 - [Easing Preview](controls/easing-preview.mjs) — Play and reverse an actual Web Animations ceramic swallow with adjustable easing and duration.
 - [Grid Gap](controls/grid-gap.mjs) — Change the actual CSS row and column spacing between illustrated ceramic tiles.
 - [Transform Origin](controls/transform-origin.mjs) — Rotate a real ceramic paddle around independently selectable horizontal and vertical CSS origins.
-
 - [Gradient Angle](controls/gradient-angle.mjs) — Rotate an actual two-color CSS gradient inside a glazed ceramic ring, with editable colors and swap.
 - [Shadow Proof](controls/shadow-proof.mjs) — Adjust real horizontal, vertical and blurred drop-shadows applied to a raised ceramic medallion.
 - [Image Mask](controls/image-mask.mjs) — Choose and resize a real CSS clipped shape over an original ceramic scene.
-
 - [Grid Navigator](controls/grid-navigator.mjs) — Navigate a true roving-focus ceramic grid, keeping keyboard focus and committed selection independent.
 - [Recent Search](controls/recent-search.mjs) — Search sample tiles and repeat or clear the last three distinct searches in this local control session.
 - [Delta Gauge](controls/delta-gauge.mjs) — Calculate the exact signed integer difference between baseline and current values and swap them.
-
 - [Swipe Confirm](controls/swipe-confirm.mjs) — Confirm by dragging a ceramic seal beyond a release threshold or use the native action; short gestures cancel and undo restores.
 - [Two-Sided Tile](controls/two-sided-tile.mjs) — Flip two original ceramic faces using a real interruptible 3D rotation and native button.
 - [Pull Drawer](controls/pull-drawer.mjs) — Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle.
-
 - [Text Alignment](controls/text-alignment.mjs) — Apply actual CSS left, center, right or justified alignment to editable sample text.
 - [Ellipsis Toggle](controls/ellipsis-toggle.mjs) — Switch real CSS single-line ellipsis to full wrapping while preserving the complete string.
 - [Tile Alignment](controls/tile-alignment.mjs) — Move a glazed tile with real flex start, center and end alignment and interruptible FLIP animation.
-
 - [Dual Sort](controls/dual-sort.mjs) — Sort real sample records by primary and secondary keys, with reversible direction and stable ties.
 - [Matching Fields](controls/matching-fields.mjs) — Compare two sample text fields exactly and signal a match with moving ceramic links.
 - [Live Status](controls/live-status.mjs) — Switch a local demo between ready, working, complete and error using a visible and accessible live status.
-
 - [Draft Guard](controls/draft-guard.mjs) — Guard a real local draft with a native dialog offering save, discard or cancel before switching records.
 - [Persistent Preference](controls/persistent-preference.mjs) — Explicitly save, restore or clear demo preferences in local browser storage only.
 - [Reset Scope](controls/reset-scope.mjs) — Reset independently editable numerical groups without disturbing the other group, or reset both.
+- [Review Seal](controls/review-seal.mjs) — Confirm a real immutable local review snapshot, undo confirmation, and invalidate it on any edit.
 
-## Local development
-Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
+## Documentation
 
-## Package preparation
-`node scripts/prepare-packages.mjs /tmp/tessera-build` builds independent and umbrella packages offline. Registry availability is verified only at release. Target: 169 controls.
+- [Architecture](docs/architecture.md) · [Installation](docs/INSTALLATION.md)
+- [Packages and commands](docs/PACKAGES.md) · [Accessibility](docs/ACCESSIBILITY.md)
+- [Release checklist](docs/RELEASE-CHECKLIST.md) · [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
-## Rights and accessibility
-Original generated artwork. MIT code; see NOTICE and SKILL.md. Native keyboard and pointer input, accessible state and reduced motion are tested.
+## License
+
+Original code is MIT; original independently generated artwork is documented in [NOTICE](NOTICE.md). No third-party franchise art or protected music is included.
