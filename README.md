@@ -135,6 +135,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Schedule Overlap](controls/schedule-overlap.mjs) — Compare two real same-day time intervals and calculate overlapping minutes using animated ceramic bars.
 - [Rule Checklist](controls/rule-checklist.mjs) — Validate a sample reference code against three live rules with moving checkmark tiles.
 - [Template Fields](controls/template-fields.mjs) — Insert named values into a text template, show the exact rendered string and count unresolved placeholders.
+- [Field Array](controls/field-array.mjs) — Add, edit and remove a real set of up to four material fields with reversible removal.
+- [Date Presets](controls/date-presets.mjs) — Apply exact seven-day, week and month presets using a reference date and UTC arithmetic.
+- [Image Focal Point](controls/image-focal-point.mjs) — Move an actual cropped mosaic artwork horizontally and vertically, with exact center reset.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
