@@ -969,6 +969,27 @@ try:
                     char.get_by_role('textbox').press('End')
                     char.get_by_role('button',name='Insert Lotus').click()
                     assert char.get_by_role('textbox').input_value()=='ΩAB🪷'
+                if len(catalog)>=111:
+                    tri=page.locator('tessera-tri-state-filter')
+                    tri.get_by_role('radio',name='Include').check()
+                    assert tri.get_by_role('status').inner_text()=='2 of 4 tiles · Gloss only'
+                    assert tri.get_by_role('listitem').count()==2
+                    tri.get_by_role('radio',name='Exclude').press('Space')
+                    assert tri.get_by_role('status').inner_text()=='2 of 4 tiles · Matte only'
+                    tri.get_by_role('radio',name='Ignore').check()
+                    assert tri.get_by_role('status').inner_text()=='4 of 4 tiles · All'
+                    allocation=page.locator('tessera-fixed-allocation')
+                    allocation.get_by_role('slider').press('End')
+                    assert allocation.get_by_role('status').inner_text()=='5 clay + 0 glaze = 5'
+                    allocation.get_by_role('slider').press('Home')
+                    assert allocation.get_by_role('status').inner_text()=='0 clay + 5 glaze = 5'
+                    clamp=page.locator('tessera-text-clamp')
+                    before=clamp.locator('.proof p').evaluate('(e)=>e.getBoundingClientRect().height')
+                    clamp.get_by_role('button',name='Read full note').click()
+                    assert clamp.get_by_role('status').inner_text()=='Full note visible'
+                    assert clamp.locator('.proof p').evaluate('(e)=>e.getBoundingClientRect().height')>before
+                    clamp.get_by_role('button',name='Clamp note').click()
+                    assert clamp.get_by_role('status').inner_text()=='Two-line preview'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
