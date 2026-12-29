@@ -1023,5 +1023,26 @@
     "name": "Line Compare",
     "group": "Records",
     "description": "Compare two editable line lists exactly using longest common subsequence, with real inserted and deleted lines."
+  },
+  {
+    "slug": "drag-reorder",
+    "tag": "tessera-drag-reorder",
+    "name": "Drag Reorder",
+    "group": "Records",
+    "description": "Reorder actual records by dragging a ceramic grip or using the keyboard; DOM order changes."
+  },
+  {
+    "slug": "expandable-search",
+    "tag": "tessera-expandable-search",
+    "name": "Expandable Search",
+    "group": "Navigation",
+    "description": "Reveal a working search field with focus, actual filtered records, and Escape to close."
+  },
+  {
+    "slug": "autosize-note",
+    "tag": "tessera-autosize-note",
+    "name": "Autosize Note",
+    "group": "Forms",
+    "description": "Type a real multiline note and watch the textarea grow or shrink, with an illustrated preview."
   }
 ]
