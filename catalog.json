@@ -917,5 +917,26 @@
     "name": "Template Fields",
     "group": "Forms",
     "description": "Insert named values into a text template, show the exact rendered string and count unresolved placeholders."
+  },
+  {
+    "slug": "field-array",
+    "tag": "tessera-field-array",
+    "name": "Field Array",
+    "group": "Forms",
+    "description": "Add, edit and remove a real set of up to four material fields with reversible removal."
+  },
+  {
+    "slug": "date-presets",
+    "tag": "tessera-date-presets",
+    "name": "Date Presets",
+    "group": "Timing",
+    "description": "Apply exact seven-day, week and month presets using a reference date and UTC arithmetic."
+  },
+  {
+    "slug": "image-focal-point",
+    "tag": "tessera-image-focal-point",
+    "name": "Image Focal Point",
+    "group": "Display",
+    "description": "Move an actual cropped mosaic artwork horizontally and vertically, with exact center reset."
   }
 ]
