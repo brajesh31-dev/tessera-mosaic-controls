@@ -105,6 +105,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Hold Seal](controls/hold-seal.mjs) — Hold a physical ceramic seal for 700 ms; early release cancels and confirmed local state can be undone.
 - [Confirm Box](controls/confirm-box.mjs) — Open an accessible native modal, cancel or confirm a reversible local action, and return focus.
 - [Repeat Knob](controls/repeat-knob.mjs) — Increase or decrease a real bounded value through click, keyboard or press-and-hold repeat.
+- [Breadcrumb Path](controls/breadcrumb-path.mjs) — Navigate an actual local nested collection and return using functional breadcrumb buttons with a moving ceramic marker.
+- [Branch Explorer](controls/branch-explorer.mjs) — Expand and collapse a real two-level tree with roving keyboard focus, select leaf paths and animate a ceramic branch token.
+- [Mural Carousel](controls/mural-carousel.mjs) — Explore two original ceramic murals with reversible slide transitions, swipe, pointer dragging, buttons and keyboard.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
