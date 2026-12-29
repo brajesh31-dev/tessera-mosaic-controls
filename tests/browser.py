@@ -17,7 +17,7 @@ try:
                 page=ctx.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/')
                 page.wait_for_function('(n)=>document.querySelectorAll(".control-card").length===n',arg=len(catalog))
                 for c in catalog:
-                    h=page.locator(c['tag']);h.scroll_into_view_if_needed();assert h.evaluate('(e)=>!!e.shadowRoot')
+                    h=page.locator(c['tag']);h.scroll_into_view_if_needed();assert h.evaluate('(e)=>!!e.shadowRoot'), f'Custom element failed to construct: {c["tag"]}'
                     page.wait_for_function('(tag)=>[...document.querySelector(tag).shadowRoot.querySelectorAll("img:not([hidden])")].every(i=>i.complete&&i.naturalWidth>0)',arg=c['tag'])
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 sw=page.locator('tessera-mosaic-switch')
