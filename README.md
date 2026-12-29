@@ -154,6 +154,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Tab Order](controls/tab-order.mjs) — Move real keyboard-focusable tabs in the DOM, with a ceramic selected tab and exact order.
 - [Line Compare](controls/line-compare.mjs) — Compare two editable line lists exactly using longest common subsequence, with real inserted and deleted lines.
 
+- [Drag Reorder](controls/drag-reorder.mjs) — Reorder actual records by dragging a ceramic grip or using the keyboard; DOM order changes.
+- [Expandable Search](controls/expandable-search.mjs) — Reveal a working search field with focus, actual filtered records, and Escape to close.
+- [Autosize Note](controls/autosize-note.mjs) — Type a real multiline note and watch the textarea grow or shrink, with an illustrated preview.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
