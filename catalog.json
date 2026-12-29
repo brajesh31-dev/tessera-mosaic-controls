@@ -1002,5 +1002,26 @@
     "name": "Lock Panel",
     "group": "Forms",
     "description": "Lock a real fieldset without changing its values and unlock to edit again."
+  },
+  {
+    "slug": "interval-timer",
+    "tag": "tessera-interval-timer",
+    "name": "Interval Timer",
+    "group": "Timing",
+    "description": "Run real alternating work and rest intervals with a ceramic dial, pause, resume and reset."
+  },
+  {
+    "slug": "tab-order",
+    "tag": "tessera-tab-order",
+    "name": "Tab Order",
+    "group": "Accessibility",
+    "description": "Move real keyboard-focusable tabs in the DOM, with a ceramic selected tab and exact order."
+  },
+  {
+    "slug": "line-compare",
+    "tag": "tessera-line-compare",
+    "name": "Line Compare",
+    "group": "Records",
+    "description": "Compare two editable line lists exactly using longest common subsequence, with real inserted and deleted lines."
   }
 ]
