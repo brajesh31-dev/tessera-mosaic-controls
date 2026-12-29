@@ -619,5 +619,26 @@
     "name": "Local Draft",
     "group": "Records",
     "description": "Explicitly save, restore or delete a non-sensitive local sample note in browser storage only."
+  },
+  {
+    "slug": "date-format",
+    "tag": "tessera-date-format",
+    "name": "Date Format",
+    "group": "Measurement",
+    "description": "Format valid UTC calendar dates as ISO, long, or day/month/year, moving a ceramic selector tab."
+  },
+  {
+    "slug": "tile-area",
+    "tag": "tessera-tile-area",
+    "name": "Tile Area",
+    "group": "Measurement",
+    "description": "Count real square tiles and compute their exact cm² and m² surface area with individual moving tiles."
+  },
+  {
+    "slug": "letter-spacing",
+    "tag": "tessera-letter-spacing",
+    "name": "Letter Spacing",
+    "group": "Accessibility",
+    "description": "Adjust actual CSS letter spacing with a moving ceramic carriage and readable sample."
   }
 ]
