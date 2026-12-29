@@ -166,6 +166,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Shadow Proof](controls/shadow-proof.mjs) — Adjust real horizontal, vertical and blurred drop-shadows applied to a raised ceramic medallion.
 - [Image Mask](controls/image-mask.mjs) — Choose and resize a real CSS clipped shape over an original ceramic scene.
 
+- [Grid Navigator](controls/grid-navigator.mjs) — Navigate a true roving-focus ceramic grid, keeping keyboard focus and committed selection independent.
+- [Recent Search](controls/recent-search.mjs) — Search sample tiles and repeat or clear the last three distinct searches in this local control session.
+- [Delta Gauge](controls/delta-gauge.mjs) — Calculate the exact signed integer difference between baseline and current values and swap them.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
