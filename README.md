@@ -96,6 +96,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Date Format](controls/date-format.mjs) — Format valid UTC calendar dates as ISO, long, or day/month/year, moving a ceramic selector tab.
 - [Tile Area](controls/tile-area.mjs) — Count real square tiles and compute their exact cm² and m² surface area with individual moving tiles.
 - [Letter Spacing](controls/letter-spacing.mjs) — Adjust actual CSS letter spacing with a moving ceramic carriage and readable sample.
+- [Image Zoom Lens](controls/image-zoom-lens.mjs) — Drag a real magnifying lens across an original painted ceramic mural, adjust actual zoom and keyboard sliders.
+- [Tag Combobox](controls/tag-combobox.mjs) — Search and select up to three distinct suggested tags with keyboard navigation and removable chips.
+- [Week Pattern](controls/week-pattern.mjs) — Select actual weekly day flags with individual moving ceramic tokens and weekday/weekend presets.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
