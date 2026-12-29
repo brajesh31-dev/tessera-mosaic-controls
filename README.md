@@ -129,6 +129,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Field Error Summary](controls/field-error-summary.mjs) — Validate three local fields, display real actionable errors, and focus each incorrect input.
 - [Opacity Proof](controls/opacity-proof.mjs) — Adjust actual image opacity over a checkerboard, including transparent and opaque endpoints.
 - [Selection Limit](controls/selection-limit.mjs) — Select up to three of five materials using native checkboxes and a real animated ceramic capacity tray.
+- [Range Validator](controls/range-validator.mjs) — Validate two numeric limits, apply only ordered valid values, and restore the last saved range.
+- [Record Editor](controls/record-editor.mjs) — Edit actual local record fields with explicit save, cancel and independent record selection.
+- [Scope Search](controls/scope-search.mjs) — Search real sample records by title, finish, material or all fields with a moving ceramic loupe.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
