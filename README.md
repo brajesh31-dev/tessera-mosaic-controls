@@ -102,6 +102,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Toast Shelf](controls/toast-shelf.mjs) — Manage a real local two-notice queue, dismiss in order and undo dismissal using a ceramic letter shelf.
 - [Scroll Meter](controls/scroll-meter.mjs) — Control actual scrollable note content with synchronized range and moving ceramic scroll thumb.
 - [Viewport Stepper](controls/viewport-stepper.mjs) — Resize the actual sample container and see CSS container-query column changes within a movable ceramic frame.
+- [Hold Seal](controls/hold-seal.mjs) — Hold a physical ceramic seal for 700 ms; early release cancels and confirmed local state can be undone.
+- [Confirm Box](controls/confirm-box.mjs) — Open an accessible native modal, cancel or confirm a reversible local action, and return focus.
+- [Repeat Knob](controls/repeat-knob.mjs) — Increase or decrease a real bounded value through click, keyboard or press-and-hold repeat.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
