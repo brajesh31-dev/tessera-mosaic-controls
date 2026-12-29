@@ -1289,6 +1289,36 @@ try:
                     assert lines.get_by_role('status').inner_text()=='1 removed · 1 added'
                     assert lines.locator('.diff li[data-kind=remove]').inner_text()=='− A'
                     assert lines.locator('.diff li[data-kind=add]').inner_text()=='+ C'
+                if len(catalog)>=147:
+                    drag=page.locator('tessera-drag-reorder')
+                    drag.get_by_role('button',name='Reorder Fern').press('ArrowUp')
+                    assert drag.locator('.rows li').evaluate_all("(es)=>es.map(e=>e.dataset.name)")==['Fern','Iris','Shell']
+                    assert drag.evaluate("(e)=>e.shadowRoot.activeElement.getAttribute('aria-label')")=='Reorder Fern'
+                    drag.get_by_role('button',name='Reorder Fern').press('ArrowDown')
+                    assert drag.get_by_role('status').inner_text()=='Iris → Fern → Shell'
+                    grip=drag.get_by_role('button',name='Reorder Iris')
+                    grip.scroll_into_view_if_needed()
+                    g=grip.bounding_box(); rows=drag.locator('.rows').bounding_box()
+                    page.mouse.move(g['x']+g['width']/2,g['y']+g['height']/2)
+                    page.mouse.down()
+                    page.mouse.move(g['x']+g['width']/2,rows['y']+rows['height']*.95,steps=8)
+                    page.mouse.up()
+                    assert drag.locator('.rows li').evaluate_all("(es)=>es.map(e=>e.dataset.name)")==['Fern','Shell','Iris']
+                    search=page.locator('tessera-expandable-search')
+                    search.get_by_role('button',name='Open search').click()
+                    assert search.evaluate("(e)=>e.shadowRoot.activeElement.getAttribute('aria-label')")=='Search tiles'
+                    search.get_by_role('searchbox').fill('fern')
+                    assert search.get_by_role('status').inner_text()=='1 / 5 matches'
+                    search.get_by_role('searchbox').press('Escape')
+                    assert search.get_by_role('status').inner_text()=='Search closed'
+                    assert search.evaluate("(e)=>e.shadowRoot.activeElement.textContent")=='Open search'
+                    note=page.locator('tessera-autosize-note')
+                    box=note.get_by_role('textbox')
+                    initial=box.bounding_box()['height']
+                    box.fill(chr(10).join(['Line '+str(i) for i in range(8)]))
+                    assert box.bounding_box()['height']>initial
+                    box.fill('Short')
+                    assert box.bounding_box()['height']<=initial+2
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
