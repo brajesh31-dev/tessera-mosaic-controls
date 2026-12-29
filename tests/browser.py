@@ -1153,6 +1153,35 @@ try:
                     tpl.get_by_role('textbox',name='Template').fill('{{name}} / {{name}} / {{missing}}')
                     assert tpl.locator('.result').inner_text()=='Mira / Mira / {{missing}}'
                     assert tpl.get_by_role('status').inner_text()=='2 replaced · 1 unresolved'
+                if len(catalog)>=132:
+                    array=page.locator('tessera-field-array')
+                    array.get_by_role('textbox',name='Material 2').fill('Coral')
+                    array.get_by_role('button',name='Add field').click()
+                    array.get_by_role('textbox',name='Material 3').fill('Ivory')
+                    array.get_by_role('button',name='Remove material 2').click()
+                    assert array.get_by_role('textbox',name='Material 2').input_value()=='Ivory'
+                    array.get_by_role('button',name='Undo removal').click()
+                    assert array.get_by_role('textbox',name='Material 2').input_value()=='Coral'
+                    array.get_by_role('button',name='Add field').click()
+                    assert not array.get_by_role('button',name='Add field').is_enabled()
+                    preset=page.locator('tessera-date-presets')
+                    assert preset.get_by_role('status').inner_text()=='2024-02-01 → 2024-02-29'
+                    preset.get_by_role('button',name='Last 7 days').click()
+                    assert preset.get_by_role('status').inner_text()=='2024-02-23 → 2024-02-29'
+                    preset.get_by_role('button',name='Next 7 days').click()
+                    assert preset.get_by_role('status').inner_text()=='2024-02-29 → 2024-03-06'
+                    preset.get_by_role('button',name='This week').click()
+                    assert preset.get_by_role('status').inner_text()=='2024-02-26 → 2024-03-03'
+                    preset.get_by_label('Reference date').fill('2023-02-28')
+                    preset.get_by_role('button',name='This month').click()
+                    assert preset.get_by_role('status').inner_text()=='2023-02-01 → 2023-02-28'
+                    focal=page.locator('tessera-image-focal-point')
+                    focal.get_by_role('slider',name='Horizontal focal point').press('End')
+                    focal.get_by_role('slider',name='Vertical focal point').press('Home')
+                    assert focal.get_by_role('status').inner_text()=='100% horizontal · 0% vertical'
+                    page.wait_for_function("()=>{const r=document.querySelector('tessera-image-focal-point').shadowRoot,c=r.querySelector('.crop').getBoundingClientRect(),i=r.querySelector('.garden').getBoundingClientRect();return Math.abs(i.right-c.right)<3&&Math.abs(i.top-c.top)<3}")
+                    focal.get_by_role('button',name='Center image').click()
+                    assert focal.get_by_role('status').inner_text()=='50% horizontal · 50% vertical'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
