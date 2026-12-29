@@ -959,5 +959,26 @@
     "name": "Field Difference",
     "group": "Forms",
     "description": "Compare two editable fields with a saved baseline, highlight exact changed fields, and revert or save."
+  },
+  {
+    "slug": "sticky-column",
+    "tag": "tessera-sticky-column",
+    "name": "Sticky Column",
+    "group": "Records",
+    "description": "Pin the first column of a real scrollable ledger, and move the glaze clasp to reflect its state."
+  },
+  {
+    "slug": "range-brush",
+    "tag": "tessera-range-brush",
+    "name": "Range Brush",
+    "group": "Measurement",
+    "description": "Brush an inclusive range of five visible sample records and calculate the exact total."
+  },
+  {
+    "slug": "stroke-pattern",
+    "tag": "tessera-stroke-pattern",
+    "name": "Stroke Pattern",
+    "group": "Display",
+    "description": "Adjust a real SVG stroke pattern and width with a moving ceramic pointer."
   }
 ]
