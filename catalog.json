@@ -1174,5 +1174,26 @@
     "name": "Live Status",
     "group": "Feedback",
     "description": "Switch a local demo between ready, working, complete and error using a visible and accessible live status."
+  },
+  {
+    "slug": "draft-guard",
+    "tag": "tessera-draft-guard",
+    "name": "Draft Guard",
+    "group": "Records",
+    "description": "Guard a real local draft with a native dialog offering save, discard or cancel before switching records."
+  },
+  {
+    "slug": "persistent-preference",
+    "tag": "tessera-persistent-preference",
+    "name": "Persistent Preference",
+    "group": "Forms",
+    "description": "Explicitly save, restore or clear demo preferences in local browser storage only."
+  },
+  {
+    "slug": "reset-scope",
+    "tag": "tessera-reset-scope",
+    "name": "Reset Scope",
+    "group": "Forms",
+    "description": "Reset independently editable numerical groups without disturbing the other group, or reset both."
   }
 ]
