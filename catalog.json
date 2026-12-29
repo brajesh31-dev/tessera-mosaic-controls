@@ -791,5 +791,26 @@
     "group": "Accessibility",
     "description": "Expand or clamp actual reading text to two lines with a reversible ceramic cover.",
     "revision": 2
+  },
+  {
+    "slug": "slug-preview",
+    "tag": "tessera-slug-preview",
+    "name": "Slug Preview",
+    "group": "Forms",
+    "description": "Convert a local title to an ASCII URL slug using Unicode normalization and show a safe path preview."
+  },
+  {
+    "slug": "matrix-select",
+    "tag": "tessera-matrix-select",
+    "name": "Matrix Select",
+    "group": "Forms",
+    "description": "Choose actual nine-cell coordinates, select diagonal or all, and clear the native checkbox matrix."
+  },
+  {
+    "slug": "paste-ledger",
+    "tag": "tessera-paste-ledger",
+    "name": "Paste Ledger",
+    "group": "Records",
+    "description": "Load local tab-separated text as a real small table, validate row widths and preserve previous data on invalid input."
   }
 ]
