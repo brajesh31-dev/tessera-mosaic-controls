@@ -132,6 +132,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Range Validator](controls/range-validator.mjs) — Validate two numeric limits, apply only ordered valid values, and restore the last saved range.
 - [Record Editor](controls/record-editor.mjs) — Edit actual local record fields with explicit save, cancel and independent record selection.
 - [Scope Search](controls/scope-search.mjs) — Search real sample records by title, finish, material or all fields with a moving ceramic loupe.
+- [Schedule Overlap](controls/schedule-overlap.mjs) — Compare two real same-day time intervals and calculate overlapping minutes using animated ceramic bars.
+- [Rule Checklist](controls/rule-checklist.mjs) — Validate a sample reference code against three live rules with moving checkmark tiles.
+- [Template Fields](controls/template-fields.mjs) — Insert named values into a text template, show the exact rendered string and count unresolved placeholders.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
