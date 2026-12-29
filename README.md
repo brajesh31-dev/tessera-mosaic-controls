@@ -114,6 +114,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Hue Dial](controls/hue-dial.mjs) — Rotate a ceramic color wheel and apply an actual HSL hue swatch at fixed saturation and lightness.
 - [Focus Ring](controls/focus-ring.mjs) — Customize an actual input focus outline color and width, then test real keyboard focus.
 - [Character Map](controls/character-map.mjs) — Insert Unicode characters into an actual editor at its caret, supporting selected-text replacement.
+- [Tri-State Filter](controls/tri-state-filter.mjs) — Choose ignore, include or exclude to filter real sample tile records with a moving ceramic token.
+- [Fixed Allocation](controls/fixed-allocation.mjs) — Allocate five fixed units between two groups with synchronized physical tiles and exact total.
+- [Text Clamp](controls/text-clamp.mjs) — Expand or clamp actual reading text to two lines with a reversible ceramic cover.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
