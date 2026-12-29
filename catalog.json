@@ -979,6 +979,28 @@
     "tag": "tessera-stroke-pattern",
     "name": "Stroke Pattern",
     "group": "Display",
-    "description": "Adjust a real SVG stroke pattern and width with a moving ceramic pointer."
+    "description": "Adjust a real SVG stroke pattern and width with a moving ceramic pointer.",
+    "revision": 2
+  },
+  {
+    "slug": "snap-tile",
+    "tag": "tessera-snap-tile",
+    "name": "Snap Tile",
+    "group": "Mechanisms",
+    "description": "Move a glazed tile into nine real grid positions by drag, click or keyboard."
+  },
+  {
+    "slug": "motion-scrubber",
+    "tag": "tessera-motion-scrubber",
+    "name": "Motion Scrubber",
+    "group": "Display",
+    "description": "Scrub a paused ceramic carriage animation through exact keyframes, in either direction."
+  },
+  {
+    "slug": "lock-panel",
+    "tag": "tessera-lock-panel",
+    "name": "Lock Panel",
+    "group": "Forms",
+    "description": "Lock a real fieldset without changing its values and unlock to edit again."
   }
 ]
