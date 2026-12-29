@@ -1096,6 +1096,40 @@ try:
                     assert limit.get_by_role('status').inner_text()=='3 / 3 selected · limit reached'
                     limit.get_by_role('button',name='Clear selection').click()
                     assert limit.get_by_role('status').inner_text()=='0 / 3 selected'
+                if len(catalog)>=126:
+                    valid=page.locator('tessera-range-validator')
+                    valid.get_by_role('spinbutton',name='Minimum').fill('90')
+                    assert not valid.get_by_role('button',name='Apply range').is_enabled()
+                    assert valid.get_by_role('status').inner_text()=='Invalid draft · saved 20–80'
+                    valid.get_by_role('spinbutton',name='Maximum').fill('95')
+                    valid.get_by_role('button',name='Apply range').click()
+                    assert valid.get_by_role('status').inner_text()=='Saved 90–95'
+                    valid.get_by_role('spinbutton',name='Minimum').fill('5')
+                    valid.get_by_role('button',name='Restore saved').click()
+                    assert valid.get_by_role('spinbutton',name='Minimum').input_value()=='90'
+                    editor=page.locator('tessera-record-editor')
+                    editor.get_by_role('button',name='Edit record').click()
+                    editor.get_by_role('textbox',name='Title').fill('Revised')
+                    editor.get_by_role('button',name='Cancel').click()
+                    assert editor.get_by_role('textbox',name='Title').input_value()=='Cobalt Lotus'
+                    editor.get_by_role('button',name='Edit record').click()
+                    editor.get_by_role('textbox',name='Title').fill('Blue Iris')
+                    editor.get_by_role('combobox',name='Finish').select_option('Satin')
+                    editor.get_by_role('button',name='Save').click()
+                    assert editor.get_by_role('status').inner_text()=='Blue Iris · Satin'
+                    editor.get_by_role('combobox',name='Record').select_option('1')
+                    assert editor.get_by_role('status').inner_text()=='Amber Fern · Matte'
+                    editor.get_by_role('combobox',name='Record').select_option('0')
+                    assert editor.get_by_role('status').inner_text()=='Blue Iris · Satin'
+                    scope=page.locator('tessera-scope-search')
+                    scope.get_by_role('searchbox').fill('clay')
+                    assert scope.get_by_role('listitem').count()==2
+                    scope.get_by_role('combobox',name='Search field').select_option('title')
+                    assert scope.get_by_role('listitem').count()==0
+                    scope.get_by_role('combobox',name='Search field').select_option('material')
+                    assert scope.get_by_role('listitem').count()==2
+                    scope.get_by_role('button',name='Reset search').click()
+                    assert scope.get_by_role('listitem').count()==4
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
