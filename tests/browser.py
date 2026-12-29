@@ -1401,6 +1401,49 @@ try:
                     assert delta.get_by_role('status').inner_text()=='+2000 · increase'
                     delta.get_by_role('spinbutton',name='Current').fill('1001')
                     assert not delta.get_by_role('button',name='Swap values').is_enabled()
+                if len(catalog)>=159:
+                    swipe=page.locator('tessera-swipe-confirm')
+                    track=swipe.locator('.stage')
+                    track.scroll_into_view_if_needed()
+                    k=track.bounding_box()
+                    page.mouse.move(k['x']+k['width']*.12,k['y']+k['height']*.55)
+                    page.mouse.down()
+                    page.mouse.move(k['x']+k['width']*.40,k['y']+k['height']*.55,steps=5)
+                    page.mouse.up()
+                    assert swipe.get_by_role('status').inner_text()=='Pending'
+                    page.mouse.move(k['x']+k['width']*.12,k['y']+k['height']*.55)
+                    page.mouse.down()
+                    page.mouse.move(k['x']+k['width']*.94,k['y']+k['height']*.55,steps=8)
+                    page.mouse.up()
+                    assert swipe.get_by_role('status').inner_text()=='Confirmed'
+                    swipe.get_by_role('button',name='Undo').click()
+                    assert swipe.get_by_role('status').inner_text()=='Pending'
+                    swipe.get_by_role('button',name='Confirm',exact=True).press('Space')
+                    assert swipe.get_by_role('status').inner_text()=='Confirmed'
+                    flip=page.locator('tessera-two-sided-tile')
+                    flip.get_by_role('button').press('Space')
+                    assert flip.get_by_role('status').inner_text()=='Reverse side'
+                    assert flip.get_by_role('button').get_attribute('aria-pressed')=='true'
+                    flip.get_by_role('button').click()
+                    assert flip.get_by_role('status').inner_text()=='Front side'
+                    drawer=page.locator('tessera-pull-drawer')
+                    grip=drawer.locator('.drawer')
+                    grip.scroll_into_view_if_needed()
+                    b=grip.bounding_box();s=drawer.locator('.stage').bounding_box()
+                    page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2)
+                    page.mouse.down()
+                    page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2+s['height']*.29,steps=8)
+                    page.mouse.up()
+                    assert drawer.get_by_role('status').inner_text()=='Drawer open'
+                    grip.scroll_into_view_if_needed()
+                    b=grip.bounding_box()
+                    page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2)
+                    page.mouse.down()
+                    page.mouse.move(b['x']+b['width']/2,b['y']+b['height']/2-s['height']*.29,steps=8)
+                    page.mouse.up()
+                    assert drawer.get_by_role('status').inner_text()=='Drawer closed'
+                    drawer.get_by_role('button',name='Open drawer').click()
+                    assert drawer.get_by_role('status').inner_text()=='Drawer open'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
