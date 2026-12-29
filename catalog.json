@@ -725,7 +725,8 @@
     "tag": "tessera-mural-carousel",
     "name": "Mural Carousel",
     "group": "Display",
-    "description": "Explore two original ceramic murals with reversible slide transitions, swipe, pointer dragging, buttons and keyboard."
+    "description": "Explore two original ceramic murals with reversible slide transitions, swipe, pointer dragging, buttons and keyboard.",
+    "revision": 2
   },
   {
     "slug": "format-switches",
