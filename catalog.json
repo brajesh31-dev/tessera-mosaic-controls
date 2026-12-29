@@ -1110,5 +1110,26 @@
     "name": "Delta Gauge",
     "group": "Measurement",
     "description": "Calculate the exact signed integer difference between baseline and current values and swap them."
+  },
+  {
+    "slug": "swipe-confirm",
+    "tag": "tessera-swipe-confirm",
+    "name": "Swipe Confirm",
+    "group": "Mechanisms",
+    "description": "Confirm by dragging a ceramic seal beyond a release threshold or use the native action; short gestures cancel and undo restores."
+  },
+  {
+    "slug": "two-sided-tile",
+    "tag": "tessera-two-sided-tile",
+    "name": "Two-Sided Tile",
+    "group": "Mechanisms",
+    "description": "Flip two original ceramic faces using a real interruptible 3D rotation and native button."
+  },
+  {
+    "slug": "pull-drawer",
+    "tag": "tessera-pull-drawer",
+    "name": "Pull Drawer",
+    "group": "Mechanisms",
+    "description": "Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle."
   }
 ]
