@@ -108,6 +108,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Breadcrumb Path](controls/breadcrumb-path.mjs) — Navigate an actual local nested collection and return using functional breadcrumb buttons with a moving ceramic marker.
 - [Branch Explorer](controls/branch-explorer.mjs) — Expand and collapse a real two-level tree with roving keyboard focus, select leaf paths and animate a ceramic branch token.
 - [Mural Carousel](controls/mural-carousel.mjs) — Explore two original ceramic murals with reversible slide transitions, swipe, pointer dragging, buttons and keyboard.
+- [Format Switches](controls/format-switches.mjs) — Toggle actual bold, italic and underline independently with tactile ceramic tokens.
+- [Number Keypad](controls/number-keypad.mjs) — Enter local numeric values through a twelve-key ceramic keypad or direct typing; preserve leading zeros and clear/delete.
+- [Task Spinner](controls/task-spinner.mjs) — Start or cancel an actual two-second local demonstration with spinning ceramic rotor and accessible progress.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
