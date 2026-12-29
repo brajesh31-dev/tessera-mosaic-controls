@@ -556,5 +556,26 @@
     "name": "Text Limit",
     "group": "Forms",
     "description": "Limit a local text preview by complete Unicode graphemes while preserving the original editor contents."
+  },
+  {
+    "slug": "digit-entry",
+    "tag": "tessera-digit-entry",
+    "name": "Digit Entry",
+    "group": "Forms",
+    "description": "A four-digit local demo field supports paste, keyboard movement, deletion and clearing; no credential submission."
+  },
+  {
+    "slug": "text-slice",
+    "tag": "tessera-text-slice",
+    "name": "Text Slice",
+    "group": "Forms",
+    "description": "Select a Unicode-safe substring using two physical ceramic ruler cursors and real grapheme indices."
+  },
+  {
+    "slug": "ceramic-countdown",
+    "tag": "tessera-ceramic-countdown",
+    "name": "Ceramic Countdown",
+    "group": "Timing",
+    "description": "An actual one-to-sixty-second countdown with flowing sand, pause, resume, reset and finish state."
   }
 ]
