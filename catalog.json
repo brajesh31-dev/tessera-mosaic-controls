@@ -640,5 +640,26 @@
     "name": "Letter Spacing",
     "group": "Accessibility",
     "description": "Adjust actual CSS letter spacing with a moving ceramic carriage and readable sample."
+  },
+  {
+    "slug": "image-zoom-lens",
+    "tag": "tessera-image-zoom-lens",
+    "name": "Image Zoom Lens",
+    "group": "Display",
+    "description": "Drag a real magnifying lens across an original painted ceramic mural, adjust actual zoom and keyboard sliders."
+  },
+  {
+    "slug": "tag-combobox",
+    "tag": "tessera-tag-combobox",
+    "name": "Tag Combobox",
+    "group": "Forms",
+    "description": "Search and select up to three distinct suggested tags with keyboard navigation and removable chips."
+  },
+  {
+    "slug": "week-pattern",
+    "tag": "tessera-week-pattern",
+    "name": "Week Pattern",
+    "group": "Forms",
+    "description": "Select actual weekly day flags with individual moving ceramic tokens and weekday/weekend presets."
   }
 ]
