@@ -1016,6 +1016,31 @@ try:
                     ledger.get_by_role('button',name='Load tabular text').click()
                     assert ledger.get_by_role('status').inner_text()=='Invalid table · previous data retained'
                     assert ledger.get_by_role('cell').count()==6
+                if len(catalog)>=117:
+                    settings=page.locator('tessera-popover-settings')
+                    settings.get_by_role('button',name='Open settings').click()
+                    settings.get_by_role('checkbox',name='Show guides').check()
+                    settings.get_by_role('button',name='Cancel').click()
+                    assert settings.get_by_role('status').inner_text()=='Labels on · guides off'
+                    settings.get_by_role('button',name='Open settings').click()
+                    settings.get_by_role('checkbox',name='Show labels').uncheck()
+                    settings.get_by_role('checkbox',name='Show guides').check()
+                    settings.get_by_role('button',name='Apply').click()
+                    assert settings.get_by_role('status').inner_text()=='Labels off · guides on'
+                    slot=page.locator('tessera-slot-picker')
+                    assert not slot.get_by_role('radio',name='09:30 unavailable').is_enabled()
+                    slot.get_by_role('radio',name='10:00',exact=True).check()
+                    assert slot.get_by_role('status').inner_text()=='10:00 selected · demo'
+                    slot.get_by_role('button',name='Clear selection').click()
+                    assert slot.get_by_role('status').inner_text()=='No slot selected'
+                    decimal=page.locator('tessera-precision-step')
+                    assert decimal.get_by_role('status').inner_text()=='1.24 · 2 decimals'
+                    decimal.get_by_role('textbox').fill('-1.235')
+                    assert decimal.get_by_role('status').inner_text()=='-1.24 · 2 decimals'
+                    decimal.get_by_role('slider').press('End')
+                    assert decimal.get_by_role('status').inner_text()=='-1.2350 · 4 decimals'
+                    decimal.get_by_role('textbox').fill('not a decimal')
+                    assert decimal.get_by_role('status').inner_text()=='Enter a valid decimal'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
