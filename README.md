@@ -146,6 +146,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Range Brush](controls/range-brush.mjs) — Brush an inclusive range of five visible sample records and calculate the exact total.
 - [Stroke Pattern](controls/stroke-pattern.mjs) — Adjust a real SVG stroke pattern and width with a moving ceramic pointer.
 
+- [Snap Tile](controls/snap-tile.mjs) — Move a glazed tile into nine real grid positions by drag, click or keyboard.
+- [Motion Scrubber](controls/motion-scrubber.mjs) — Scrub a paused ceramic carriage animation through exact keyframes, in either direction.
+- [Lock Panel](controls/lock-panel.mjs) — Lock a real fieldset without changing its values and unlock to edit again.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
