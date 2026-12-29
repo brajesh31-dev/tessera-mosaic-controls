@@ -869,6 +869,7 @@ try:
                     assert not confirm.get_by_role('dialog').is_visible()
                     confirm.get_by_role('button',name='Review local action').click()
                     confirm.get_by_role('button',name='Confirm',exact=True).click()
+                    page.wait_for_function("document.querySelector('tessera-confirm-box').shadowRoot.querySelector('output').textContent==='Local action confirmed'")
                     assert confirm.get_by_role('status').inner_text()=='Local action confirmed'
                     confirm.get_by_role('button',name='Undo confirmation').click()
                     assert confirm.get_by_role('status').inner_text()=='Not confirmed'
