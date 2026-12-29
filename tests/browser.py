@@ -1319,6 +1319,32 @@ try:
                     assert box.bounding_box()['height']>initial
                     box.fill('Short')
                     assert box.bounding_box()['height']<=initial+2
+                if len(catalog)>=150:
+                    ease=page.locator('tessera-easing-preview')
+                    ease.get_by_role('combobox',name='Easing').select_option('ease-in-out')
+                    ease.get_by_role('combobox',name='Duration').select_option('500')
+                    assert ease.locator('.bird').evaluate('(e)=>e.getAnimations()[0].effect.getTiming().duration')==500
+                    ease.get_by_role('button',name='Play forward').click()
+                    page.wait_for_function("()=>document.querySelector('tessera-easing-preview').shadowRoot.querySelector('output').textContent==='At end'",timeout=4000)
+                    assert ease.locator('.bird').evaluate('(e)=>e.getAnimations()[0].currentTime')==500
+                    ease.get_by_role('button',name='Play reverse').click()
+                    page.wait_for_function("()=>document.querySelector('tessera-easing-preview').shadowRoot.querySelector('output').textContent==='At start'",timeout=4000)
+                    assert ease.locator('.bird').evaluate('(e)=>e.getAnimations()[0].currentTime')==0
+                    gap=page.locator('tessera-grid-gap')
+                    gap.get_by_role('slider',name='Column gap').press('End')
+                    gap.get_by_role('slider',name='Row gap').press('Home')
+                    assert gap.get_by_role('status').inner_text()=='24 px column · 0 px row'
+                    assert gap.locator('.tiles').evaluate("(e)=>[getComputedStyle(e).columnGap,getComputedStyle(e).rowGap]")==['24px','0px']
+                    gap.get_by_role('button',name='Equalize gaps').click()
+                    assert gap.get_by_role('status').inner_text()=='24 px column · 24 px row'
+                    pivot=page.locator('tessera-transform-origin')
+                    pivot.get_by_role('combobox',name='Horizontal origin').select_option('0')
+                    pivot.get_by_role('combobox',name='Vertical origin').select_option('100')
+                    pivot.get_by_role('slider',name='Rotation degrees').press('End')
+                    assert pivot.get_by_role('status').inner_text()=='0% 100% · 90°'
+                    page.wait_for_function("()=>{const e=document.querySelector('tessera-transform-origin').shadowRoot.querySelector('.paddle'),o=getComputedStyle(e).transformOrigin.split(' ').map(parseFloat);return Math.abs(o[0])<.1&&Math.abs(o[1]-e.offsetHeight)<1}")
+                    pivot.get_by_role('button',name='Reset origin').click()
+                    assert pivot.get_by_role('status').inner_text()=='50% 50% · 0°'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
