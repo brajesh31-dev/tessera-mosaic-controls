@@ -1044,5 +1044,26 @@
     "name": "Autosize Note",
     "group": "Forms",
     "description": "Type a real multiline note and watch the textarea grow or shrink, with an illustrated preview."
+  },
+  {
+    "slug": "easing-preview",
+    "tag": "tessera-easing-preview",
+    "name": "Easing Preview",
+    "group": "Display",
+    "description": "Play and reverse an actual Web Animations ceramic swallow with adjustable easing and duration."
+  },
+  {
+    "slug": "grid-gap",
+    "tag": "tessera-grid-gap",
+    "name": "Grid Gap",
+    "group": "Display",
+    "description": "Change the actual CSS row and column spacing between illustrated ceramic tiles."
+  },
+  {
+    "slug": "transform-origin",
+    "tag": "tessera-transform-origin",
+    "name": "Transform Origin",
+    "group": "Display",
+    "description": "Rotate a real ceramic paddle around independently selectable horizontal and vertical CSS origins."
   }
 ]
