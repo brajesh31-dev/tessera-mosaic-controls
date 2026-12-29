@@ -93,6 +93,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Motion Duration](controls/motion-duration.mjs) — Choose actual 150, 400 or 1000 ms transitions for reversible ceramic carriage motion; respects reduced motion.
 - [Bearing Snap](controls/bearing-snap.mjs) — Enter a real clockwise bearing, view nearest eight-point direction, or snap to 45° intervals.
 - [Local Draft](controls/local-draft.mjs) — Explicitly save, restore or delete a non-sensitive local sample note in browser storage only.
+- [Date Format](controls/date-format.mjs) — Format valid UTC calendar dates as ISO, long, or day/month/year, moving a ceramic selector tab.
+- [Tile Area](controls/tile-area.mjs) — Count real square tiles and compute their exact cm² and m² surface area with individual moving tiles.
+- [Letter Spacing](controls/letter-spacing.mjs) — Adjust actual CSS letter spacing with a moving ceramic carriage and readable sample.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
