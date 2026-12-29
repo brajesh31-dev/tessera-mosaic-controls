@@ -90,6 +90,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Column Visibility](controls/column-visibility.mjs) — Show and hide real semantic table columns with independent moving ceramic shutters; preserve at least one.
 - [Priority Lift](controls/priority-lift.mjs) — Choose a ceramic nameplate and move it up or down to reorder the actual list with FLIP motion.
 - [Phrase Finder](controls/phrase-finder.mjs) — Find literal text matches, highlight them in the actual proof and navigate cyclically with a moving loupe.
+- [Motion Duration](controls/motion-duration.mjs) — Choose actual 150, 400 or 1000 ms transitions for reversible ceramic carriage motion; respects reduced motion.
+- [Bearing Snap](controls/bearing-snap.mjs) — Enter a real clockwise bearing, view nearest eight-point direction, or snap to 45° intervals.
+- [Local Draft](controls/local-draft.mjs) — Explicitly save, restore or delete a non-sensitive local sample note in browser storage only.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
