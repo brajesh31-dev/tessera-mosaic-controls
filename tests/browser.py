@@ -1373,6 +1373,34 @@ try:
                     assert 'circle(17.5%' in mask.locator('.mural').evaluate("(e)=>e.style.clipPath")
                     mask.get_by_role('button',name='Diamond').click()
                     assert 'polygon(' in mask.locator('.mural').evaluate("(e)=>e.style.clipPath")
+                if len(catalog)>=156:
+                    nav=page.locator('tessera-grid-navigator')
+                    nav.get_by_role('button',name='Tile 5',exact=True).press('ArrowRight')
+                    assert nav.get_by_role('status').inner_text()=='Focus 6 · selected 5'
+                    assert nav.get_by_role('button',name='Tile 6',exact=True).get_attribute('tabindex')=='0'
+                    assert nav.get_by_role('button',name='Tile 5',exact=True).get_attribute('aria-pressed')=='true'
+                    nav.get_by_role('button',name='Tile 6',exact=True).press('Space')
+                    assert nav.get_by_role('status').inner_text()=='Focus 6 · selected 6'
+                    nav.get_by_role('button',name='Tile 6',exact=True).press('Home')
+                    assert nav.get_by_role('status').inner_text()=='Focus 1 · selected 6'
+                    recent=page.locator('tessera-recent-search')
+                    for term in ['iris','fern','shell','wave']:
+                        recent.get_by_role('searchbox').fill(term)
+                        recent.get_by_role('button',name='Search',exact=True).click()
+                    assert recent.locator('.recent li').all_text_contents()==['wave','shell','fern']
+                    recent.get_by_role('button',name='Repeat fern').click()
+                    assert recent.locator('.recent li').all_text_contents()==['fern','wave','shell']
+                    recent.get_by_role('button',name='Clear recents').click()
+                    assert recent.get_by_role('status').inner_text()=='Recent searches cleared'
+                    delta=page.locator('tessera-delta-gauge')
+                    assert delta.get_by_role('status').inner_text()=='+30 · increase'
+                    delta.get_by_role('button',name='Swap values').click()
+                    assert delta.get_by_role('status').inner_text()=='-30 · decrease'
+                    delta.get_by_role('spinbutton',name='Baseline').fill('-1000')
+                    delta.get_by_role('spinbutton',name='Current').fill('1000')
+                    assert delta.get_by_role('status').inner_text()=='+2000 · increase'
+                    delta.get_by_role('spinbutton',name='Current').fill('1001')
+                    assert not delta.get_by_role('button',name='Swap values').is_enabled()
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
