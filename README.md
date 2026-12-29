@@ -170,6 +170,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Recent Search](controls/recent-search.mjs) — Search sample tiles and repeat or clear the last three distinct searches in this local control session.
 - [Delta Gauge](controls/delta-gauge.mjs) — Calculate the exact signed integer difference between baseline and current values and swap them.
 
+- [Swipe Confirm](controls/swipe-confirm.mjs) — Confirm by dragging a ceramic seal beyond a release threshold or use the native action; short gestures cancel and undo restores.
+- [Two-Sided Tile](controls/two-sided-tile.mjs) — Flip two original ceramic faces using a real interruptible 3D rotation and native button.
+- [Pull Drawer](controls/pull-drawer.mjs) — Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
