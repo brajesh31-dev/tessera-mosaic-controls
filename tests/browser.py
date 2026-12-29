@@ -809,6 +809,14 @@ try:
                     assert lens.locator('.glass').evaluate('(e)=>getComputedStyle(e).backgroundSize')=='300% 300%'
                     lens.get_by_label('Lens zoom').press('Home')
                     assert lens.get_by_role('status').inner_text()=='80%, 20% · 1.50×'
+                    surface=lens.locator('.stage');surface.scroll_into_view_if_needed();box=surface.bounding_box()
+                    page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.25)
+                    page.mouse.down();page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.75,steps=8);page.mouse.up()
+                    assert lens.get_by_role('status').inner_text().startswith('75%, 75%')
+                    page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.25);page.mouse.down()
+                    page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.75,steps=8)
+                    page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.25,steps=8);page.mouse.up()
+                    assert lens.get_by_role('status').inner_text().startswith('25%, 25%')
                     tags=page.locator('tessera-tag-combobox')
                     tags.get_by_role('combobox').fill('co')
                     tags.get_by_role('option',name='Cobalt').click()
@@ -902,6 +910,13 @@ try:
                     assert carousel.get_by_role('status').inner_text()=='1 / 2 · Koi'
                     carousel.get_by_role('button',name='Previous mural').click()
                     assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
+                    surface=carousel.get_by_role('region');surface.scroll_into_view_if_needed();box=surface.bounding_box()
+                    page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.5);page.mouse.down()
+                    page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.5,steps=8);page.mouse.up()
+                    assert carousel.get_by_role('status').inner_text()=='1 / 2 · Koi'
+                    page.mouse.move(box['x']+box['width']*.25,box['y']+box['height']*.5);page.mouse.down()
+                    page.mouse.move(box['x']+box['width']*.75,box['y']+box['height']*.5,steps=8);page.mouse.up()
+                    assert carousel.get_by_role('status').inner_text()=='2 / 2 · Dragonfly'
                 if len(catalog)>=105:
                     styles=page.locator('tessera-format-switches')
                     styles.get_by_role('button',name='Bold').click()
@@ -927,6 +942,28 @@ try:
                     spinner.get_by_role('button',name='Start demo task').click()
                     page.wait_for_function("document.querySelector('tessera-task-spinner').shadowRoot.querySelector('output').textContent==='Task complete'",timeout=5000)
                     assert spinner.get_by_role('progressbar').get_attribute('aria-valuenow')=='100'
+                if len(catalog)>=108:
+                    hue=page.locator('tessera-hue-dial')
+                    hue.get_by_role('slider').press('End')
+                    assert hue.get_by_role('status').inner_text()=='hsl(359 65% 50%)'
+                    hue.get_by_role('slider').press('Home')
+                    assert hue.get_by_role('status').inner_text()=='hsl(0 65% 50%)'
+                    focus=page.locator('tessera-focus-ring')
+                    focus.get_by_role('slider').press('End')
+                    focus.get_by_role('button',name='Preview focus').click()
+                    assert focus.get_by_role('status').inner_text()=='6 px · #244A96'
+                    assert focus.get_by_label('Focus ring sample').evaluate('(e)=>getComputedStyle(e).outlineWidth')=='6px'
+                    focus.get_by_role('slider').press('Home')
+                    focus.get_by_role('button',name='Preview focus').click()
+                    assert focus.get_by_label('Focus ring sample').evaluate('(e)=>getComputedStyle(e).outlineWidth')=='1px'
+                    char=page.locator('tessera-character-map')
+                    char.get_by_role('textbox').fill('AB')
+                    char.get_by_role('textbox').press('Home')
+                    char.get_by_role('button',name='Insert Omega').click()
+                    assert char.get_by_role('textbox').input_value()=='ΩAB'
+                    char.get_by_role('textbox').press('End')
+                    char.get_by_role('button',name='Insert Lotus').click()
+                    assert char.get_by_role('textbox').input_value()=='ΩAB🪷'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
