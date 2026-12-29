@@ -1253,18 +1253,42 @@ try:
                     page.mouse.move(g['x']+g['width']*.82,g['y']+g['height']*.82,steps=8)
                     page.mouse.up()
                     assert snap.get_by_role('status').inner_text()=='Row 3 · column 3'
-                    motion=page.locator('tessera-motion-scrubber')
-                    motion.get_by_role('slider').press('End')
-                    assert motion.get_by_role('status').inner_text()=='100% · 1000 ms'
-                    assert motion.locator('.carriage').evaluate('(e)=>e.getAnimations()[0].currentTime')==1000
-                    motion.get_by_role('slider').press('Home')
-                    assert motion.locator('.carriage').evaluate('(e)=>e.getAnimations()[0].currentTime')==0
+                    scrubber=page.locator('tessera-motion-scrubber')
+                    scrubber.get_by_role('slider').press('End')
+                    assert scrubber.get_by_role('status').inner_text()=='100% · 1000 ms'
+                    assert scrubber.locator('.carriage').evaluate('(e)=>e.getAnimations()[0].currentTime')==1000
+                    scrubber.get_by_role('slider').press('Home')
+                    assert scrubber.locator('.carriage').evaluate('(e)=>e.getAnimations()[0].currentTime')==0
                     lock=page.locator('tessera-lock-panel')
                     lock.get_by_role('textbox',name='Tile title').fill('Fern')
                     lock.get_by_role('switch').check()
                     assert not lock.get_by_role('textbox',name='Tile title').is_enabled()
                     lock.get_by_role('switch').uncheck()
                     assert lock.get_by_role('textbox',name='Tile title').input_value()=='Fern'
+                if len(catalog)>=144:
+                    timer=page.locator('tessera-interval-timer')
+                    timer.get_by_role('button',name='Start').click()
+                    page.wait_for_function("()=>document.querySelector('tessera-interval-timer').shadowRoot.querySelector('output').textContent==='Rest · round 1/2'",timeout=5000)
+                    page.wait_for_function("()=>document.querySelector('tessera-interval-timer').shadowRoot.querySelector('output').textContent==='Work · round 2/2'",timeout=4000)
+                    page.wait_for_function("()=>document.querySelector('tessera-interval-timer').shadowRoot.querySelector('output').textContent==='Complete'",timeout=6000)
+                    timer.get_by_role('button',name='Reset timer').click()
+                    assert timer.get_by_role('status').inner_text()=='Work · round 1/2'
+                    order=page.locator('tessera-tab-order')
+                    order.get_by_role('button',name='Clay',exact=True).click()
+                    order.get_by_role('button',name='Move selected earlier').click()
+                    assert order.get_by_role('status').inner_text()=='Clay → Glaze → Fire'
+                    assert order.locator('.tabs button').all_text_contents()==['Clay','Glaze','Fire']
+                    order.get_by_role('button',name='Clay',exact=True).press('Tab')
+                    assert order.evaluate("(e)=>e.shadowRoot.activeElement.textContent")=='Glaze'
+                    order.get_by_role('button',name='Move selected later').click()
+                    assert order.locator('.tabs button').all_text_contents()==['Glaze','Clay','Fire']
+                    lines=page.locator('tessera-line-compare')
+                    assert lines.get_by_role('status').inner_text()=='1 removed · 1 added'
+                    lines.get_by_role('textbox',name='Original lines').fill('A\nA\nB')
+                    lines.get_by_role('textbox',name='Revised lines').fill('A\nB\nC')
+                    assert lines.get_by_role('status').inner_text()=='1 removed · 1 added'
+                    assert lines.locator('.diff li[data-kind=remove]').inner_text()=='− A'
+                    assert lines.locator('.diff li[data-kind=add]').inner_text()=='+ C'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
