@@ -726,5 +726,26 @@
     "name": "Mural Carousel",
     "group": "Display",
     "description": "Explore two original ceramic murals with reversible slide transitions, swipe, pointer dragging, buttons and keyboard."
+  },
+  {
+    "slug": "format-switches",
+    "tag": "tessera-format-switches",
+    "name": "Format Switches",
+    "group": "Display",
+    "description": "Toggle actual bold, italic and underline independently with tactile ceramic tokens."
+  },
+  {
+    "slug": "number-keypad",
+    "tag": "tessera-number-keypad",
+    "name": "Number Keypad",
+    "group": "Forms",
+    "description": "Enter local numeric values through a twelve-key ceramic keypad or direct typing; preserve leading zeros and clear/delete."
+  },
+  {
+    "slug": "task-spinner",
+    "tag": "tessera-task-spinner",
+    "name": "Task Spinner",
+    "group": "Feedback",
+    "description": "Start or cancel an actual two-second local demonstration with spinning ceramic rotor and accessible progress."
   }
 ]
