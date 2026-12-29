@@ -1132,5 +1132,26 @@
     "group": "Mechanisms",
     "description": "Pull a ceramic drawer down to reveal a note, and back up to close, with an accessible native toggle.",
     "revision": 2
+  },
+  {
+    "slug": "text-alignment",
+    "tag": "tessera-text-alignment",
+    "name": "Text Alignment",
+    "group": "Accessibility",
+    "description": "Apply actual CSS left, center, right or justified alignment to editable sample text."
+  },
+  {
+    "slug": "ellipsis-toggle",
+    "tag": "tessera-ellipsis-toggle",
+    "name": "Ellipsis Toggle",
+    "group": "Display",
+    "description": "Switch real CSS single-line ellipsis to full wrapping while preserving the complete string."
+  },
+  {
+    "slug": "tile-alignment",
+    "tag": "tessera-tile-alignment",
+    "name": "Tile Alignment",
+    "group": "Mechanisms",
+    "description": "Move a glazed tile with real flex start, center and end alignment and interruptible FLIP animation."
   }
 ]
