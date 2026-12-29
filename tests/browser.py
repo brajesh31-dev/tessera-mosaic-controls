@@ -839,6 +839,7 @@ try:
                     toast.get_by_role('button',name='Undo dismissal').click()
                     assert toast.get_by_role('status').inner_text()=='2 of 2 notices · restored'
                     scroll=page.locator('tessera-scroll-meter')
+                    assert scroll.locator('.track').bounding_box()['width']>5
                     scroll.get_by_role('slider').press('End')
                     assert scroll.get_by_role('status').inner_text()=='100% scrolled'
                     assert scroll.locator('.reading').evaluate('(e)=>Math.abs(e.scrollHeight-e.clientHeight-e.scrollTop)<2')
