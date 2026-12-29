@@ -138,6 +138,9 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Field Array](controls/field-array.mjs) — Add, edit and remove a real set of up to four material fields with reversible removal.
 - [Date Presets](controls/date-presets.mjs) — Apply exact seven-day, week and month presets using a reference date and UTC arithmetic.
 - [Image Focal Point](controls/image-focal-point.mjs) — Move an actual cropped mosaic artwork horizontally and vertically, with exact center reset.
+- [Dependent Select](controls/dependent-select.mjs) — Choose a real collection and dependent item list; changing the parent resets an invalid choice.
+- [Row Range Select](controls/row-range-select.mjs) — Select individual rows with native checkboxes or Shift-click a contiguous range of actual records.
+- [Field Difference](controls/field-difference.mjs) — Compare two editable fields with a saved baseline, highlight exact changed fields, and revert or save.
 
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
