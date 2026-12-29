@@ -1490,6 +1490,46 @@ try:
                     status.get_by_role('button',name='Error').click()
                     assert status.get_by_role('status').inner_text()=='Local error state'
                     assert status.get_by_role('status').get_attribute('aria-live')=='polite'
+                if len(catalog)>=168:
+                    draft=page.locator('tessera-draft-guard')
+                    draft.get_by_role('textbox',name='Record note').fill('Iris saved detail')
+                    draft.get_by_role('button',name='Switch record').click()
+                    assert draft.get_by_role('dialog',name='Unsaved draft').is_visible()
+                    draft.get_by_role('button',name='Cancel',exact=True).click()
+                    assert draft.get_by_role('textbox',name='Record note').input_value()=='Iris saved detail'
+                    assert draft.get_by_role('status').inner_text()=='Record A · Unsaved changes'
+                    draft.get_by_role('button',name='Switch record').click()
+                    draft.get_by_role('button',name='Save and switch').click()
+                    assert draft.get_by_role('status').inner_text()=='Record B · Saved'
+                    draft.get_by_role('textbox',name='Record note').fill('Discard me')
+                    draft.get_by_role('button',name='Switch record').click()
+                    draft.get_by_role('button',name='Discard and switch').click()
+                    assert draft.get_by_role('textbox',name='Record note').input_value()=='Iris saved detail'
+                    draft.get_by_role('button',name='Switch record').click()
+                    assert draft.get_by_role('textbox',name='Record note').input_value()=='Fern clay notes'
+                    pref=page.locator('tessera-persistent-preference')
+                    pref.get_by_role('combobox',name='Palette').select_option('Coral')
+                    pref.get_by_role('checkbox',name='Show guides').uncheck()
+                    pref.get_by_role('button',name='Save preference').click()
+                    assert pref.get_by_role('status').inner_text()=='Preference saved'
+                    pref.get_by_role('combobox',name='Palette').select_option('Ivory')
+                    pref.get_by_role('checkbox',name='Show guides').check()
+                    pref.get_by_role('button',name='Restore preference').click()
+                    assert pref.get_by_role('combobox',name='Palette').input_value()=='Coral'
+                    assert not pref.get_by_role('checkbox',name='Show guides').is_checked()
+                    pref.get_by_role('button',name='Clear preference').click()
+                    pref.get_by_role('button',name='Restore preference').click()
+                    assert pref.get_by_role('status').inner_text()=='No saved preference'
+                    scope=page.locator('tessera-reset-scope')
+                    scope.get_by_role('slider',name='Group A').press('End')
+                    scope.get_by_role('slider',name='Group B').press('Home')
+                    scope.get_by_role('button',name='Reset A').click()
+                    assert scope.get_by_role('status').inner_text()=='A 25 · B 0'
+                    scope.get_by_role('slider',name='Group A').press('Home')
+                    scope.get_by_role('button',name='Reset B').click()
+                    assert scope.get_by_role('status').inner_text()=='A 0 · B 75'
+                    scope.get_by_role('button',name='Reset all').click()
+                    assert scope.get_by_role('status').inner_text()=='A 25 · B 75'
                 page.get_by_role('searchbox',name='Search controls').fill('Glaze Stepper');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls, reversible state, keyboard, gallery filters, no overflow')
