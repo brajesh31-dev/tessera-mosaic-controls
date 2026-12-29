@@ -158,6 +158,10 @@ Original reusable glazed ceramic UI controls with real reversible mechanical int
 - [Expandable Search](controls/expandable-search.mjs) — Reveal a working search field with focus, actual filtered records, and Escape to close.
 - [Autosize Note](controls/autosize-note.mjs) — Type a real multiline note and watch the textarea grow or shrink, with an illustrated preview.
 
+- [Easing Preview](controls/easing-preview.mjs) — Play and reverse an actual Web Animations ceramic swallow with adjustable easing and duration.
+- [Grid Gap](controls/grid-gap.mjs) — Change the actual CSS row and column spacing between illustrated ceramic tiles.
+- [Transform Origin](controls/transform-origin.mjs) — Rotate a real ceramic paddle around independently selectable horizontal and vertical CSS origins.
+
 ## Local development
 Run `python -m http.server 8000` and `node --test tests/*.test.mjs`. Each control is a dependency-free native custom element with its original WebP artwork embedded.
 
